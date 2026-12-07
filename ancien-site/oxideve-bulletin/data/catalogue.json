@@ -1,0 +1,468 @@
+{
+ "generatedAt": "2026-12-07",
+ "formations": [
+  {
+   "slug": "bilan-de-competences",
+   "title": "Bilan de compétences",
+   "category": "Accompagnement"
+  },
+  {
+   "slug": "irve-niveau-1",
+   "title": "IRVE certifiée - Infrastructures de Recharge pour Véhicules Electriques Niveau P1",
+   "category": "Bornes de recharge"
+  },
+  {
+   "slug": "irve-niveau-p2",
+   "title": "IRVE certifiée - Infrastructures de Recharge pour Véhicules Electriques Niveau P2",
+   "category": "Bornes de recharge"
+  },
+  {
+   "slug": "decouvrir-intelligence-artificielle",
+   "title": "Découvrir l'intelligence artificielle",
+   "category": "Bureautique"
+  },
+  {
+   "slug": "excel-niveau-1",
+   "title": "Excel niveau 1",
+   "category": "Bureautique"
+  },
+  {
+   "slug": "excel-niveau-2",
+   "title": "Excel niveau 2",
+   "category": "Bureautique"
+  },
+  {
+   "slug": "excel-niveau-avance",
+   "title": "Excel niveau avancé",
+   "category": "Bureautique"
+  },
+  {
+   "slug": "powerpoint-niveau-avance",
+   "title": "Power Point niveau avancé",
+   "category": "Bureautique"
+  },
+  {
+   "slug": "powerpoint-niveau-debutant",
+   "title": "Power Point niveau débutant",
+   "category": "Bureautique"
+  },
+  {
+   "slug": "word-niveau-debutant",
+   "title": "Word niveau débutant",
+   "category": "Bureautique"
+  },
+  {
+   "slug": "mise-en-service-entretien-chaudieres-granules-bois",
+   "title": "Mise en service et entretien chaudières domestiques à granulés et bois bûches",
+   "category": "Chauffage bois"
+  },
+  {
+   "slug": "transformer-savoir-faire-en-chiffre-affaires",
+   "title": "Transformer votre savoir-faire en chiffre d'affaires",
+   "category": "Commerce"
+  },
+  {
+   "slug": "attestation-aptitude-fluides-frigorigenes-categorie-1",
+   "title": "Attestation Manipulation fluides frigorigènes cat1",
+   "category": "Fluides frigorigènes"
+  },
+  {
+   "slug": "initiation-installation-climatisation",
+   "title": "Initiation à l'installation de la climatisation",
+   "category": "Fluides frigorigènes"
+  },
+  {
+   "slug": "initiation-multi-split-triple-c",
+   "title": "Initiation au multi-split TRIPLE C",
+   "category": "Fluides frigorigènes"
+  },
+  {
+   "slug": "gestion-priorites-intra-entreprise",
+   "title": "Gestion des priorités en intra-entreprise",
+   "category": "Management"
+  },
+  {
+   "slug": "demarches-administratives-pv-36kva-batterie",
+   "title": "Démarches administratives 36 kWc incluant BATTERIE",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "demarches-administratives-pv-superieur-36kva-batterie",
+   "title": "Démarches administratives pour les dossiers photovoltaïques supérieures à 36kva incluant Batterie",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "demarches-administratives-pv-36kva-batterie-visio",
+   "title": "Démarches administratives PV jusqu'à 36kva incluant Batterie en VISIO",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "maintenance-installations-photovoltaiques",
+   "title": "Maintenance des installations photovoltaïques",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "mise-en-service-batterie-aura-bourgeois-global",
+   "title": "Mise en service de la batterie Aura de Bourgeois GLOBAL",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "mise-en-service-certification-huawei",
+   "title": "Mise en service et certification HUAWEI",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "pose-systemes-fixations-pv-surimposition",
+   "title": "Module Pose Photovoltaïque",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "qualipv-bati-generateur-photovoltaique-competence-bati",
+   "title": "QualiPV Bâti - Générateur photovoltaïque raccordé au réseau",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "qualipv-36-generateur-photovoltaique-electricite",
+   "title": "QualiPV Electricité - 36 kVA sur 3 jours",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "qualipv-hp-module-haute-puissance-500kva",
+   "title": "QualiPV Haute Puissance - 500 kVA RGE",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "raccordement-electrique-pv-residentiel",
+   "title": "Savoir raccorder électriquement une installation photovoltaïque pour du résidentiel",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "tereva-solaire-pv-autoconsommation-niveau-2",
+   "title": "TEREVA : solaire photovoltaïque Autoconsommation niveau 2",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "tereva-solaire-pv-autoconsommation-niveau-3",
+   "title": "TEREVA : Solaire photovoltaïque autoconsommation niveau 3",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "vendre-solaire-autoconsommation-2-jours",
+   "title": "Vendre le solaire photovoltaïque et l'autoconsommation dans le résidentiel et le petit tertiaire",
+   "category": "Photovoltaïque"
+  },
+  {
+   "slug": "initiation-installation-ballons-thermodynamiques",
+   "title": "Initiation à l'installation des ballons thermodynamiques",
+   "category": "Pompes à chaleur"
+  },
+  {
+   "slug": "initiation-installation-pac-hitachi",
+   "title": "Initiation à l'installation des pompes à chaleur Hitachi",
+   "category": "Pompes à chaleur"
+  },
+  {
+   "slug": "initiation-pac-airh2o",
+   "title": "Initiation à la PAC airH²O",
+   "category": "Pompes à chaleur"
+  },
+  {
+   "slug": "maintenance-pompe-a-chaleur",
+   "title": "Maintenance des pompes à chaleur",
+   "category": "Pompes à chaleur"
+  },
+  {
+   "slug": "qualipac-pompes-a-chaleur-habitat-individuel",
+   "title": "QualiPAC RGE - Pompes à chaleur en habitat individuel",
+   "category": "Pompes à chaleur"
+  },
+  {
+   "slug": "autorisation-de-conduite",
+   "title": "Autorisation de conduite",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "decouverte-de-l-electricite",
+   "title": "Découverte de l'électricité",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "equipier-premiere-intervention-3h30",
+   "title": "Équipier de première intervention - 3h30",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "equipier-premiere-intervention-7h",
+   "title": "Équipier de première intervention - 7h",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "habilitation-electrique-b0-h0-h0v",
+   "title": "Habilitation électrique B0, H0, H0V",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "habilitation-electrique-b1v-br-be-essai-b2v-bc",
+   "title": "Habilitation électrique B1V, BR PV, BE Essai, B2V, BC",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "habilitation-electrique-bp-photovoltaique",
+   "title": "Habilitation électrique BP, opérations élémentaires sur chaîne photovoltaïque",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "habilitation-electrique-recyclage-b0-h0-h0v",
+   "title": "Habilitation électrique recyclage B0, H0, H0V",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc",
+   "title": "Habilitation électrique recyclage B1V, BR PV, BE Essai, B2V, BC",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "habilitation-electrique-recyclage-bp-photovoltaique",
+   "title": "Habilitation électrique recyclage BP, opérations élémentaires sur chaîne photovoltaïque",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "prap-initial",
+   "title": "PRAP Initial - prévention des risques liés à l'activité physique",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "prevention-chutes-hauteur-harnais-pont-fixe",
+   "title": "Prévention des risques liés au travail en hauteur",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "sst-initial",
+   "title": "SST (santé et sécurité au travail) initial",
+   "category": "Sécurité au travail"
+  },
+  {
+   "slug": "sst-recyclage",
+   "title": "SST Recyclage",
+   "category": "Sécurité au travail"
+  }
+ ],
+ "sessions": [
+  {
+   "id": "sess-habilitation-electrique-b1v-br-be-essai-b2v-bc-2026-12-21",
+   "formationSlug": "habilitation-electrique-b1v-br-be-essai-b2v-bc",
+   "city": "Montpellier",
+   "startDate": "2026-12-21",
+   "endDate": "2026-12-23",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc-2026-12-22",
+   "formationSlug": "habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc",
+   "city": "Montpellier",
+   "startDate": "2026-12-22",
+   "endDate": "2026-12-23",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-demarches-administratives-pv-36kva-batterie-visio-2027-01-11",
+   "formationSlug": "demarches-administratives-pv-36kva-batterie-visio",
+   "city": "Distanciel",
+   "startDate": "2027-01-11",
+   "endDate": "2027-01-12",
+   "mode": "Distanciel"
+  },
+  {
+   "id": "sess-qualipv-36-generateur-photovoltaique-electricite-2027-01-19",
+   "formationSlug": "qualipv-36-generateur-photovoltaique-electricite",
+   "city": "Montpellier",
+   "startDate": "2027-01-19",
+   "endDate": "2027-01-21",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-maintenance-installations-photovoltaiques-2027-01-22",
+   "formationSlug": "maintenance-installations-photovoltaiques",
+   "city": "Montpellier",
+   "startDate": "2027-01-22",
+   "endDate": "2027-01-22",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-mise-en-service-batterie-aura-bourgeois-global-2027-01-25",
+   "formationSlug": "mise-en-service-batterie-aura-bourgeois-global",
+   "city": "Toulouse",
+   "startDate": "2027-01-25",
+   "endDate": "2027-01-25",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-prevention-chutes-hauteur-harnais-pont-fixe-2027-01-25",
+   "formationSlug": "prevention-chutes-hauteur-harnais-pont-fixe",
+   "city": "Toulouse",
+   "startDate": "2027-01-25",
+   "endDate": "2027-01-25",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-qualipv-36-generateur-photovoltaique-electricite-2027-01-26",
+   "formationSlug": "qualipv-36-generateur-photovoltaique-electricite",
+   "city": "Toulouse",
+   "startDate": "2027-01-26",
+   "endDate": "2027-01-28",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-habilitation-electrique-b0-h0-h0v-2027-01-29",
+   "formationSlug": "habilitation-electrique-b0-h0-h0v",
+   "city": "Toulouse",
+   "startDate": "2027-01-29",
+   "endDate": "2027-01-29",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-habilitation-electrique-recyclage-b0-h0-h0v-2027-01-29",
+   "formationSlug": "habilitation-electrique-recyclage-b0-h0-h0v",
+   "city": "Toulouse",
+   "startDate": "2027-01-29",
+   "endDate": "2027-01-29",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-qualipv-hp-module-haute-puissance-500kva-2027-02-01",
+   "formationSlug": "qualipv-hp-module-haute-puissance-500kva",
+   "city": "Montpellier",
+   "startDate": "2027-02-01",
+   "endDate": "2027-02-04",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-mise-en-service-batterie-aura-bourgeois-global-2027-02-01",
+   "formationSlug": "mise-en-service-batterie-aura-bourgeois-global",
+   "city": "Montpellier",
+   "startDate": "2027-02-01",
+   "endDate": "2027-02-01",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-irve-niveau-1-2027-02-02",
+   "formationSlug": "irve-niveau-1",
+   "city": "Montpellier",
+   "startDate": "2027-02-02",
+   "endDate": "2027-02-02",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-irve-niveau-p2-2027-02-03",
+   "formationSlug": "irve-niveau-p2",
+   "city": "Montpellier",
+   "startDate": "2027-02-03",
+   "endDate": "2027-02-04",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-pose-systemes-fixations-pv-surimposition-2027-02-08",
+   "formationSlug": "pose-systemes-fixations-pv-surimposition",
+   "city": "Montpellier",
+   "startDate": "2027-02-08",
+   "endDate": "2027-02-08",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-irve-niveau-1-2027-02-10",
+   "formationSlug": "irve-niveau-1",
+   "city": "Toulouse",
+   "startDate": "2027-02-10",
+   "endDate": "2027-02-10",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-irve-niveau-p2-2027-02-11",
+   "formationSlug": "irve-niveau-p2",
+   "city": "Toulouse",
+   "startDate": "2027-02-11",
+   "endDate": "2027-02-12",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-initiation-installation-climatisation-2027-02-11",
+   "formationSlug": "initiation-installation-climatisation",
+   "city": "Montpellier",
+   "startDate": "2027-02-11",
+   "endDate": "2027-02-12",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-pose-systemes-fixations-pv-surimposition-2027-02-15",
+   "formationSlug": "pose-systemes-fixations-pv-surimposition",
+   "city": "Toulouse",
+   "startDate": "2027-02-15",
+   "endDate": "2027-02-15",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-habilitation-electrique-b1v-br-be-essai-b2v-bc-2027-02-16",
+   "formationSlug": "habilitation-electrique-b1v-br-be-essai-b2v-bc",
+   "city": "Toulouse",
+   "startDate": "2027-02-16",
+   "endDate": "2027-02-18",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc-2027-02-17",
+   "formationSlug": "habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc",
+   "city": "Toulouse",
+   "startDate": "2027-02-17",
+   "endDate": "2027-02-18",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-maintenance-installations-photovoltaiques-2027-02-19",
+   "formationSlug": "maintenance-installations-photovoltaiques",
+   "city": "Toulouse",
+   "startDate": "2027-02-19",
+   "endDate": "2027-02-19",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-habilitation-electrique-b1v-br-be-essai-b2v-bc-2027-02-22",
+   "formationSlug": "habilitation-electrique-b1v-br-be-essai-b2v-bc",
+   "city": "Montpellier",
+   "startDate": "2027-02-22",
+   "endDate": "2027-02-24",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-qualipac-pompes-a-chaleur-habitat-individuel-2027-02-22",
+   "formationSlug": "qualipac-pompes-a-chaleur-habitat-individuel",
+   "city": "Toulouse",
+   "startDate": "2027-02-22",
+   "endDate": "2027-02-26",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-initiation-installation-climatisation-2027-02-22",
+   "formationSlug": "initiation-installation-climatisation",
+   "city": "Toulouse",
+   "startDate": "2027-02-22",
+   "endDate": "2027-02-23",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc-2027-02-23",
+   "formationSlug": "habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc",
+   "city": "Montpellier",
+   "startDate": "2027-02-23",
+   "endDate": "2027-02-24",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-qualipac-pompes-a-chaleur-habitat-individuel-2027-03-01",
+   "formationSlug": "qualipac-pompes-a-chaleur-habitat-individuel",
+   "city": "Montpellier",
+   "startDate": "2027-03-01",
+   "endDate": "2027-03-05",
+   "mode": "Présentiel"
+  }
+ ]
+}

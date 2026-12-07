@@ -1,0 +1,96 @@
+/* Admin du bulletin d'inscription OXIDEVE. */
+.oxbi-admin .oxbi-card {
+  max-width: 980px;
+  margin: 18px 0;
+  padding: 6px 22px 14px;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  background: #fff;
+}
+.oxbi-admin .oxbi-card h2 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+.oxbi-admin .oxbi-muted {
+  color: #787c82;
+}
+.oxbi-admin .oxbi-recipients-hint {
+  margin: 14px 0 10px;
+}
+.oxbi-admin .oxbi-search .search-box {
+  margin-top: -40px;
+}
+.oxbi-admin .oxbi-table td {
+  vertical-align: middle;
+}
+.oxbi-admin .oxbi-col-date {
+  width: 150px;
+}
+.oxbi-admin .oxbi-col-num {
+  width: 90px;
+  text-align: center;
+}
+.oxbi-admin .oxbi-col-status {
+  width: 130px;
+}
+.oxbi-admin .oxbi-col-actions {
+  width: 110px;
+}
+.oxbi-admin .oxbi-table .button .dashicons {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.oxbi-admin .oxbi-empty {
+  padding: 30px;
+  text-align: center;
+  color: #787c82;
+}
+.oxbi-admin .oxbi-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f0f0f1;
+  color: #50575e;
+  font-size: 12px;
+  line-height: 20px;
+  vertical-align: middle;
+}
+.oxbi-admin .oxbi-badge-ok {
+  background: #e6f4ea;
+  color: #1e6b34;
+}
+.oxbi-admin .oxbi-badge-ko {
+  background: #fcebeb;
+  color: #a12626;
+}
+.oxbi-admin h1 + .oxbi-badge {
+  margin-left: 10px;
+}
+.oxbi-admin .oxbi-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 6px;
+}
+.oxbi-admin .oxbi-button-danger {
+  color: #b32d2e;
+  border-color: #b32d2e;
+}
+.oxbi-admin .oxbi-button-danger:hover {
+  color: #fff;
+  border-color: #b32d2e;
+  background: #b32d2e;
+}
+.oxbi-admin .oxbi-detail {
+  border: 0;
+  box-shadow: none;
+}
+.oxbi-admin .oxbi-detail th {
+  width: 240px;
+  font-weight: 600;
+}
+@media (max-width: 782px) {
+  .oxbi-admin .oxbi-search .search-box {
+    margin-top: 0;
+  }
+}

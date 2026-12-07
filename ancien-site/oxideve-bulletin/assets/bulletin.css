@@ -1,0 +1,390 @@
+/* Bulletin d'inscription OXIDEVE.
+   Toutes les règles passent par #oxideve-bulletin : le thème et le kit
+   Elementor stylent input/select avec des sélecteurs assez forts pour
+   écraser une simple classe. */
+
+#oxideve-bulletin {
+  --oxbi-navy: #0b2a4a;
+  --oxbi-blue: #1ba1e2;
+  --oxbi-blue-soft: #e8f5fc;
+  --oxbi-line: #e1e8ef;
+  --oxbi-field: #f5f8fb;
+  --oxbi-muted: #6b7a89;
+  --oxbi-error: #d93636;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #1d2733;
+  box-sizing: border-box;
+}
+#oxideve-bulletin *,
+#oxideve-bulletin *::before,
+#oxideve-bulletin *::after {
+  box-sizing: inherit;
+}
+
+/* ---- Blocs ---- */
+#oxideve-bulletin .oxbi-block {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 26px 28px 28px;
+  border: 1px solid var(--oxbi-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(11, 42, 74, 0.06);
+  min-width: 0;
+}
+#oxideve-bulletin .oxbi-legend {
+  float: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--oxbi-line);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--oxbi-navy);
+}
+#oxideve-bulletin .oxbi-legend + * {
+  clear: both;
+}
+#oxideve-bulletin .oxbi-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--oxbi-blue), #0d6fa8);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+#oxideve-bulletin .oxbi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+#oxideve-bulletin .oxbi-wide {
+  grid-column: 1 / -1;
+}
+
+/* ---- Champs ---- */
+#oxideve-bulletin .oxbi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+}
+#oxideve-bulletin .oxbi-field[hidden] {
+  display: none;
+}
+#oxideve-bulletin .oxbi-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--oxbi-navy);
+}
+#oxideve-bulletin abbr {
+  color: var(--oxbi-error);
+  text-decoration: none;
+  border: 0;
+  cursor: help;
+}
+#oxideve-bulletin .oxbi-control {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background-color: var(--oxbi-field);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #1d2733;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#oxideve-bulletin textarea.oxbi-control {
+  height: auto;
+  min-height: 96px;
+  padding: 13px 16px;
+  resize: vertical;
+}
+#oxideve-bulletin select.oxbi-control {
+  padding-right: 44px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230b2a4a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+#oxideve-bulletin .oxbi-control::placeholder {
+  color: #9aa7b4;
+  opacity: 1;
+}
+#oxideve-bulletin .oxbi-control:hover {
+  background-color: #eef3f8;
+}
+#oxideve-bulletin .oxbi-control:focus {
+  outline: none;
+  border-color: var(--oxbi-blue);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(27, 161, 226, 0.15);
+}
+#oxideve-bulletin .oxbi-control.oxbi-invalid {
+  border-color: var(--oxbi-error);
+  background-color: #fff6f6;
+}
+
+/* ---- Sessions ---- */
+#oxideve-bulletin .oxbi-sessions-hint {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--oxbi-line);
+  border-radius: 12px;
+  color: var(--oxbi-muted);
+  font-size: 14px;
+}
+#oxideve-bulletin .oxbi-sessions-hint[hidden] {
+  display: none;
+}
+#oxideve-bulletin .oxbi-session-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+#oxideve-bulletin .oxbi-session-list:empty {
+  display: none;
+}
+#oxideve-bulletin .oxbi-session {
+  position: relative;
+  display: block;
+  margin: 0;
+  cursor: pointer;
+}
+#oxideve-bulletin .oxbi-session[hidden] {
+  display: none;
+}
+#oxideve-bulletin .oxbi-session input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+#oxideve-bulletin .oxbi-session-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 14px 44px 14px 16px;
+  border: 1.5px solid var(--oxbi-line);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+#oxideve-bulletin .oxbi-session-card::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #c5d1dc;
+  border-radius: 50%;
+  background: #fff;
+}
+#oxideve-bulletin .oxbi-session-card strong {
+  font-size: 15px;
+  color: var(--oxbi-navy);
+}
+#oxideve-bulletin .oxbi-session-date {
+  font-size: 14px;
+  color: #33475b;
+}
+#oxideve-bulletin .oxbi-session-card small {
+  font-size: 12.5px;
+  color: var(--oxbi-muted);
+}
+#oxideve-bulletin .oxbi-session:hover .oxbi-session-card {
+  border-color: #a9d8f1;
+}
+#oxideve-bulletin .oxbi-session input:focus-visible + .oxbi-session-card {
+  box-shadow: 0 0 0 4px rgba(27, 161, 226, 0.15);
+}
+#oxideve-bulletin .oxbi-session input:checked + .oxbi-session-card {
+  border-color: var(--oxbi-blue);
+  background: var(--oxbi-blue-soft);
+}
+#oxideve-bulletin .oxbi-session input:checked + .oxbi-session-card::after {
+  border-color: var(--oxbi-blue);
+  background: var(--oxbi-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center no-repeat;
+}
+#oxideve-bulletin .oxbi-session-other .oxbi-session-card {
+  border-style: dashed;
+}
+#oxideve-bulletin .oxbi-sessions.oxbi-invalid .oxbi-session-card {
+  border-color: var(--oxbi-error);
+}
+
+/* ---- Boutons ---- */
+#oxideve-bulletin .oxbi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+#oxideve-bulletin .oxbi-btn[hidden] {
+  display: none;
+}
+#oxideve-bulletin .oxbi-btn-outline {
+  margin: -6px 0 22px;
+  padding: 11px 22px;
+  border: 1.5px solid var(--oxbi-blue);
+  background: #fff;
+  color: var(--oxbi-blue);
+  font-size: 14px;
+}
+#oxideve-bulletin .oxbi-btn-outline:hover {
+  background: var(--oxbi-blue);
+  color: #fff;
+}
+#oxideve-bulletin .oxbi-btn-ghost {
+  margin-top: 18px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--oxbi-error);
+  font-size: 14px;
+}
+#oxideve-bulletin .oxbi-btn-ghost:hover {
+  text-decoration: underline;
+}
+#oxideve-bulletin .oxbi-btn-primary {
+  padding: 16px 34px;
+  border: 0;
+  background: linear-gradient(135deg, var(--oxbi-navy), #154a7a);
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 8px 20px rgba(11, 42, 74, 0.22);
+}
+#oxideve-bulletin .oxbi-btn-primary:hover {
+  background: linear-gradient(135deg, var(--oxbi-blue), #0d6fa8);
+  transform: translateY(-1px);
+}
+#oxideve-bulletin .oxbi-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+/* ---- Consentement, messages ---- */
+#oxideve-bulletin .oxbi-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 4px 0 22px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--oxbi-field);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+#oxideve-bulletin .oxbi-consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--oxbi-blue);
+}
+#oxideve-bulletin .oxbi-consent input.oxbi-invalid {
+  outline: 2px solid var(--oxbi-error);
+  outline-offset: 2px;
+}
+#oxideve-bulletin .oxbi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+#oxideve-bulletin .oxbi-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--oxbi-muted);
+}
+#oxideve-bulletin .oxbi-alert,
+#oxideve-bulletin .oxbi-error {
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #fdeeee;
+  color: #a12626;
+  font-size: 14px;
+}
+#oxideve-bulletin .oxbi-error[hidden] {
+  display: none;
+}
+#oxideve-bulletin.oxbi-success {
+  padding: 40px 32px;
+  border-radius: 16px;
+  background: #ecf8f1;
+  text-align: center;
+  color: #1d5e3a;
+}
+#oxideve-bulletin .oxbi-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: #2e9e5e;
+  color: #fff;
+  font-size: 28px;
+}
+#oxideve-bulletin.oxbi-success h3 {
+  margin: 0 0 8px;
+  color: #1d5e3a;
+}
+
+/* Champ piège anti-robots, invisible pour les visiteurs. */
+#oxideve-bulletin .oxbi-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 680px) {
+  #oxideve-bulletin .oxbi-grid {
+    grid-template-columns: 1fr;
+  }
+  #oxideve-bulletin .oxbi-block {
+    padding: 20px 18px 22px;
+  }
+  #oxideve-bulletin .oxbi-btn-primary {
+    width: 100%;
+  }
+}
