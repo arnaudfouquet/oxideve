@@ -7121,6 +7121,45 @@ main {
   left: 0;
 }
 
+/* « Voir plus » des listes repliées (prérequis, points forts, modalités). */
+.short-list-toggle {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-green);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Carte « Modalités » sur fond dégradé : le lien reprend le blanc du texte. */
+.fd-modalities .short-list-toggle {
+  color: inherit;
+}
+
+/* Modalités longues repliées derrière un intitulé court. */
+.fd-modality {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.fd-modality summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.fd-modality p {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
 /* Sidebar infos pratiques */
 .fd-aside {
   display: grid;
@@ -7215,6 +7254,39 @@ main {
 .fd-programme-days {
   display: grid;
   gap: 22px;
+}
+
+/* Contenu long replié (programme) : fondu en bas + bouton. */
+.collapsible-body {
+  position: relative;
+  overflow: hidden;
+}
+
+.collapsible.is-collapsed .collapsible-body::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, var(--color-light));
+  pointer-events: none;
+}
+
+.collapsible-toggle {
+  display: block;
+  margin: 18px auto 0;
+  padding: 12px 26px;
+  border: 2px solid var(--color-navy);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-navy);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.collapsible-toggle:hover {
+  background: var(--color-navy);
+  color: #fff;
 }
 
 .fd-day {

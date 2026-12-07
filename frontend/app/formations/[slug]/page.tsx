@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FormationCatalogCard } from "@/components/FormationCatalog";
 import { FormationSessionBooking } from "@/components/FormationSessionBooking";
+import { CollapsibleContent } from "@/components/CollapsibleContent";
+import { ModalityList } from "@/components/ModalityList";
+import { ShortList } from "@/components/ShortList";
 import { ButtonLink, Container } from "@/components/ui";
 import { getCategoryTheme, indexCategoryVisuals } from "@/lib/formation-theme";
 import { getCategoryVisuals, getFormationBySlug, getFormations, getSessionsForFormation, getSiteUrl } from "@/lib/content";
@@ -131,6 +134,17 @@ export default async function FormationDetailPage({ params }: Props) {
     ],
   };
 
+  // Pour les formations reprises des programmes, la description est l'objectif
+  // pédagogique, déjà affiché sous le titre : on ne le répète pas.
+  const showDescription = formation.description.trim() !== formation.summary.trim();
+
+  // « …accès aux formations. Référent handicap : Julie CONTET, … » -> référent seul + détail repliable.
+  // Texte des programmes : « Conformément à la réglementation (Loi du 11 février
+  // 2005… code du travail), OXIDEVE propose des adaptations… ». On l'affiche à
+  // partir de « OXIDEVE propose » : le préambule juridique alourdit sans informer.
+  const handicapStart = formation.handicapPolicy.search(/OXIDEVE propose/i);
+  const handicapText = handicapStart > 0 ? formation.handicapPolicy.slice(handicapStart) : formation.handicapPolicy;
+
   const facts: { icon: string; label: string; value: string; cpf?: boolean; funding?: boolean }[] = [
     { icon: "/assets/formations/icone-heure.svg", label: "Durée", value: formation.duration },
     { icon: "/assets/formations/icone-lieu.svg", label: "Lieu", value: displayLocation },
@@ -235,8 +249,9 @@ export default async function FormationDetailPage({ params }: Props) {
           <Container>
             <div className="fd-purpose-layout">
               <div>
+                {/* Finalité seule : la description reprend le résumé affiché
+                    sous le titre et se répétait ici. */}
                 <h2>{formation.certification}</h2>
-                <p>{formation.description}</p>
               </div>
               {/* Badge RGE et logos partenaires (Feebat...) cohabitent : le
                   premier atteste la qualification, les seconds l'organisme. */}
@@ -274,7 +289,7 @@ export default async function FormationDetailPage({ params }: Props) {
               </h2>
 
               <p className="fd-audience">{formation.audience}</p>
-              <p className="fd-description">{formation.description}</p>
+              {showDescription ? <p className="fd-description">{formation.description}</p> : null}
 
               <p className="fd-subhead">Ce que la formation vous apporte</p>
               <ol className="fd-objectives">
@@ -290,20 +305,12 @@ export default async function FormationDetailPage({ params }: Props) {
                 {formation.benefits.length ? (
                   <div className="fd-split-card">
                     <h3>Points forts</h3>
-                    <ul>
-                      {formation.benefits.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    <ShortList items={formation.benefits} />
                   </div>
                 ) : null}
                 <div className="fd-split-card">
                   <h3>Prérequis</h3>
-                  <ul>
-                    {formation.prerequisites.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                  <ShortList items={formation.prerequisites} />
                 </div>
               </div>
             </article>
@@ -327,23 +334,14 @@ export default async function FormationDetailPage({ params }: Props) {
                 </div>
                 <div className="fd-practical-item">
                   <h3>Accessibilité</h3>
-                  <p>{formation.handicapPolicy}</p>
+                  {/* La finalité figure déjà dans le bandeau bleu : pas de doublon ici. */}
+                  <p>{handicapText}</p>
                 </div>
-                {formation.certification ? (
-                  <div className="fd-practical-item">
-                    <h3>Finalité</h3>
-                    <p>{formation.certification}</p>
-                  </div>
-                ) : null}
               </div>
 
               <div className="fd-modalities">
                 <h3>Modalités pédagogiques</h3>
-                <ul>
-                  {formation.modalities.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                <ModalityList items={formation.modalities} />
               </div>
             </aside>
           </div>
@@ -359,6 +357,7 @@ export default async function FormationDetailPage({ params }: Props) {
             <p>Projetez-vous avec le détail jour par jour du programme.</p>
           </div>
 
+          <CollapsibleContent expandLabel="Afficher tout le programme" collapseLabel="Réduire le programme">
           <div className="fd-programme-days">
             {formation.programme.map((day, dayIndex) => (
               <article className="fd-day" key={day.title}>
@@ -381,6 +380,7 @@ export default async function FormationDetailPage({ params }: Props) {
               </article>
             ))}
           </div>
+          </CollapsibleContent>
         </Container>
       </section>
 

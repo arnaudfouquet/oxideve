@@ -140,16 +140,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs photovoltaïques partenaires et leur donne accès à des tarifs préférentiels sur les formations qualifiantes ainsi qu'à un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Cette formation permet-elle d'obtenir la qualification QualiPV ?",
-          "answer": "La formation donne lieu à la délivrance d’une attestation de formation ainsi qu’une attestation de réussite (ou d’échec) au titre QualiPV module Elec. Le stagiaire doit réussir le questionnaire à choix multiples (note minimum de 24/30) et l’évaluation pratique en continu."
-        },
-        {
-          "question": "Dois-je déjà avoir une habilitation électrique pour suivre cette formation ?",
-          "answer": "Oui, le stagiaire doit disposer de l’habilitation électrique BR ou BE(P) et nous transmettre copie de l’attestation (de moins de trois ans). S’il ne la possède pas, il doit compléter et nous transmettre le document « Attestation de sécurité électrique » (joint au dossier d’inscription), dans l’attente qu’il suive cette formation ; nous transmettons alors des propositions de dates pour se mettre en conformité."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 58,
         "successCount": 54
@@ -184,9 +175,9 @@
       "duration": "3 jours",
       "durationDetails": "3 jours de 7h00, soit 21 heures",
       "location": "Montpellier",
-      "audience": "Le stagiaire maîtrise les travaux liés à la couverture, l’étanchéité ainsi que les conditions et la prévention des risques liés aux travaux en hauteur. Il connait les bases de l’électricité. Maitriser le français à l’écrit et à l’oral.",
-      "summary": "Être capable de situer pour un client le contexte environnemental du photovoltaïque, l’aspect réglementaire, le marché et les labels de qualité ; Être capable d’expliquer à un client le fonctionnement d’un système photovoltaïque ; Savoir expliquer à un client les différentes étapes administratives pour la mise en œuvre d’un système photovoltaïque raccordé au réseau ; Savoir choisir une configuration de système photovoltaïque en fonction de l’usage et du bâti ; Connaitre le module photovoltaïque ; La protection des personnes ; La protection des biens et des personnes ; Savoir utiliser les EPI et se mettre en sécurité en toiture ; Connaitre les points clés d’une mise en œuvre des modules photovoltaïques.",
-      "description": "Être capable de situer pour un client le contexte environnemental du photovoltaïque, l’aspect réglementaire, le marché et les labels de qualité ; Être capable d’expliquer à un client le fonctionnement d’un système photovoltaïque ; Savoir expliquer à un client les différentes étapes administratives pour la mise en œuvre d’un système photovoltaïque raccordé au réseau ; Savoir choisir une configuration de système photovoltaïque en fonction de l’usage et du bâti ; Connaitre le module photovoltaïque ; La protection des personnes ; La protection des biens et des personnes ; Savoir utiliser les EPI et se mettre en sécurité en toiture ; Connaitre les points clés d’une mise en œuvre des modules photovoltaïques.",
+      "audience": "Couvreurs, installateurs photovoltaïques et responsables techniques",
+      "summary": "Être capable de situer pour un client le contexte environnemental du photovoltaïque, l’aspect réglementaire, le marché et les labels de qualité",
+      "description": "Être capable de situer pour un client le contexte environnemental du photovoltaïque, l’aspect réglementaire, le marché et les labels de qualité",
       "benefits": [
         "Fiches actions sur les différents risques électriques partie DC et AC",
         "Sensibilisation à la sécurité pour les travaux sur toiture",
@@ -288,12 +279,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs photovoltaïques partenaires et leur donne accès à des tarifs préférentiels sur les formations qualifiantes ainsi qu'à un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Ai-je besoin d'une expérience en couverture pour suivre cette formation ?",
-          "answer": "Oui. Le stagiaire maîtrise les travaux liés à la couverture, l’étanchéité ainsi que les conditions et la prévention des risques liés aux travaux en hauteur. Il connait les bases de l’électricité."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 47,
         "successCount": 43
@@ -325,8 +311,8 @@
       "durationDetails": "4 jours de 7h00, soit 28 heures",
       "location": "Montpellier et intra-entreprise",
       "audience": "Artisans, salariés et chefs d’entreprise d’installations électriques.",
-      "summary": "Conseiller son client sur les plans techniques, financiers ; Concevoir et dimensionner une installation ; Organise la mise en œuvre et la mise en service d’une installation ; Organiser la maintenance.",
-      "description": "Conseiller son client sur les plans techniques, financiers ; Concevoir et dimensionner une installation ; Organise la mise en œuvre et la mise en service d’une installation ; Organiser la maintenance.",
+      "summary": "Conseiller son client sur les plans techniques, financiers",
+      "description": "Conseiller son client sur les plans techniques, financiers",
       "benefits": [
         "Fiches actions sur les différents risques électriques partie DC et AC",
         "Sensibilisation à la sécurité pour les travaux sur toiture",
@@ -428,12 +414,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs photovoltaïques partenaires et leur donne accès à des tarifs préférentiels sur les formations qualifiantes ainsi qu'à un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Quels profils suivent généralement cette formation ?",
-          "answer": "Artisans, salariés et chefs d’entreprise d’installations électriques."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 28,
         "successCount": 26
@@ -960,12 +941,7 @@
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "300 EUR",
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Cette formation nécessite-t-elle une habilitation électrique ?",
-          "answer": "Oui, le stagiaire doit posséder l’habilitation électrique BRPV et nous transmettre copie de l’attestation (de moins de trois ans). S’il ne la possède pas, il doit compléter et nous transmettre le document « Attestation de sécurité électrique »."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 41,
         "successCount": 39
@@ -1147,16 +1123,7 @@
       "priceMemberLabel": null,
       "priceMember": null,
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Cette formation nécessite-t-elle une habilitation électrique ?",
-          "answer": "Le programme ne mentionne pas d’habilitation électrique. Les prérequis sont : n’avoir jamais posé de batterie AURA 1 et maitriser le français à l’écrit et à l’oral."
-        },
-        {
-          "question": "La formation couvre-t-elle uniquement la batterie AURA ?",
-          "answer": "La formation porte sur la solution résidentielle AURA de Bourgeois Global (onduleur + batterie) : caractéristiques de chaque produit (onduleur, batterie, back-up box…), schémas et règles d’installation, application Bourgeois Global, connexion des produits, maintenance et alarmes, et mise en service."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 19,
         "successCount": 18
@@ -1294,12 +1261,7 @@
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "450 EUR",
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Cette formation demande-t-elle de travailler en hauteur ?",
-          "answer": "La formation comprend une mise en situation réelle de travail sur la toiture tuile et des mises en situation pratiques sur maquettes. Se munir de gants et chaussures de sécurité."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 34,
         "successCount": 33
@@ -1430,12 +1392,7 @@
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "450 EUR",
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Cette formation nécessite-t-elle une habilitation électrique ?",
-          "answer": "Dans le cadre de l'activité de raccordement des panneaux, le salarié doit posséder l'habilitation BR PV. Nous pourrons faire manipuler uniquement les salariés habilités électriquement."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 37,
         "successCount": 36
@@ -1825,12 +1782,7 @@
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "350 EUR",
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Cette formation convient-elle à des commerciaux débutants ?",
-          "answer": "Oui, elle s’adresse aux candidats ayant une fibre commerciale, débutants ou confirmés."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 31,
         "successCount": 30
@@ -2175,12 +2127,7 @@
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "600 EUR",
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Cette formation couvre-t-elle les systèmes multi-split ?",
-          "answer": "Non, la formation porte sur l’installation d’une climatisation de type mono-split."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 35,
         "successCount": 33
@@ -2680,16 +2627,7 @@
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "350 EUR",
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Cette formation nécessite-t-elle l'attestation fluides frigorigènes ?",
-          "answer": "Les prérequis du programme sont : maitriser le français à l’écrit et à l’oral. Habilitation électrique BR fortement conseillée."
-        },
-        {
-          "question": "Cette formation couvre-t-elle les PAC air/air et air/eau ?",
-          "answer": "Oui, le module 1 présente les types de pompes à chaleur (air-air, air-eau, eau-eau, etc.)."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 39,
         "successCount": 37
@@ -2983,16 +2921,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs partenaires de pompes à chaleur et de photovoltaïque, avec un accès à des tarifs préférentiels sur les formations qualifiantes et à un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Cette formation permet-elle d'obtenir la qualification QualiPAC ?",
-          "answer": "La formation est sanctionnée par la délivrance d’une attestation d’assiduité ainsi qu’une attestation de réussite (ou d’échec) au titre QualiPAC."
-        },
-        {
-          "question": "Quelle est la durée de cette formation ?",
-          "answer": "5 jours, soit 35 heures au total."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 33,
         "successCount": 31
@@ -3113,16 +3042,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs partenaires photovoltaïque et mobilité électrique, avec un accès à des tarifs préférentiels sur les formations qualifiantes IRVE et un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Cette formation prépare-t-elle à la certification IRVE ?",
-          "answer": "Oui. Elle vise à obtenir la certification à l’issue de la formation et à être en capacité d’obtenir la certification EV Ready de niveau P1. Elle porte sur l’installation de bornes de charge, sans configuration spécifique pour la communication ou la supervision."
-        },
-        {
-          "question": "Puis-je enchaîner directement avec le niveau P2 ?",
-          "answer": "Le niveau P2 demande d’avoir suivi la formation niveau P1, ainsi que des connaissances en réseau et environnement informatique. Il porte sur l’installation de bornes de charge avec configuration spécifique pour la communication ou la supervision."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 44,
         "successCount": 42
@@ -3239,16 +3159,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs partenaires photovoltaïque et mobilité électrique, avec un accès à des tarifs préférentiels sur les formations qualifiantes IRVE et un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Dois-je avoir suivi le niveau 1 avant ce niveau P2 ?",
-          "answer": "Oui, avoir suivi la formation niveau P1 fait partie des prérequis, de même que des connaissances en réseau et environnement informatique."
-        },
-        {
-          "question": "Cette formation couvre-t-elle la supervision de plusieurs bornes ?",
-          "answer": "Oui. Elle vise l’installation de bornes de charge avec configuration spécifique pour la communication ou la supervision, et aborde notamment la conception d’une grappe de bornes de recharge avec communication embarquée et le paramétrage d’un gestionnaire de bornes de recharge."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 30,
         "successCount": 28
@@ -3498,8 +3409,8 @@
       "durationDetails": "1 journée soit 7 heures",
       "location": "Montpellier et intra-entreprise",
       "audience": "Personnel amené de façon occasionnelle ou régulière à exercer une activité en hauteur en utilisant les supports d’assurage existants (hormis travaux suspendus et au maintien)",
-      "summary": "Connaître les risques ainsi que ses devoirs et responsabilités lors d'interventions de travail en hauteur. Prendre en compte sa sécurité ainsi que celle de son entourage lors de travaux en hauteur. Acquérir les connaissances techniques relatives au travail et aux accès sur sites équipés (ancrages fixes ou temporaires). Rendre compte des anomalies et difficultés rencontrées lors de ses interventions en hauteur.",
-      "description": "Connaître les risques ainsi que ses devoirs et responsabilités lors d'interventions de travail en hauteur. Prendre en compte sa sécurité ainsi que celle de son entourage lors de travaux en hauteur. Acquérir les connaissances techniques relatives au travail et aux accès sur sites équipés (ancrages fixes ou temporaires). Rendre compte des anomalies et difficultés rencontrées lors de ses interventions en hauteur.",
+      "summary": "Connaître les risques ainsi que ses devoirs et responsabilités lors d'interventions de travail en hauteur",
+      "description": "Connaître les risques ainsi que ses devoirs et responsabilités lors d'interventions de travail en hauteur",
       "benefits": [],
       "objectives": [
         "Connaître les risques ainsi que ses devoirs et responsabilités lors d'interventions de travail en hauteur",
@@ -3793,12 +3704,7 @@
       "priceMemberLabel": null,
       "priceMember": null,
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Cette formation délivre-t-elle un certificat reconnu ?",
-          "answer": "Oui, elle délivre le certificat de Sauveteur Secouriste du Travail et une attestation de fin de formation. Un livret SST est remis à chaque stagiaire."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 71,
         "successCount": 70
@@ -3905,12 +3811,7 @@
       "priceMemberLabel": null,
       "priceMember": null,
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Dans quel délai dois-je suivre ce recyclage ?",
-          "answer": "Le recyclage s’adresse aux personnes titulaires du certificat SST de 24 mois maximum."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 54,
         "successCount": 53
@@ -3939,8 +3840,8 @@
       "durationDetails": "1 jour soit 7h00",
       "location": "Montpellier et distanciel",
       "audience": "Tout public.",
-      "summary": "Découvrir les bases de l’intelligence artificielle (IA) et comprendre ses concepts fondamentaux. Apprendre à utiliser des outils d’IA générative de manière simple et efficace, tout en intégrant une réflexion éthique et critique sur son utilisation dans des contextes professionnels et personnels.",
-      "description": "Découvrir les bases de l’intelligence artificielle (IA) et comprendre ses concepts fondamentaux. Apprendre à utiliser des outils d’IA générative de manière simple et efficace, tout en intégrant une réflexion éthique et critique sur son utilisation dans des contextes professionnels et personnels.",
+      "summary": "Découvrir les bases de l’intelligence artificielle (IA) et comprendre ses concepts fondamentaux.",
+      "description": "Découvrir les bases de l’intelligence artificielle (IA) et comprendre ses concepts fondamentaux.",
       "benefits": [
         "Vidéoprojecteur, paperboard, support de cours.",
         "La formation alterne apports théoriques et mise en pratique immédiate individuelle au travers d'exercices pratiques.",
@@ -4026,16 +3927,7 @@
       "priceMemberLabel": null,
       "priceMember": null,
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Ai-je besoin de connaissances techniques pour suivre cette formation ?",
-          "answer": "Non, la formation s’adresse à tout public ; le prérequis est d’avoir des connaissances générales en informatique."
-        },
-        {
-          "question": "Cette formation aborde-t-elle la confidentialité des données ?",
-          "answer": "Oui, le module 4 aborde les implications éthiques de l’IA, notamment la vie privée et la manipulation des données."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 49,
         "successCount": 48
@@ -4066,7 +3958,7 @@
       "duration": "1 jour",
       "durationDetails": "1 jour soit 7h00 en présentiel ou distanciel",
       "location": "Présentiel ou distanciel",
-      "audience": "Connaissance de l’environnement Windows",
+      "audience": "Toute personne débutant sur Excel",
       "summary": "Savoir utiliser les principales fonctionnalités afin de gagner du temps dans son travail quotidien de gestion des données.",
       "description": "Savoir utiliser les principales fonctionnalités afin de gagner du temps dans son travail quotidien de gestion des données.",
       "benefits": [
@@ -4131,12 +4023,7 @@
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "250 EUR",
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Cette formation convient-elle à un débutant complet sur Excel ?",
-          "answer": "Le seul prérequis indiqué est la connaissance de l’environnement Windows."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 63,
         "successCount": 62
@@ -4167,9 +4054,9 @@
       "duration": "1 jour",
       "durationDetails": "1 jour soit 7h00 en présentiel ou distanciel",
       "location": "Présentiel ou distanciel",
-      "audience": "Connaitre Excel niveau intermédiaire et utilisation régulière d’Excel.",
-      "summary": "Maitriser la gestion d’un tableau multi feuilles afin d’optimiser, automatiser et fiabiliser son travail quotidien de gestion. Savoir utiliser les fonctionnalités avancées et les formules complexes.",
-      "description": "Maitriser la gestion d’un tableau multi feuilles afin d’optimiser, automatiser et fiabiliser son travail quotidien de gestion. Savoir utiliser les fonctionnalités avancées et les formules complexes.",
+      "audience": "Utilisateurs ayant suivi Excel niveau 1 ou disposant de bases équivalentes",
+      "summary": "Maitriser la gestion d’un tableau multi feuilles afin d’optimiser, automatiser et fiabiliser son travail quotidien de gestion.",
+      "description": "Maitriser la gestion d’un tableau multi feuilles afin d’optimiser, automatiser et fiabiliser son travail quotidien de gestion.",
       "benefits": [
         "Méthodes ludiques et participatives basées sur l’application de la théorie par des exercices pratiques",
         "Support papier."
@@ -4234,16 +4121,7 @@
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "250 EUR",
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Dois-je avoir suivi le niveau 1 pour accéder à ce niveau 2 ?",
-          "answer": "Le prérequis est de connaître Excel niveau intermédiaire et d’utiliser Excel régulièrement."
-        },
-        {
-          "question": "Cette formation couvre-t-elle les tableaux croisés dynamiques ?",
-          "answer": "Oui, le programme comprend la mise en forme d’un tableau croisé dynamique, le regroupement des champs et la gestion experte des tableaux croisés dynamiques."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 48,
         "successCount": 46
@@ -4320,12 +4198,7 @@
       "priceMemberLabel": null,
       "priceMember": null,
       "memberProgram": null,
-      "faq": [
-        {
-          "question": "Dois-je maîtriser les tableaux croisés dynamiques avant cette formation ?",
-          "answer": "Le prérequis indiqué est de connaître Excel niveau 2."
-        }
-      ],
+      "faq": [],
       "stats": {
         "participantsLastYear": 33,
         "successCount": 31
@@ -4674,16 +4547,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs partenaires, avec un accès à des tarifs préférentiels sur les formations et un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Cette formation délivre-t-elle directement l'habilitation électrique ?",
-          "answer": "Non. L’habilitation est délivrée par l'employeur et elle est limitée aux attributions confiées au travailleur. La formation donne lieu à la délivrance d’une attestation de fin de formation et d’un titre d’habilitation selon les compétences acquises."
-        },
-        {
-          "question": "Tous les combien faut-il se recycler ?",
-          "answer": "L’employeur délivre, maintient ou renouvelle l'habilitation selon les modalités prévues par les normes applicables : tous les 3 ans et chaque fois que nécessaire."
-        }
-      ],
+      "faq": [],
       "stats": null,
       "gallery": [],
       "id": "habilitation-electrique-b0-h0-h0v",
@@ -4872,16 +4736,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs partenaires, avec un accès à des tarifs préférentiels sur les formations et un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Cette formation délivre-t-elle directement l'habilitation électrique ?",
-          "answer": "Non. L’habilitation est délivrée par l'employeur et elle est limitée aux attributions confiées au travailleur. La formation permet le maintien du titre d’habilitation selon les compétences acquises."
-        },
-        {
-          "question": "Tous les combien faut-il se recycler ?",
-          "answer": "L’employeur délivre, maintient ou renouvelle l'habilitation selon les modalités prévues par les normes applicables : tous les 3 ans et chaque fois que nécessaire."
-        }
-      ],
+      "faq": [],
       "stats": null,
       "gallery": [],
       "id": "habilitation-electrique-recyclage-b0-h0-h0v",
@@ -5071,16 +4926,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs partenaires, avec un accès à des tarifs préférentiels sur les formations et un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Cette formation délivre-t-elle directement l'habilitation électrique ?",
-          "answer": "Non. L’habilitation est délivrée par l'employeur et elle est limitée aux attributions confiées au travailleur. À l’issue de la formation, une attestation de fin de formation est délivrée et le titre d’habilitation est établi selon les compétences acquises."
-        },
-        {
-          "question": "Tous les combien faut-il se recycler ?",
-          "answer": "L’employeur délivre, maintient ou renouvelle l'habilitation selon les modalités prévues par les normes applicables : tous les 3 ans et chaque fois que nécessaire."
-        }
-      ],
+      "faq": [],
       "stats": null,
       "gallery": [],
       "id": "habilitation-electrique-b1v-br-be-essai-b2v-bc",
@@ -5268,16 +5114,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs partenaires, avec un accès à des tarifs préférentiels sur les formations et un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Cette formation délivre-t-elle directement l'habilitation électrique ?",
-          "answer": "Non. L’habilitation est délivrée par l'employeur et elle est limitée aux attributions confiées au travailleur. À l’issue de la formation, une attestation de fin de formation est délivrée et le titre d’habilitation est établi selon les compétences acquises."
-        },
-        {
-          "question": "Tous les combien faut-il se recycler ?",
-          "answer": "L’employeur délivre, maintient ou renouvelle l'habilitation selon les modalités prévues par les normes applicables : tous les 3 ans et chaque fois que nécessaire."
-        }
-      ],
+      "faq": [],
       "stats": null,
       "gallery": [],
       "id": "habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc",
@@ -5454,16 +5291,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs partenaires, avec un accès à des tarifs préférentiels sur les formations et un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Cette formation délivre-t-elle directement l'habilitation électrique ?",
-          "answer": "Non. L’habilitation est délivrée par l'employeur et elle est limitée aux attributions confiées au travailleur. À l’issue de la formation, une attestation de fin de formation est délivrée et le titre d’habilitation est établi selon les compétences acquises."
-        },
-        {
-          "question": "Tous les combien faut-il se recycler ?",
-          "answer": "L’employeur délivre, maintient ou renouvelle l'habilitation selon les modalités prévues par les normes applicables : tous les 3 ans et chaque fois que nécessaire."
-        }
-      ],
+      "faq": [],
       "stats": null,
       "gallery": [],
       "id": "habilitation-electrique-bp-photovoltaique",
@@ -5645,16 +5473,7 @@
         "name": "Club Intellia",
         "description": "Le Club Intellia regroupe les installateurs partenaires, avec un accès à des tarifs préférentiels sur les formations et un accompagnement technique continu."
       },
-      "faq": [
-        {
-          "question": "Cette formation délivre-t-elle directement l'habilitation électrique ?",
-          "answer": "Non. L’habilitation est délivrée par l'employeur et elle est limitée aux attributions confiées au travailleur. À l’issue de la formation, une attestation de fin de formation est délivrée et le titre d’habilitation est établi selon les compétences acquises."
-        },
-        {
-          "question": "Tous les combien faut-il se recycler ?",
-          "answer": "L’employeur délivre, maintient ou renouvelle l'habilitation selon les modalités prévues par les normes applicables : tous les 3 ans et chaque fois que nécessaire."
-        }
-      ],
+      "faq": [],
       "stats": null,
       "gallery": [],
       "id": "habilitation-electrique-recyclage-bp-photovoltaique",
@@ -5878,8 +5697,8 @@
       "duration": "1 jour",
       "durationDetails": "1 jour soit 7h00 / jour.",
       "audience": "Personnel amené à conduire des équipements de travail mobiles ou de levage.",
-      "summary": "L'objectif principal de la formation est de maîtriser l'utilisation sécurisée d'un monte-meubles ou d'un monte-matériaux. Les participants apprendront également à entretenir l'équipement et à déceler toute anomalie potentielle.",
-      "description": "L'objectif principal de la formation est de maîtriser l'utilisation sécurisée d'un monte-meubles ou d'un monte-matériaux. Les participants apprendront également à entretenir l'équipement et à déceler toute anomalie potentielle.",
+      "summary": "L'objectif principal de la formation est de maîtriser l'utilisation sécurisée d'un monte-meubles ou d'un monte-matériaux.",
+      "description": "L'objectif principal de la formation est de maîtriser l'utilisation sécurisée d'un monte-meubles ou d'un monte-matériaux.",
       "benefits": [],
       "objectives": [
         "L'objectif principal de la formation est de maîtriser l'utilisation sécurisée d'un monte-meubles ou d'un monte-matériaux.",
