@@ -287,14 +287,16 @@ export default async function FormationDetailPage({ params }: Props) {
               </ol>
 
               <div className="fd-split">
-                <div className="fd-split-card">
-                  <h3>Points forts</h3>
-                  <ul>
-                    {formation.benefits.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
+                {formation.benefits.length ? (
+                  <div className="fd-split-card">
+                    <h3>Points forts</h3>
+                    <ul>
+                      {formation.benefits.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
                 <div className="fd-split-card">
                   <h3>Prérequis</h3>
                   <ul>
@@ -360,8 +362,11 @@ export default async function FormationDetailPage({ params }: Props) {
           <div className="fd-programme-days">
             {formation.programme.map((day, dayIndex) => (
               <article className="fd-day" key={day.title}>
+                {/* Un programme non découpé par jour tient en un seul bloc :
+                    l'étiqueter « Jour 1 » serait faux pour une formation de 3 jours. */}
                 <p className="fd-day-title">
-                  <strong>Jour {dayIndex + 1} :</strong> <em>{day.title}</em>
+                  {formation.programme.length > 1 ? <strong>Jour {dayIndex + 1} :</strong> : null}{" "}
+                  <em>{day.title}</em>
                 </p>
                 {day.sequences.map((sequence) => (
                   <div className="fd-sequence" key={sequence.title}>
