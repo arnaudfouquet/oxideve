@@ -52,6 +52,25 @@ async function main() {
   const { formations, sessions } = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 
   try {
+    /*
+     * Une fois le catalogue chargé, c'est l'admin qui fait foi. Ce script est
+     * lancé à chaque déploiement : sans ce garde-fou, il réécrivait toutes les
+     * fiches (les corrections faites dans l'admin étaient perdues), supprimait
+     * les formations créées dans l'admin et recréait les sessions supprimées.
+     * Pour recharger volontairement le fichier : SEED_FORCE=true npm run db:seed
+     */
+    const existing = await prisma.formation.count();
+    if (existing > 0 && process.env.SEED_FORCE !== "true") {
+      console.log(
+        `Catalogue déjà en base (${existing} formations) : rien n'est modifié, les changements faits dans l'admin sont conservés. ` +
+          "Pour écraser la base avec shared/catalog-data.json : SEED_FORCE=true npm run db:seed"
+      );
+      return;
+    }
+    if (existing > 0) {
+      console.warn("[seedCatalog] SEED_FORCE=true : les fiches et sessions du catalogue écrasent celles de la base.");
+    }
+
     for (const formation of formations) {
       await prisma.formation.upsert({
         where: { slug: formation.slug },

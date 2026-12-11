@@ -132,14 +132,28 @@ const manualRegistrationSchema = z.object({
   message: z.string().max(1000).optional().default(""),
 });
 
+/*
+ * Limites calées sur les programmes officiels repris mot pour mot (décembre
+ * 2026) : jusqu'à 29 points par séquence, 12 séquences par jour, des
+ * modalités de près de 500 caractères, et des séquences sans points
+ * (« Bilan de la journée »). Les anciennes limites refusaient 30 fiches sur 49.
+ */
 const programmeSequenceSchema = z.object({
-  title: z.string().min(2).max(200),
-  points: z.array(z.string().min(2).max(400)).min(1).max(15),
+  title: z.string().min(2).max(400),
+  // L'éditeur de programme envoie les lignes telles quelles : une ligne
+  // ajoutée puis laissée vide bloquait tout l'enregistrement. On l'ignore.
+  points: z.preprocess(
+    (value) =>
+      Array.isArray(value)
+        ? value.map((item) => (typeof item === "string" ? item.trim() : item)).filter((item) => item !== "")
+        : value,
+    z.array(z.string().min(1).max(1000)).max(60)
+  ),
 });
 
 const programmeDaySchema = z.object({
-  title: z.string().min(2).max(200),
-  sequences: z.array(programmeSequenceSchema).min(1).max(10),
+  title: z.string().min(2).max(400),
+  sequences: z.array(programmeSequenceSchema).min(1).max(40),
 });
 
 const formationSchema = z.object({
@@ -148,21 +162,24 @@ const formationSchema = z.object({
   shortTitle: z.string().min(2).max(80),
   category: z.string().min(2).max(100),
   duration: z.string().min(2).max(60),
-  durationDetails: z.string().min(10).max(1000),
+  // « 3h30 » est une durée détaillée valable.
+  durationDetails: z.string().min(2).max(1000),
   location: z.string().min(2).max(160),
-  audience: z.string().min(2).max(240),
-  summary: z.string().min(10).max(500),
-  description: z.string().min(20).max(4000),
-  benefits: z.array(z.string().min(2).max(200)).min(1).max(10),
-  objectives: z.array(z.string().min(2).max(200)).min(1).max(10),
-  prerequisites: z.array(z.string().min(2).max(240)).min(1).max(12),
-  modalities: z.array(z.string().min(2).max(240)).min(1).max(12),
+  audience: z.string().min(2).max(600),
+  summary: z.string().min(10).max(1000),
+  description: z.string().min(10).max(4000),
+  // Liste vide acceptée : le bloc « Points forts » est alors masqué.
+  benefits: z.array(z.string().min(2).max(1000)).max(30),
+  objectives: z.array(z.string().min(2).max(1000)).min(1).max(30),
+  prerequisites: z.array(z.string().min(2).max(1000)).min(1).max(30),
+  modalities: z.array(z.string().min(2).max(1500)).min(1).max(30),
   programme: z.array(programmeDaySchema).min(1).max(20),
   certification: z.string().min(10).max(1000),
   price: z.string().min(2).max(60),
   priceDetails: z.string().min(10).max(1000),
-  successRate: z.string().min(2).max(120),
-  handicapPolicy: z.string().min(10).max(1200),
+  // Pas encore de taux pour certaines formations : champ vide accepté.
+  successRate: z.string().max(200),
+  handicapPolicy: z.string().min(10).max(2000),
   levelLabel: z.string().max(60).optional().default(""),
   subCategory: z.string().max(80).optional().default(""),
   cpfEligible: z.coerce.boolean().optional().default(false),

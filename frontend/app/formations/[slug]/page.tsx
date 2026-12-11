@@ -328,10 +328,12 @@ export default async function FormationDetailPage({ params }: Props) {
                     <strong>{formation.price}</strong> {formation.priceDetails}
                   </p>
                 </div>
-                <div className="fd-practical-item">
-                  <h3>Réussite</h3>
-                  <p>{formation.successRate}</p>
-                </div>
+                {formation.successRate.trim() ? (
+                  <div className="fd-practical-item">
+                    <h3>Réussite</h3>
+                    <p>{formation.successRate}</p>
+                  </div>
+                ) : null}
                 <div className="fd-practical-item">
                   <h3>Accessibilité</h3>
                   {/* La finalité figure déjà dans le bandeau bleu : pas de doublon ici. */}
