@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui";
-import { getCategoryTheme, type CategoryVisual } from "@/lib/formation-theme";
+import { getCategoryTheme, hasBuiltInSubCategoryPhoto, type CategoryVisual } from "@/lib/formation-theme";
 import type { FormationDraft } from "@/components/admin/types";
 import type { Formation } from "../../../shared/types";
 /** "50% 30%" -> [50, 30], avec repli sur le centre si la valeur est vide. */
@@ -394,11 +394,28 @@ export function CategoryVisualsPanel({
         {entries.map((entry) => {
           const key = `${entry.scope}:${entry.name}`;
           const visual = visuals[key] || { scope: entry.scope, name: entry.name };
+          // Les autres réglages servent à l'aperçu : une sous-catégorie hérite
+          // de la photo envoyée pour sa catégorie.
+          const inherited = { ...visuals };
+          delete inherited[key];
+          const ownPhotoSubs =
+            entry.scope === "category"
+              ? entries
+                  .filter(
+                    (row) =>
+                      row.scope === "subCategory" &&
+                      row.parent === entry.name &&
+                      (visuals[`subCategory:${row.name}`]?.image || hasBuiltInSubCategoryPhoto(row.name)),
+                  )
+                  .map((row) => row.name)
+              : [];
 
           return (
             <CategoryVisualRow
               busy={savingKey === key}
               entry={entry}
+              inherited={inherited}
+              ownPhotoSubs={ownPhotoSubs}
               key={key}
               onChange={(patch) => update(key, patch)}
               onError={onError}
@@ -416,6 +433,8 @@ export function CategoryVisualsPanel({
 function CategoryVisualRow({
   entry,
   visual,
+  inherited,
+  ownPhotoSubs,
   busy,
   onChange,
   onSave,
@@ -423,6 +442,8 @@ function CategoryVisualRow({
 }: {
   entry: { scope: "category" | "subCategory"; name: string; parent?: string; count: number };
   visual: CategoryVisual;
+  inherited: Record<string, CategoryVisual>;
+  ownPhotoSubs: string[];
   busy: boolean;
   onChange: (patch: Partial<CategoryVisual>) => void;
   onSave: () => void;
@@ -430,12 +451,18 @@ function CategoryVisualRow({
 }) {
   const [uploading, setUploading] = useState(false);
 
-  // Aperçu : la photo saisie ici, sinon celle héritée du thème.
+  // Aperçu : la photo saisie ici, sinon celle qu'on hériterait sans ce réglage,
+  // calculée comme sur le site public.
   const theme = getCategoryTheme(
     entry.scope === "category" ? entry.name : entry.parent || "",
     entry.scope === "subCategory" ? entry.name : null,
+    undefined,
+    inherited,
   );
   const image = visual.image || theme.banner;
+  // Une photo envoyée pour la catégorie s'impose à toutes ses sous-catégories ;
+  // un simple recadrage, lui, ne touche pas celles qui ont leur propre photo.
+  const untouchedSubs = visual.image ? ownPhotoSubs.filter((name) => inherited[`subCategory:${name}`]?.image) : ownPhotoSubs;
 
   async function handleUpload(file: File | undefined) {
     if (!file) return;
@@ -466,6 +493,11 @@ function CategoryVisualRow({
           {entry.scope === "category" ? "Catégorie" : `Sous-catégorie de ${entry.parent}`} · {entry.count} formation
           {entry.count > 1 ? "s" : ""}
         </span>
+        {untouchedSubs.length ? (
+          <span className="admin-visual-note">
+            Ont leur propre photo, à régler sur leur ligne : {untouchedSubs.join(", ")}.
+          </span>
+        ) : null}
 
         <label className="admin-upload-button">
           <input

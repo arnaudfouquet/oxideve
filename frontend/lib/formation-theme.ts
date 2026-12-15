@@ -125,6 +125,11 @@ const SUBCATEGORY_BANNERS: Record<string, { url: string; banner: string; tile: s
   },
 };
 
+/** Vrai si la sous-catégorie a une photo intégrée, distincte de celle de sa catégorie. */
+export function hasBuiltInSubCategoryPhoto(subCategory: string) {
+  return Boolean(SUBCATEGORY_BANNERS[subCategory]);
+}
+
 /** Visuel saisi dans l'admin pour une catégorie ou une sous-catégorie. */
 export type CategoryVisual = {
   scope: "category" | "subCategory";
@@ -145,9 +150,9 @@ export function indexCategoryVisuals(visuals: CategoryVisual[]): Record<string, 
 
 /**
  * Visuel à afficher pour une formation, du plus précis au plus général :
- * réglage de la formation, puis visuel admin de la sous-catégorie, puis valeur
- * codée de la sous-catégorie, puis visuel admin de la catégorie, puis valeur
- * codée de la catégorie. `bannerPosition` sert à la page formation,
+ * réglage de la formation, visuel admin de la sous-catégorie, photo admin de la
+ * catégorie, photo codée de la sous-catégorie, cadrage admin de la catégorie,
+ * puis valeur codée de la catégorie. `bannerPosition` sert à la page formation,
  * `tilePosition` à la tuile du catalogue : les deux sont indépendants.
  */
 export function getCategoryTheme(
@@ -162,26 +167,31 @@ export function getCategoryTheme(
   const adminSub = subCategory ? visuals?.[`subCategory:${subCategory}`] : undefined;
   const adminCategory = visuals?.[`category:${category}`];
 
-  // Première valeur non vide de la liste, du plus précis au plus général.
-  const pick = (...values: (string | null | undefined)[]) => values.find((value) => value) || undefined;
+  type Layer = { image?: string | null; bannerPosition?: string | null; tilePosition?: string | null };
+
+  // Couches du plus précis au plus général. Une photo de catégorie envoyée
+  // depuis l'admin remplace les photos de sous-catégorie codées en dur ; un
+  // simple cadrage de catégorie, lui, ne vaut que pour la photo de catégorie.
+  const layers: (Layer | undefined)[] = [
+    overrides ? { image: overrides.bannerImage, ...overrides } : undefined,
+    adminSub,
+    adminCategory?.image ? adminCategory : undefined,
+    sub ? { image: sub.url, bannerPosition: sub.banner, tilePosition: sub.tile } : undefined,
+    adminCategory?.image ? undefined : adminCategory,
+    { image: base.banner, bannerPosition: base.bannerPosition, tilePosition: base.tilePosition },
+  ];
+
+  // Le cadrage doit rester lié à la photo réellement affichée : on ne regarde
+  // que les couches situées au-dessus de celle qui fournit la photo.
+  const imageIndex = layers.findIndex((layer) => layer?.image);
+  const relevant = layers.slice(0, imageIndex + 1);
+  const pick = (key: "bannerPosition" | "tilePosition") =>
+    relevant.map((layer) => layer?.[key]).find((value) => value) || undefined;
 
   return {
     ...base,
-    banner:
-      pick(overrides?.bannerImage, adminSub?.image, sub?.url, adminCategory?.image, base.banner) || base.banner,
-    bannerPosition: pick(
-      overrides?.bannerPosition,
-      adminSub?.bannerPosition,
-      sub?.banner,
-      adminCategory?.bannerPosition,
-      base.bannerPosition,
-    ),
-    tilePosition: pick(
-      overrides?.tilePosition,
-      adminSub?.tilePosition,
-      sub?.tile,
-      adminCategory?.tilePosition,
-      base.tilePosition,
-    ),
+    banner: layers[imageIndex]?.image || base.banner,
+    bannerPosition: pick("bannerPosition"),
+    tilePosition: pick("tilePosition"),
   };
 }

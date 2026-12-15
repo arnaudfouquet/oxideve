@@ -9,6 +9,7 @@ import { Drawer } from "@/components/admin/Drawer";
 import { ReviewsPanel } from "@/components/admin/ReviewsPanel";
 import { FeedbackPanel } from "@/components/admin/FeedbackPanel";
 import { InscriptionDocumentsPanel } from "@/components/admin/InscriptionDocumentsPanel";
+import { BulletinLinksDialog } from "@/components/admin/BulletinLinksDialog";
 import { CategoryVisualsPanel, FormationBannerField } from "@/components/admin/VisualsPanels";
 import { ArticleSeoPanel } from "@/components/admin/ArticleSeoPanel";
 import type { ArticleDraft, FormationDraft } from "@/components/admin/types";
@@ -174,6 +175,14 @@ const SUB_CATEGORY_SUGGESTIONS: Record<string, string[]> = {
   "Sécurité au travail": ["Électricité", "Travail en hauteur", "Sauveteur secouriste du travail", "Incendie"],
 };
 
+/**
+ * Dossiers d'inscription (documents + message type envoyés au prospect) :
+ * l'équipe préfère envoyer le bulletin seul, l'écran et le bouton d'envoi
+ * sont donc masqués. Le code et l'API restent en place : passer à true pour
+ * les réafficher.
+ */
+const SHOW_DOSSIERS = false;
+
 const NAV_ITEMS: { value: Section; label: string; icon: string }[] = [
   { value: "dashboard", label: "Dashboard", icon: "◧" },
   { value: "sessions", label: "Sessions", icon: "◷" },
@@ -186,7 +195,7 @@ const NAV_ITEMS: { value: Section; label: string; icon: string }[] = [
   { value: "retours", label: "Retours", icon: "✉" },
   { value: "dossiers", label: "Dossiers", icon: "▤" },
   { value: "accounts", label: "Comptes", icon: "◉" },
-];
+].filter((item) => SHOW_DOSSIERS || item.value !== "dossiers") as { value: Section; label: string; icon: string }[];
 
 function StatusBadge({ label, tone = "default" }: { label: string; tone?: "default" | "accent" | "soft" | "negative" }) {
   return <span className={`admin-status-badge admin-status-badge-${tone}`}>{label}</span>;
@@ -223,6 +232,7 @@ export function AdminWorkspace({
   initialParticipants,
 }: Props) {
   const [section, setSection] = useState<Section>("dashboard");
+  const [bulletinLinksOpen, setBulletinLinksOpen] = useState(false);
   const [articles, setArticles] = useState(initialArticles);
   const [formations, setFormations] = useState(initialFormations);
   const [sessions, setSessions] = useState(initialSessions);
@@ -1870,7 +1880,7 @@ export function AdminWorkspace({
 
       {section === "retours" ? <FeedbackPanel onError={setError} onFeedback={setFeedback} /> : null}
 
-      {section === "dossiers" ? (
+      {SHOW_DOSSIERS && section === "dossiers" ? (
         <InscriptionDocumentsPanel formations={formations} onError={setError} onFeedback={setFeedback} />
       ) : null}
 
@@ -2242,8 +2252,20 @@ export function AdminWorkspace({
               <div>
                 <h2>Inscriptions</h2>
               </div>
-              <Button onClick={openManualRegistrationDrawer}>Ajouter une inscription</Button>
+              <div className="admin-heading-actions">
+                <Button onClick={() => setBulletinLinksOpen(true)} variant="secondary">
+                  Bulletin d&apos;inscription
+                </Button>
+                <Button onClick={openManualRegistrationDrawer}>Ajouter une inscription</Button>
+              </div>
             </div>
+
+            <BulletinLinksDialog
+              formations={formations}
+              onClose={() => setBulletinLinksOpen(false)}
+              open={bulletinLinksOpen}
+              sessions={sessions}
+            />
 
             <div className="admin-filter-grid admin-filter-grid-compact">
               <label><span>Recherche</span><input className="ui-field" value={participantSearch} onChange={(event) => setParticipantSearch(event.target.value)} placeholder="Nom, entreprise, email..." /></label>
@@ -2393,7 +2415,7 @@ export function AdminWorkspace({
                           {copiedKey === `registration-bulletin-${row.registrationId || row.id}` ? "✓" : "⧉"}
                         </button>
                       ) : null}
-                      {row.status !== "Non intéressé" && row.status !== "Inscription complétée" ? (
+                      {SHOW_DOSSIERS && row.status !== "Non intéressé" && row.status !== "Inscription complétée" ? (
                         <button
                           className="admin-icon-button"
                           onClick={(event) => {
