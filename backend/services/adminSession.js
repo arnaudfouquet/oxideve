@@ -3,8 +3,29 @@ const crypto = require("crypto");
 const COOKIE_NAME = "oxideve_admin_session";
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
+/**
+ * Clé de signature des cookies admin : ADMIN_SESSION_SECRET (32 caractères
+ * aléatoires minimum). Sans elle, plus de valeur codée en dur (le dépôt est
+ * public, elle permettait de fabriquer un cookie admin) : une clé aléatoire est
+ * tirée au démarrage, partagée via globalThis entre la copie Express et la copie
+ * Next de ce module. Effet : les admins doivent se reconnecter après chaque
+ * redémarrage, d'où l'avertissement.
+ */
 function getSecret() {
-  return process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD || "oxideve-dev-secret";
+  if (process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 16) {
+    return process.env.ADMIN_SESSION_SECRET;
+  }
+
+  if (!globalThis.__oxideveAdminSessionSecret) {
+    globalThis.__oxideveAdminSessionSecret = crypto.randomBytes(32).toString("hex");
+    if (process.env.NODE_ENV === "production") {
+      console.warn(
+        "[adminSession] ADMIN_SESSION_SECRET absent ou trop court : clé aléatoire utilisée, les sessions admin tombent à chaque redémarrage.",
+      );
+    }
+  }
+
+  return globalThis.__oxideveAdminSessionSecret;
 }
 
 function sign(value) {

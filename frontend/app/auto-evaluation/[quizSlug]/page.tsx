@@ -23,6 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: quiz ? quiz.title : "Auto-évaluation",
     description: "Auto-évaluation à réaliser avant votre formation Oxideve.",
+    // Lien personnel envoyé par email (nom et email dans l'URL) : jamais indexé.
+    robots: { index: false, follow: false },
   };
 }
 
@@ -40,7 +42,7 @@ export default async function AutoEvaluationPage({ params, searchParams }: Props
       <div className="container">
         <div className="page-title">
           <span className="eyebrow">Auto-évaluation</span>
-          <h1>{quiz.title}</h1>
+          <h1 className="quiz-page-title">{quiz.title}</h1>
           <Text tone="muted">
             Cette auto-évaluation vous permet de situer votre niveau de connaissances avant la formation. Elle n&apos;est pas
             notée pour votre dossier : elle sert uniquement à adapter l&apos;accompagnement pédagogique.

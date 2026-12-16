@@ -14,5 +14,7 @@ export default async function AdminLoginPage({
   searchParams: Promise<{ next?: string }>;
 }) {
   const { next } = await searchParams;
-  return <AdminLoginForm nextPath={next || "/admin"} />;
+  // Uniquement une page de l'admin : ni javascript:, ni site externe, ni //hote.
+  const safeNext = typeof next === "string" && /^\/admin(\/|\?|$)/.test(next) && !next.startsWith("//") ? next : "/admin";
+  return <AdminLoginForm nextPath={safeNext} />;
 }

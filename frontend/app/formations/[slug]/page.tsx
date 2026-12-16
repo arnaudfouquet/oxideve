@@ -7,7 +7,7 @@ import { ModalityList } from "@/components/ModalityList";
 import { ShortList } from "@/components/ShortList";
 import { ButtonLink, Container } from "@/components/ui";
 import { getCategoryTheme, indexCategoryVisuals } from "@/lib/formation-theme";
-import { getCategoryVisuals, getFormationBySlug, getFormations, getSessionsForFormation, getSiteUrl } from "@/lib/content";
+import { cleanSeoDescription, cleanSeoTitle, getCategoryVisuals, getFormationBySlug, getFormations, getSessionsForFormation, getSiteUrl } from "@/lib/content";
 import type { Formation } from "../../../../shared/types";
 
 export const dynamic = "force-dynamic";
@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Le gabarit du layout ajoute déjà « | Oxideve » : le répéter ici donnait
   // « ... | Oxideve | Oxideve » et gaspillait la place affichée par Google.
   // On privilégie le seoTitle, qui contient le mot « Formation ».
-  const title = formation.seoTitle?.trim() || formation.title;
-  const description = formation.seoDescription?.trim() || formation.summary;
+  const title = cleanSeoTitle(formation.seoTitle, formation.title);
+  const description = cleanSeoDescription(formation.seoDescription, formation.summary);
   const cover = theme(formation).banner;
 
   return {
@@ -109,7 +109,8 @@ export default async function FormationDetailPage({ params }: Props) {
         name: formation.title,
         description: formation.description,
         url: `${siteUrl}/formations/${formation.slug}`,
-        provider: { "@type": "EducationalOrganization", name: "Oxideve", url: siteUrl },
+        inLanguage: "fr-FR",
+        provider: { "@type": "EducationalOrganization", "@id": `${siteUrl}/#organisation`, name: "Oxideve", url: siteUrl },
         ...(priceAmount
           ? { offers: { "@type": "Offer", price: priceAmount, priceCurrency: "EUR", url: `${siteUrl}/formations/${formation.slug}` } }
           : {}),
@@ -119,7 +120,10 @@ export default async function FormationDetailPage({ params }: Props) {
           name: `${formation.title} - session ${session.city}`,
           startDate: session.startDate,
           endDate: session.endDate,
-          location: { "@type": "Place", name: session.city },
+          location:
+            session.mode === "Distanciel"
+              ? { "@type": "VirtualLocation", url: `${siteUrl}/formations/${formation.slug}` }
+              : { "@type": "Place", name: session.city, address: { "@type": "PostalAddress", addressLocality: session.city, addressCountry: "FR" } },
         })),
       },
       {
@@ -160,7 +164,7 @@ export default async function FormationDetailPage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       {/* BANNIÈRE DE CATÉGORIE */}
       <div className="fd-banner">

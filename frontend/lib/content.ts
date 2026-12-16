@@ -47,11 +47,31 @@ export const siteName = "Oxideve";
 export const siteDescription =
   "Organisme de formation professionnelle généraliste : énergie, bâtiment, sécurité et bureautique.";
 export const contactPhone = "06 36 44 55 93";
-export const contactEmail = "contact@oxideve.fr";
+export const contactEmail = "contact@oxideve.com";
 export const contactAddress = "39 avenue Jean-François Champollion, 31100 Toulouse";
 
+/** Titre SEO sans la marque finale (le gabarit des pages l'ajoute déjà). */
+export function cleanSeoTitle(value: string | null | undefined, fallback: string) {
+  return ((value || "").trim() || fallback).replace(/\s*[|–-]\s*Oxideve\s*$/i, "");
+}
+
+/**
+ * Meta description : au plus ~158 caractères, coupée en fin de phrase quand
+ * c'est possible, sinon au dernier mot suivi de « … » (plusieurs descriptions
+ * importées s'arrêtaient au milieu d'une phrase).
+ */
+export function cleanSeoDescription(value: string | null | undefined, fallback: string) {
+  const text = ((value || "").trim() || (fallback || "").trim()).replace(/\s+/g, " ");
+  if (text.length <= 158 && /[.!?…]$/.test(text)) return text;
+  const slice = text.slice(0, 158);
+  const sentenceEnd = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("! "), slice.lastIndexOf("? "));
+  if (sentenceEnd > 80) return slice.slice(0, sentenceEnd + 1);
+  if (text.length <= 158) return `${text.replace(/[,;:]$/, "")}…`;
+  return `${slice.slice(0, slice.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
+}
+
 export function getSiteUrl() {
-  return process.env.SITE_URL || "http://localhost:3000";
+  return (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 }
 
 function getCatalogService(): CatalogServiceModule {
@@ -109,7 +129,14 @@ function mergeByKey<T>(primary: T[], fallback: T[], getKey: (item: T) => string)
  * figurait dans le fichier — et qu'une session du fichier absente de la base
  * s'affichait alors que toute inscription dessus échouait.
  */
+/** Formations visibles sur le site : les brouillons sont écartés. */
 export async function getFormations(): Promise<Formation[]> {
+  const formations = await getAllFormations();
+  return formations.filter((formation) => formation.published !== false);
+}
+
+/** Toutes les formations, brouillons compris : réservé à l'admin. */
+export async function getAllFormations(): Promise<Formation[]> {
   try {
     const service = getCatalogService();
     const formations = await service.listFormations();
@@ -129,7 +156,15 @@ export async function getFormationBySlug(slug: string): Promise<Formation | unde
   return formations.find((formation) => formation.slug === slug);
 }
 
+/** Sessions visibles sur le site : celles des formations en brouillon sont écartées. */
 export async function getSessions(): Promise<Session[]> {
+  const [sessions, formations] = await Promise.all([getAllSessions(), getAllFormations()]);
+  const hidden = new Set(formations.filter((formation) => formation.published === false).map((formation) => formation.slug));
+  return sessions.filter((session) => !hidden.has(session.formationSlug));
+}
+
+/** Toutes les sessions : réservé à l'admin. */
+export async function getAllSessions(): Promise<Session[]> {
   try {
     const service = getCatalogService();
     const sessions = await service.listSessions();
@@ -143,9 +178,11 @@ export async function getSessions(): Promise<Session[]> {
   }
 }
 
+/** Sessions à venir d'une formation : une session déjà commencée ne se réserve plus. */
 export async function getSessionsForFormation(slug: string): Promise<Session[]> {
   const sessions = await getSessions();
-  return sessions.filter((session) => session.formationSlug === slug);
+  const today = new Date().toISOString().slice(0, 10);
+  return sessions.filter((session) => session.formationSlug === slug && (session.startDate || "") >= today);
 }
 
 export async function getRegistrations(): Promise<Registration[]> {

@@ -7,6 +7,7 @@ import { getPublishedArticles } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Actus sur la formation",
+  alternates: { canonical: "/actualites" },
   description: "Notes Oxideve sur les pratiques chantier, les qualifications RGE et l'organisation des parcours de formation.",
 };
 

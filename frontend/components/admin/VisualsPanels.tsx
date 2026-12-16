@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui";
-import { getCategoryTheme, hasBuiltInSubCategoryPhoto, type CategoryVisual } from "@/lib/formation-theme";
+import { getCategoryTheme, hasBuiltInSubCategoryPhoto, hasOwnFormationPhoto, type CategoryVisual } from "@/lib/formation-theme";
 import type { FormationDraft } from "@/components/admin/types";
 import type { Formation } from "../../../shared/types";
 /** "50% 30%" -> [50, 30], avec repli sur le centre si la valeur est vide. */
@@ -12,6 +12,17 @@ function parsePosition(value: string | undefined): [number, number] {
   const y = Number.parseInt(parts[1] ?? parts[0], 10);
 
   return [Number.isFinite(x) ? x : 50, Number.isFinite(y) ? y : 50];
+}
+
+/** Photo et cadrages d'une formation, tels qu'enregistrés ou en cours de réglage. */
+type FormationPhotoDraft = { bannerImage: string; bannerPosition: string; tilePosition: string };
+
+function photoOf(formation: Formation): FormationPhotoDraft {
+  return {
+    bannerImage: formation.bannerImage || "",
+    bannerPosition: formation.bannerPosition || "",
+    tilePosition: formation.tilePosition || "",
+  };
 }
 
 /**
@@ -77,10 +88,13 @@ export function FormationBannerField({
   draft,
   onChange,
   onError,
+  inVisuals = false,
 }: {
   draft: FormationDraft;
   onChange: (updater: (current: FormationDraft) => FormationDraft) => void;
   onError: (message: string) => void;
+  /** Vrai quand le champ est affiché dans l'écran Visuels (textes adaptés). */
+  inVisuals?: boolean;
 }) {
   const [uploading, setUploading] = useState(false);
   const [visuals, setVisuals] = useState<Record<string, CategoryVisual>>({});
@@ -113,6 +127,7 @@ export function FormationBannerField({
     draft.category,
     draft.subCategory,
     {
+      slug: draft.slug,
       bannerImage: draft.bannerImage,
       bannerPosition: draft.bannerPosition,
       tilePosition: draft.tilePosition,
@@ -157,30 +172,32 @@ export function FormationBannerField({
         </div>
 
         <div className="admin-crop-grid">
-          <figure className="admin-crop">
-            <figcaption className="admin-crop-head">
-              <strong>Bannière de la fiche</strong>
-            </figcaption>
-            <div className="admin-crop-preview admin-crop-preview-banner">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="Bannière héritée" src={theme.banner} style={{ objectPosition: theme.bannerPosition }} />
-            </div>
-          </figure>
-          <figure className="admin-crop">
-            <figcaption className="admin-crop-head">
-              <strong>Tuile du catalogue</strong>
-            </figcaption>
-            <div className="admin-crop-preview admin-crop-preview-tile">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="Tuile héritée" src={theme.banner} style={{ objectPosition: theme.tilePosition }} />
-            </div>
-          </figure>
+          <BannerCropPreview
+            image={theme.banner}
+            label="Bannière de la fiche"
+            hint="Bandeau large en haut de la page formation."
+            shape="banner"
+            value={theme.bannerPosition || ""}
+            onChange={(next) => onChange((current) => ({ ...current, bannerPosition: next }))}
+            onReset={() => onChange((current) => ({ ...current, bannerPosition: "" }))}
+          />
+          <BannerCropPreview
+            image={theme.tileImage || theme.banner}
+            label="Tuile du catalogue"
+            hint="Vignette à droite de chaque résultat."
+            shape="tile"
+            value={theme.tilePosition || ""}
+            onChange={(next) => onChange((current) => ({ ...current, tilePosition: next }))}
+            onReset={() => onChange((current) => ({ ...current, tilePosition: "" }))}
+          />
         </div>
 
-        <p className="admin-field-hint">
-          Ces visuels viennent de la catégorie et se modifient dans l&apos;onglet <strong>Visuels</strong>, pour toutes
-          les formations concernées à la fois.
-        </p>
+        {inVisuals ? null : (
+          <p className="admin-field-hint">
+            Ces visuels viennent de la catégorie et se modifient dans l&apos;onglet <strong>Visuels</strong>, pour toutes
+            les formations concernées à la fois.
+          </p>
+        )}
 
         <label className="admin-upload-button">
           <input
@@ -192,7 +209,7 @@ export function FormationBannerField({
             }}
             type="file"
           />
-          <span>{uploading ? "Envoi en cours..." : "Vous souhaitez une image spécifique pour cette formation ?"}</span>
+          <span>{uploading ? "Envoi en cours..." : inVisuals ? "Envoyer une photo pour cette formation" : "Vous souhaitez une image spécifique pour cette formation ?"}</span>
         </label>
       </div>
     );
@@ -264,51 +281,46 @@ export function CategoryVisualsPanel({
   formations,
   onError,
   onFeedback,
+  onFormationSaved,
+  onDirtyChange,
 }: {
   formations: Formation[];
   onError: (message: string) => void;
   onFeedback: (message: string) => void;
+  /** Appelée après l'enregistrement de la photo d'une formation. */
+  onFormationSaved?: (formation: Formation) => void;
+  /** Signale au parent qu'il reste des modifications non enregistrées. */
+  onDirtyChange?: (dirty: boolean) => void;
 }) {
   const [visuals, setVisuals] = useState<Record<string, CategoryVisual>>({});
+  const [photoDrafts, setPhotoDrafts] = useState<Record<string, FormationPhotoDraft>>({});
   const [loading, setLoading] = useState(true);
-  const [savingKey, setSavingKey] = useState("");
+  const [saving, setSaving] = useState(false);
 
-  // Les entrées à afficher sont déduites du catalogue : pas de liste figée.
-  const entries = useMemo(() => {
-    const categories = new Set<string>();
-    const subCategories = new Map<string, string>();
+  // Une formation n'est « modifiée » que si son réglage diffère de l'enregistré.
+  const changedPhotos = Object.entries(photoDrafts).filter(([slug, draft]) => {
+    const formation = formations.find((item) => item.slug === slug);
+    return formation ? JSON.stringify(draft) !== JSON.stringify(photoOf(formation)) : false;
+  });
+  const dirty = changedPhotos.length > 0;
 
-    formations.forEach((formation) => {
-      if (formation.category) categories.add(formation.category);
-      if (formation.subCategory) subCategories.set(formation.subCategory, formation.category);
-    });
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
 
-    const rows: { scope: "category" | "subCategory"; name: string; parent?: string; count: number }[] = [];
+  // Empêche de fermer l'onglet ou de recharger la page avec des réglages perdus.
+  useEffect(() => {
+    if (!dirty) return;
+    const handler = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handler);
+    return () => window.removeEventListener("beforeunload", handler);
+  }, [dirty]);
 
-    Array.from(categories)
-      .sort((left, right) => left.localeCompare(right, "fr"))
-      .forEach((category) => {
-        rows.push({
-          scope: "category",
-          name: category,
-          count: formations.filter((f) => f.category === category).length,
-        });
-
-        Array.from(subCategories.entries())
-          .filter(([, parent]) => parent === category)
-          .sort((left, right) => left[0].localeCompare(right[0], "fr"))
-          .forEach(([subCategory]) => {
-            rows.push({
-              scope: "subCategory",
-              name: subCategory,
-              parent: category,
-              count: formations.filter((f) => f.subCategory === subCategory).length,
-            });
-          });
-      });
-
-    return rows;
-  }, [formations]);
+  // En quittant l'écran, le parent n'a plus rien à protéger.
+  useEffect(() => () => onDirtyChange?.(false), [onDirtyChange]);
 
   useEffect(() => {
     let cancelled = false;
@@ -337,37 +349,45 @@ export function CategoryVisualsPanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function update(key: string, patch: Partial<CategoryVisual>) {
-    setVisuals((current) => ({ ...current, [key]: { ...current[key], ...patch } as CategoryVisual }));
-  }
-
-  async function save(scope: "category" | "subCategory", name: string) {
-    const key = `${scope}:${name}`;
-    const visual = visuals[key] || {};
-
-    setSavingKey(key);
+  /** Enregistre d'un coup tout ce qui a été modifié sur l'écran. */
+  async function saveAll() {
+    setSaving(true);
     onFeedback("");
+    let failed = 0;
 
-    const response = await fetch("/api/admin/category-visuals", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        scope,
-        name,
-        image: visual.image || "",
-        bannerPosition: visual.bannerPosition || "",
-        tilePosition: visual.tilePosition || "",
-      }),
-    });
+    const remaining = { ...photoDrafts };
 
-    setSavingKey("");
+    for (const [slug, draft] of changedPhotos) {
+      const response = await fetch(`/api/admin/formations/${slug}/visual`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          bannerImage: draft.bannerImage.trim(),
+          bannerPosition: draft.bannerPosition.trim(),
+          tilePosition: draft.tilePosition.trim(),
+        }),
+      }).catch(() => null);
+      const result = response?.ok ? ((await response.json().catch(() => null)) as { data?: Formation } | null) : null;
 
-    if (!response.ok) {
-      onError("Le visuel n'a pas pu être enregistré.");
-      return;
+      if (result?.data) {
+        onFormationSaved?.(result.data);
+        delete remaining[slug];
+      } else {
+        failed += 1;
+      }
     }
 
-    onFeedback(`Visuel enregistré pour « ${name} ».`);
+    // Les brouillons identiques à l'enregistré n'ont plus de raison d'exister.
+    Object.keys(remaining).forEach((slug) => {
+      const formation = formations.find((item) => item.slug === slug);
+      if (formation && JSON.stringify(remaining[slug]) === JSON.stringify(photoOf(formation))) delete remaining[slug];
+    });
+
+    setPhotoDrafts(remaining);
+    setSaving(false);
+
+    if (failed) onError(`${failed} réglage${failed > 1 ? "s" : ""} n'a pas pu être enregistré. Réessayez.`);
+    else onFeedback("Visuels mis à jour : les changements sont visibles tout de suite sur le site.");
   }
 
   if (loading) {
@@ -382,169 +402,167 @@ export function CategoryVisualsPanel({
     <section className="admin-shell">
       <div className="section-heading section-heading-tight">
         <div>
-          <h2>Visuels</h2>
+          <h2>Photos des formations</h2>
+        </div>
+        <div className="admin-heading-actions">
+          {dirty ? <span className="admin-unsaved-note">Modifications non enregistrées</span> : null}
+          <Button disabled={saving || !dirty} onClick={saveAll} type="button">
+            {saving ? "Mise à jour..." : "Mettre à jour"}
+          </Button>
         </div>
       </div>
       <p className="admin-field-hint">
-        Photo et cadrages appliqués à toutes les formations d&apos;une catégorie ou d&apos;une sous-catégorie. Une
-        formation peut toujours définir sa propre photo depuis sa fiche.
+        Photo de chaque formation, réglée formation par formation. Rien n&apos;est publié tant que vous n&apos;avez pas
+        cliqué sur « Mettre à jour ».
       </p>
 
-      <div className="admin-visual-list">
-        {entries.map((entry) => {
-          const key = `${entry.scope}:${entry.name}`;
-          const visual = visuals[key] || { scope: entry.scope, name: entry.name };
-          // Les autres réglages servent à l'aperçu : une sous-catégorie hérite
-          // de la photo envoyée pour sa catégorie.
-          const inherited = { ...visuals };
-          delete inherited[key];
-          const ownPhotoSubs =
-            entry.scope === "category"
-              ? entries
-                  .filter(
-                    (row) =>
-                      row.scope === "subCategory" &&
-                      row.parent === entry.name &&
-                      (visuals[`subCategory:${row.name}`]?.image || hasBuiltInSubCategoryPhoto(row.name)),
-                  )
-                  .map((row) => row.name)
-              : [];
-
-          return (
-            <CategoryVisualRow
-              busy={savingKey === key}
-              entry={entry}
-              inherited={inherited}
-              ownPhotoSubs={ownPhotoSubs}
-              key={key}
-              onChange={(patch) => update(key, patch)}
-              onError={onError}
-              onSave={() => save(entry.scope, entry.name)}
-              visual={visual}
-            />
-          );
-        })}
-      </div>
+      <FormationPhotosList
+        formations={formations}
+        drafts={photoDrafts}
+        onDraftChange={(slug, next) => setPhotoDrafts((current) => ({ ...current, [slug]: next }))}
+        onError={onError}
+        visuals={visuals}
+      />
     </section>
   );
 }
 
-/** Une ligne de l'écran Visuels : envoi d'image + deux cadrages. */
-function CategoryVisualRow({
-  entry,
-  visual,
-  inherited,
-  ownPhotoSubs,
-  busy,
-  onChange,
-  onSave,
+/**
+ * Photo réellement affichée sur le site pour chaque formation (bannière de la
+ * page et vignette du catalogue), avec son origine : photo de la fiche, photo
+ * propre par défaut, ou photo héritée de la sous-catégorie / catégorie.
+ */
+function FormationPhotosList({
+  formations,
+  visuals,
+  drafts,
+  onDraftChange,
   onError,
 }: {
-  entry: { scope: "category" | "subCategory"; name: string; parent?: string; count: number };
-  visual: CategoryVisual;
-  inherited: Record<string, CategoryVisual>;
-  ownPhotoSubs: string[];
-  busy: boolean;
-  onChange: (patch: Partial<CategoryVisual>) => void;
-  onSave: () => void;
+  formations: Formation[];
+  visuals: Record<string, CategoryVisual>;
+  /** Réglages en cours, enregistrés par le bouton « Mettre à jour » du haut de page. */
+  drafts: Record<string, FormationPhotoDraft>;
+  onDraftChange: (slug: string, next: FormationPhotoDraft) => void;
   onError: (message: string) => void;
 }) {
-  const [uploading, setUploading] = useState(false);
+  const [search, setSearch] = useState("");
+  const [onlyOwn, setOnlyOwn] = useState(false);
+  const [editingSlug, setEditingSlug] = useState("");
 
-  // Aperçu : la photo saisie ici, sinon celle qu'on hériterait sans ce réglage,
-  // calculée comme sur le site public.
-  const theme = getCategoryTheme(
-    entry.scope === "category" ? entry.name : entry.parent || "",
-    entry.scope === "subCategory" ? entry.name : null,
-    undefined,
-    inherited,
-  );
-  const image = visual.image || theme.banner;
-  // Une photo envoyée pour la catégorie s'impose à toutes ses sous-catégories ;
-  // un simple recadrage, lui, ne touche pas celles qui ont leur propre photo.
-  const untouchedSubs = visual.image ? ownPhotoSubs.filter((name) => inherited[`subCategory:${name}`]?.image) : ownPhotoSubs;
+  const rows = useMemo(() => {
+    const term = search.trim().toLowerCase();
 
-  async function handleUpload(file: File | undefined) {
-    if (!file) return;
-
-    setUploading(true);
-
-    const formData = new FormData();
-    formData.append("image", file);
-
-    const response = await fetch("/api/admin/uploads/formation-image", { method: "POST", body: formData });
-    const result = (await response.json().catch(() => null)) as { data?: { url: string }; error?: string } | null;
-
-    setUploading(false);
-
-    if (!response.ok || !result?.data?.url) {
-      onError(result?.error || "L'image n'a pas pu être envoyée.");
-      return;
-    }
-
-    onChange({ image: result.data.url });
-  }
+    return formations
+      .map((formation) => {
+        const photo = drafts[formation.slug] || photoOf(formation);
+        const theme = getCategoryTheme(
+          formation.category,
+          formation.subCategory,
+          {
+            slug: formation.slug,
+            bannerImage: photo.bannerImage,
+            bannerPosition: photo.bannerPosition,
+            tilePosition: photo.tilePosition,
+          },
+          visuals,
+        );
+        const source = photo.bannerImage
+          ? "Photo enregistrée sur la fiche"
+          : hasOwnFormationPhoto(formation.slug)
+            ? "Photo propre à la formation"
+            : formation.subCategory && (visuals[`subCategory:${formation.subCategory}`]?.image || hasBuiltInSubCategoryPhoto(formation.subCategory))
+              ? "Photo de la sous-catégorie"
+              : "Photo de la catégorie";
+        return {
+          formation,
+          theme,
+          source,
+          own: source !== "Photo de la catégorie" && source !== "Photo de la sous-catégorie",
+          modified: Boolean(drafts[formation.slug]),
+        };
+      })
+      .filter((row) => (!onlyOwn || row.own) && (!term || `${row.formation.title} ${row.formation.category}`.toLowerCase().includes(term)))
+      .sort((left, right) => left.formation.category.localeCompare(right.formation.category, "fr") || left.formation.title.localeCompare(right.formation.title, "fr"));
+  }, [formations, visuals, drafts, search, onlyOwn]);
 
   return (
-    <article className={`admin-visual-row admin-visual-row-${entry.scope}`}>
-      <div className="admin-visual-identity">
-        <strong>{entry.name}</strong>
-        <span className="admin-visual-meta">
-          {entry.scope === "category" ? "Catégorie" : `Sous-catégorie de ${entry.parent}`} · {entry.count} formation
-          {entry.count > 1 ? "s" : ""}
-        </span>
-        {untouchedSubs.length ? (
-          <span className="admin-visual-note">
-            Ont leur propre photo, à régler sur leur ligne : {untouchedSubs.join(", ")}.
-          </span>
-        ) : null}
-
-        <label className="admin-upload-button">
-          <input
-            accept="image/jpeg,image/png,image/webp"
-            disabled={uploading}
-            onChange={(event) => {
-              handleUpload(event.target.files?.[0]);
-              event.target.value = "";
-            }}
-            type="file"
-          />
-          <span>{uploading ? "Envoi..." : "Changer la photo"}</span>
+    <div className="admin-formation-photos">
+      <div className="admin-formation-photos-head">
+        <label className="admin-formation-photos-filter">
+          <input checked={onlyOwn} onChange={(event) => setOnlyOwn(event.target.checked)} type="checkbox" />
+          Seulement celles qui ont leur propre photo
         </label>
-
-        {visual.image ? (
-          <button className="admin-banner-reset" type="button" onClick={() => onChange({ image: "" })}>
-            Photo par défaut
-          </button>
-        ) : null}
-      </div>
-
-      <div className="admin-crop-grid">
-        <BannerCropPreview
-          hint="Bandeau large en haut de la fiche."
-          image={image}
-          label="Bannière"
-          onChange={(next) => onChange({ bannerPosition: next })}
-          onReset={() => onChange({ bannerPosition: "" })}
-          shape="banner"
-          value={visual.bannerPosition || theme.bannerPosition || ""}
-        />
-        <BannerCropPreview
-          hint="Vignette du catalogue."
-          image={image}
-          label="Tuile"
-          onChange={(next) => onChange({ tilePosition: next })}
-          onReset={() => onChange({ tilePosition: "" })}
-          shape="tile"
-          value={visual.tilePosition || theme.tilePosition || ""}
+        <input
+          className="ui-field"
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Rechercher une formation..."
+          value={search}
         />
       </div>
+      <p className="admin-field-hint">
+        Ce que voient les visiteurs : la bannière de la page formation (large) et la vignette du catalogue (haute).
+        Cliquez sur « Modifier la photo » pour la changer ou régler son cadrage, puis sur « Mettre à jour » en haut de la page.
+      </p>
 
-      <div className="admin-visual-actions">
-        <Button disabled={busy} onClick={onSave} type="button">
-          {busy ? "Enregistrement..." : "Enregistrer"}
-        </Button>
+      <div className="admin-formation-photo-list">
+        {rows.map(({ formation, theme, source, own, modified }) => {
+          const [bx, by] = parsePosition(theme.bannerPosition);
+          const [tx, ty] = parsePosition(theme.tilePosition);
+          const photo = drafts[formation.slug] || photoOf(formation);
+          return (
+            <div className="admin-formation-photo-item" key={formation.slug}>
+              <div className="admin-formation-photo-row">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img alt="" className="admin-formation-photo-banner" src={theme.banner} style={{ objectPosition: `${bx}% ${by}%` }} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img alt="" className="admin-formation-photo-tile" src={theme.tileImage || theme.banner} style={{ objectPosition: `${tx}% ${ty}%` }} />
+                <div className="admin-formation-photo-info">
+                  <strong>{formation.title}</strong>
+                  <span>{formation.category}</span>
+                  <span className={own ? "admin-formation-photo-source is-own" : "admin-formation-photo-source"}>
+                    {source}
+                    {modified ? " · modifiée, à enregistrer" : ""}
+                  </span>
+                </div>
+                <Button onClick={() => setEditingSlug(editingSlug === formation.slug ? "" : formation.slug)} variant="secondary">
+                  {editingSlug === formation.slug ? "Fermer" : "Modifier la photo"}
+                </Button>
+              </div>
+              {editingSlug === formation.slug ? (
+                <div className="admin-formation-photo-editor">
+                  <FormationBannerField
+                    draft={
+                      {
+                        slug: formation.slug,
+                        category: formation.category,
+                        subCategory: formation.subCategory || "",
+                        ...photo,
+                      } as FormationDraft
+                    }
+                    inVisuals
+                    onChange={(updater) => {
+                      const next = updater({
+                        slug: formation.slug,
+                        category: formation.category,
+                        subCategory: formation.subCategory || "",
+                        ...photo,
+                      } as FormationDraft);
+                      onDraftChange(formation.slug, {
+                        bannerImage: next.bannerImage,
+                        bannerPosition: next.bannerPosition,
+                        tilePosition: next.tilePosition,
+                      });
+                    }}
+                    onError={onError}
+                  />
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+        {!rows.length ? <p className="admin-empty-state">Aucune formation ne correspond.</p> : null}
       </div>
-    </article>
+    </div>
   );
 }

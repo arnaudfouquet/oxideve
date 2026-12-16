@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07",
+ "generatedAt": "2026-12-16",
  "formations": [
   {
    "slug": "bilan-de-competences",
@@ -249,22 +249,6 @@
  ],
  "sessions": [
   {
-   "id": "sess-habilitation-electrique-b1v-br-be-essai-b2v-bc-2026-12-21",
-   "formationSlug": "habilitation-electrique-b1v-br-be-essai-b2v-bc",
-   "city": "Montpellier",
-   "startDate": "2026-12-21",
-   "endDate": "2026-12-23",
-   "mode": "Présentiel"
-  },
-  {
-   "id": "sess-habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc-2026-12-22",
-   "formationSlug": "habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc",
-   "city": "Montpellier",
-   "startDate": "2026-12-22",
-   "endDate": "2026-12-23",
-   "mode": "Présentiel"
-  },
-  {
    "id": "sess-demarches-administratives-pv-36kva-batterie-visio-2027-01-11",
    "formationSlug": "demarches-administratives-pv-36kva-batterie-visio",
    "city": "Distanciel",
@@ -329,11 +313,11 @@
    "mode": "Présentiel"
   },
   {
-   "id": "sess-qualipv-hp-module-haute-puissance-500kva-2027-02-01",
-   "formationSlug": "qualipv-hp-module-haute-puissance-500kva",
+   "id": "sess-prevention-chutes-hauteur-harnais-pont-fixe-2027-01-29",
+   "formationSlug": "prevention-chutes-hauteur-harnais-pont-fixe",
    "city": "Montpellier",
-   "startDate": "2027-02-01",
-   "endDate": "2027-02-04",
+   "startDate": "2027-01-29",
+   "endDate": "2027-01-29",
    "mode": "Présentiel"
   },
   {
@@ -342,6 +326,14 @@
    "city": "Montpellier",
    "startDate": "2027-02-01",
    "endDate": "2027-02-01",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-qualipv-hp-module-haute-puissance-500kva-2027-02-01",
+   "formationSlug": "qualipv-hp-module-haute-puissance-500kva",
+   "city": "Montpellier",
+   "startDate": "2027-02-01",
+   "endDate": "2027-02-04",
    "mode": "Présentiel"
   },
   {
@@ -377,17 +369,17 @@
    "mode": "Présentiel"
   },
   {
-   "id": "sess-irve-niveau-p2-2027-02-11",
-   "formationSlug": "irve-niveau-p2",
-   "city": "Toulouse",
+   "id": "sess-initiation-installation-climatisation-2027-02-11",
+   "formationSlug": "initiation-installation-climatisation",
+   "city": "Montpellier",
    "startDate": "2027-02-11",
    "endDate": "2027-02-12",
    "mode": "Présentiel"
   },
   {
-   "id": "sess-initiation-installation-climatisation-2027-02-11",
-   "formationSlug": "initiation-installation-climatisation",
-   "city": "Montpellier",
+   "id": "sess-irve-niveau-p2-2027-02-11",
+   "formationSlug": "irve-niveau-p2",
+   "city": "Toulouse",
    "startDate": "2027-02-11",
    "endDate": "2027-02-12",
    "mode": "Présentiel"
@@ -433,19 +425,19 @@
    "mode": "Présentiel"
   },
   {
-   "id": "sess-qualipac-pompes-a-chaleur-habitat-individuel-2027-02-22",
-   "formationSlug": "qualipac-pompes-a-chaleur-habitat-individuel",
-   "city": "Toulouse",
-   "startDate": "2027-02-22",
-   "endDate": "2027-02-26",
-   "mode": "Présentiel"
-  },
-  {
    "id": "sess-initiation-installation-climatisation-2027-02-22",
    "formationSlug": "initiation-installation-climatisation",
    "city": "Toulouse",
    "startDate": "2027-02-22",
    "endDate": "2027-02-23",
+   "mode": "Présentiel"
+  },
+  {
+   "id": "sess-qualipac-pompes-a-chaleur-habitat-individuel-2027-02-22",
+   "formationSlug": "qualipac-pompes-a-chaleur-habitat-individuel",
+   "city": "Toulouse",
+   "startDate": "2027-02-22",
+   "endDate": "2027-02-26",
    "mode": "Présentiel"
   },
   {

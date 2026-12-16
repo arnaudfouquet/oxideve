@@ -11,7 +11,8 @@ const navItems = [
   { href: "/actualites", label: "Actualités" },
 ];
 
-const logoUrl = "https://oxideve.com/wp-content/uploads/2024/11/LOGO_OXIDEVE_BLANC_WEB_SVG.svg";
+// Copie locale : l'ancien WordPress disparaîtra au basculement du domaine.
+const logoUrl = "/assets/brand/logo-oxideve-blanc.svg";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);

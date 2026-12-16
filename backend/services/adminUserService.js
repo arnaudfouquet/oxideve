@@ -97,13 +97,21 @@ async function deleteAdminUser(id) {
   if (index !== -1) inMemoryAdminUsers.splice(index, 1);
 }
 
+// Hachage factice : un email inconnu coûte le même temps qu'un mauvais mot de
+// passe, le temps de réponse ne révèle donc pas quels comptes existent.
+const DUMMY_HASH = hashPassword("compte-inexistant");
+
 async function verifyAdminCredentials(email, password) {
   const normalizedEmail = (email || "").trim().toLowerCase();
   const prisma = getPrismaClient();
 
   if (prisma) {
     const user = await prisma.adminUser.findUnique({ where: { email: normalizedEmail } });
-    if (!user || !verifyPassword(password, user.passwordHash)) return null;
+    if (!user) {
+      verifyPassword(password, DUMMY_HASH);
+      return null;
+    }
+    if (!verifyPassword(password, user.passwordHash)) return null;
 
     await prisma.adminUser.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
     return normalizeAdminUser(user);

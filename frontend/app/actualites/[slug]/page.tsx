@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { ButtonLink, Container } from "@/components/ui";
 import { NewsCard, formatArticleDate, getArticleCover } from "@/components/NewsCard";
-import { getArticleBySlug, getPublishedArticles, getFormationBySlug, getSiteUrl } from "@/lib/content";
+import { cleanSeoDescription, cleanSeoTitle, getArticleBySlug, getPublishedArticles, getFormationBySlug, getSiteUrl } from "@/lib/content";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Article introuvable" };
   }
 
-  const title = article.seoTitle?.trim() || `${article.title} | Oxideve`;
-  const description = article.seoDescription?.trim() || article.excerpt;
+  const title = cleanSeoTitle(article.seoTitle, article.title);
+  const description = cleanSeoDescription(article.seoDescription, article.excerpt);
 
   // Un brouillon ou un article non référençable sort des résultats, tout en
   // restant accessible par son lien.
@@ -46,6 +46,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: indexable ? undefined : { index: false, follow: true },
     openGraph: {
       type: "article",
+      siteName: "Oxideve",
+      locale: "fr_FR",
+      title,
+      description,
+      url: `${getSiteUrl()}/actualites/${article.slug}`,
+      images: [getArticleCover(article)],
+    },
+    twitter: {
+      card: "summary_large_image",
       title,
       description,
       images: [getArticleCover(article)],
@@ -106,7 +115,7 @@ export default async function ArticlePage({ params, searchParams }: Props) {
 
   return (
     <div className="news-article">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       {previewing ? (
         <div className="news-preview-banner">

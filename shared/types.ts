@@ -75,6 +75,8 @@ export type Formation = {
   bannerPosition?: string | null;
   /** Cadrage de la photo dans la tuile du catalogue, au format CSS `object-position`. */
   tilePosition?: string | null;
+  /** false = brouillon, masqué du site public. Absent = publiée. */
+  published?: boolean;
   videoUrl?: string | null;
   rgeBadge?: RgeBadge | null;
   partnerLogos?: PartnerLogo[] | null;
@@ -167,13 +169,32 @@ export type BulletinInscription = BulletinInscriptionInput & {
 export type QuizAnswerOption = {
   label: string;
   isCorrect: boolean;
+  /** Schéma affiché à la place (ou en plus) du libellé. */
+  image?: string;
 };
+
+/**
+ * single : une seule réponse (boutons radio) ;
+ * multiple : plusieurs réponses (cases à cocher), juste si toutes les bonnes et seulement elles ;
+ * text : réponse libre, jamais notée (lue par le formateur).
+ * Une question sans bonne réponse (profil, oui/non) n'entre pas dans le score.
+ */
+export type QuizQuestionType = "single" | "multiple" | "text";
 
 export type QuizQuestion = {
   id: string;
   domain: string;
   question: string;
-  options: QuizAnswerOption[];
+  type?: QuizQuestionType;
+  options?: QuizAnswerOption[];
+  optional?: boolean;
+  image?: string;
+  imageAlt?: string;
+  placeholder?: string;
+  /** Oui / Non sur une ligne. */
+  layout?: "inline";
+  /** Réponse attendue d'une question libre : visible des seuls formateurs. */
+  expected?: string;
   note?: string;
 };
 
@@ -184,8 +205,14 @@ export type QuizSelfRatingDomain = {
 
 export type QuizDefinition = {
   slug: string;
+  /** Première formation concernée (compatibilité). */
   formationSlug: string;
+  /** Toutes les formations qui utilisent ce questionnaire. */
+  formationSlugs?: string[];
   title: string;
+  /** Document source fourni par OXIDEVE. */
+  source?: string;
+  instructions?: string;
   selfRatingDomains: QuizSelfRatingDomain[];
   questions: QuizQuestion[];
 };
@@ -196,13 +223,16 @@ export type QuizAttemptInput = {
   learnerFullName: string;
   learnerEmail: string;
   companyName?: string;
-  answers: Record<string, string>;
+  answers: Record<string, string | string[]>;
 };
 
 export type QuizAttemptDetail = {
   questionId: string;
   domain: string;
   question: string;
+  type?: QuizQuestionType;
+  /** false pour les questions de profil et les réponses libres. */
+  scored?: boolean;
   submittedLabel: string | null;
   correctLabel: string | null;
   isCorrect: boolean;

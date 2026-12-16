@@ -3,6 +3,7 @@ import { ButtonLink, Container } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Financement",
+  alternates: { canonical: "/financement" },
   description:
     "OPCO, CPF, France Travail ou autofinancement : découvrez les solutions pour financer votre formation professionnelle chez Oxideve et les démarches à effectuer.",
 };

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdminWorkspace } from "@/components/AdminWorkspace";
-import { getArticles, getBulletinInscriptions, getCompanies, getCrmInteractions, getCrmTasks, getFormations, getParticipants, getRegistrations, getSessions } from "@/lib/content";
+import { getArticles, getBulletinInscriptions, getCompanies, getCrmInteractions, getCrmTasks, getAllFormations, getAllSessions, getParticipants, getRegistrations } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default async function AdminPage() {
   const [formations, sessions, registrations, articles, companies, crmTasks, crmInteractions, bulletinInscriptions, participants] = await Promise.all([
-    getFormations(),
-    getSessions(),
+    getAllFormations(),
+    getAllSessions(),
     getRegistrations(),
     getArticles(),
     getCompanies(),

@@ -140,7 +140,7 @@ async function sendBulletinConfirmationEmail({ bulletin, formation, session, pdf
   // au cas où un learnerEmail serait fourni explicitement (ex: apprenant = commanditaire).
   const uniqueRecipients = Array.from(new Set([bulletin.sponsorEmail, bulletin.learnerEmail].filter(Boolean)));
 
-  const from = process.env.MAIL_FROM || "no-reply@oxideve.fr";
+  const from = process.env.MAIL_FROM || "no-reply@oxideve.com";
   const html = buildEmailHtml({ bulletin, formation, session, quizLinks });
 
   try {
@@ -206,7 +206,7 @@ async function sendQuizResultEmail({ quizTitle, attempt, pdfBuffer }) {
     return { sent: false, reason: "missing_recipient" };
   }
 
-  const from = process.env.MAIL_FROM || "no-reply@oxideve.fr";
+  const from = process.env.MAIL_FROM || "no-reply@oxideve.com";
   const html = buildQuizResultHtml({ quizTitle, attempt });
 
   try {
@@ -232,8 +232,15 @@ async function sendQuizResultEmail({ quizTitle, attempt, pdfBuffer }) {
   }
 }
 
-/** Destinataire des notifications internes, surchargeable via .env. */
-const INTERNAL_NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || "contactoxideve@yopmail.com";
+/**
+ * Destinataire des notifications internes (NOTIFICATION_EMAIL). Lu à l'envoi et
+ * non au chargement du module : sinon une valeur du fichier .env, chargé après
+ * coup, était ignorée. Plus de boîte yopmail par défaut (lisible par tous, alors
+ * que ces emails contiennent des données personnelles).
+ */
+function getInternalNotificationEmail() {
+  return process.env.NOTIFICATION_EMAIL || "contact@oxideve.com";
+}
 
 function buildInternalRegistrationHtml({ registration, formation, session }) {
   const formationTitle = formation?.title || registration.formationSlug;
@@ -283,13 +290,13 @@ async function sendInternalRegistrationNotification({ registration, formation, s
     return { sent: false, reason: "smtp_not_configured" };
   }
 
-  const from = process.env.MAIL_FROM || "no-reply@oxideve.fr";
+  const from = process.env.MAIL_FROM || "no-reply@oxideve.com";
   const html = buildInternalRegistrationHtml({ registration, formation, session });
 
   try {
     await transporter.sendMail({
       from,
-      to: INTERNAL_NOTIFICATION_EMAIL,
+      to: getInternalNotificationEmail(),
       subject: `Nouvelle pré-inscription — ${formation?.title || registration.formationSlug}`,
       html,
       attachments: logoAttachment(),
@@ -366,13 +373,13 @@ async function sendInternalBulletinNotification({ bulletin, formation, session }
     return { sent: false, reason: "smtp_not_configured" };
   }
 
-  const from = process.env.MAIL_FROM || "no-reply@oxideve.fr";
+  const from = process.env.MAIL_FROM || "no-reply@oxideve.com";
   const html = buildInternalBulletinHtml({ bulletin, formation, session });
 
   try {
     await transporter.sendMail({
       from,
-      to: INTERNAL_NOTIFICATION_EMAIL,
+      to: getInternalNotificationEmail(),
       subject: `Nouveau bulletin d'inscription — ${formation?.title || bulletin.formationSlug}`,
       html,
       attachments: logoAttachment(),
@@ -433,7 +440,7 @@ async function sendLearnerQuizInviteEmail({ learner, formation, quizUrl }) {
     return { sent: false, reason: "missing_recipient" };
   }
 
-  const from = process.env.MAIL_FROM || "no-reply@oxideve.fr";
+  const from = process.env.MAIL_FROM || "no-reply@oxideve.com";
   const html = buildLearnerQuizInviteHtml({ learner, formation, quizUrl });
 
   try {
@@ -503,7 +510,7 @@ async function sendRegistrationAcknowledgement({ registration, formation, sessio
 
   try {
     await transporter.sendMail({
-      from: process.env.MAIL_FROM || "no-reply@oxideve.fr",
+      from: process.env.MAIL_FROM || "no-reply@oxideve.com",
       to: registration.email,
       subject: `Votre demande d'information — ${formationTitle}`,
       html,
@@ -529,8 +536,8 @@ async function sendWeeklyExportEmail({ buffer, fileName, registrationsCount, ses
     return { sent: false, reason: "smtp_not_configured" };
   }
 
-  const from = process.env.MAIL_FROM || "no-reply@oxideve.fr";
-  const recipients = (process.env.WEEKLY_EXPORT_EMAIL || INTERNAL_NOTIFICATION_EMAIL)
+  const from = process.env.MAIL_FROM || "no-reply@oxideve.com";
+  const recipients = (process.env.WEEKLY_EXPORT_EMAIL || getInternalNotificationEmail())
     .split(",")
     .map((address) => address.trim())
     .filter(Boolean);

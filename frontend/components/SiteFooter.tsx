@@ -9,7 +9,8 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-const logoUrl = "https://oxideve.com/wp-content/uploads/2024/11/LOGO_OXIDEVE_BLANC_WEB_SVG.svg";
+// Copie locale : l'ancien WordPress disparaîtra au basculement du domaine.
+const logoUrl = "/assets/brand/logo-oxideve-blanc.svg";
 
 // Le catalogue restaure ses filtres depuis l'URL via ?categorie=<nom exact>
 // (voir FormationCatalog.tsx). Une ancre #category-... ne cochait donc rien.

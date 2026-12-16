@@ -8,9 +8,10 @@ import { getArticleCover } from "@/components/NewsCard";
 import { Drawer } from "@/components/admin/Drawer";
 import { ReviewsPanel } from "@/components/admin/ReviewsPanel";
 import { FeedbackPanel } from "@/components/admin/FeedbackPanel";
+import { QuizzesPanel } from "@/components/admin/QuizzesPanel";
 import { InscriptionDocumentsPanel } from "@/components/admin/InscriptionDocumentsPanel";
 import { BulletinLinksDialog } from "@/components/admin/BulletinLinksDialog";
-import { CategoryVisualsPanel, FormationBannerField } from "@/components/admin/VisualsPanels";
+import { CategoryVisualsPanel } from "@/components/admin/VisualsPanels";
 import { ArticleSeoPanel } from "@/components/admin/ArticleSeoPanel";
 import type { ArticleDraft, FormationDraft } from "@/components/admin/types";
 import { formatDateRange } from "@/lib/dates";
@@ -41,7 +42,7 @@ type Props = {
   initialParticipants: Participant[];
 };
 
-type Section = "dashboard" | "sessions" | "participants" | "clients" | "formations" | "visuels" | "editorial" | "avis" | "retours" | "dossiers" | "accounts";
+type Section = "dashboard" | "sessions" | "participants" | "clients" | "formations" | "questionnaires" | "visuels" | "editorial" | "avis" | "retours" | "dossiers" | "accounts";
 
 
 type SessionDraft = {
@@ -189,6 +190,7 @@ const NAV_ITEMS: { value: Section; label: string; icon: string }[] = [
   { value: "participants", label: "Inscriptions", icon: "◍" },
   { value: "clients", label: "Clients", icon: "◈" },
   { value: "formations", label: "Formations", icon: "▤" },
+  { value: "questionnaires", label: "Questionnaires", icon: "✓" },
   { value: "visuels", label: "Visuels", icon: "◩" },
   { value: "editorial", label: "Editorial", icon: "✎" },
   { value: "avis", label: "Avis", icon: "★" },
@@ -232,6 +234,19 @@ export function AdminWorkspace({
   initialParticipants,
 }: Props) {
   const [section, setSection] = useState<Section>("dashboard");
+  // Vrai tant que l'écran Visuels contient des réglages non enregistrés.
+  const [visualsDirty, setVisualsDirty] = useState(false);
+
+  function goToSection(next: Section) {
+    if (visualsDirty && next !== section) {
+      const leave = window.confirm(
+        "Des modifications de visuels ne sont pas enregistrées. Cliquez sur « Annuler » puis sur « Mettre à jour » pour les conserver, ou sur « OK » pour les abandonner.",
+      );
+      if (!leave) return;
+      setVisualsDirty(false);
+    }
+    setSection(next);
+  }
   const [bulletinLinksOpen, setBulletinLinksOpen] = useState(false);
   const [articles, setArticles] = useState(initialArticles);
   const [formations, setFormations] = useState(initialFormations);
@@ -1013,6 +1028,48 @@ export function AdminWorkspace({
     setSuccess(result.message || "Session enregistrée.");
   }
 
+  /** Brouillon : la formation et ses sessions disparaissent du site, sans rien perdre. */
+  async function handleToggleFormationPublished(slug: string, published: boolean) {
+    const previous = formations;
+    setFormations((current) => current.map((item) => (item.slug === slug ? { ...item, published } : item)));
+
+    const response = await fetch(`/api/admin/formations/${slug}/status`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ published }),
+    });
+
+    if (!response.ok) {
+      setFormations(previous);
+      setError("Le statut de la formation n'a pas pu être modifié.");
+      return;
+    }
+
+    setSuccess(published ? "Formation publiée : elle est de nouveau visible sur le site." : "Formation passée en brouillon : elle n'est plus visible sur le site.");
+  }
+
+  async function handleDeleteFormation(slug: string, title: string) {
+    const sessionCount = sessions.filter((session) => session.formationSlug === slug).length;
+    const sessionWarning = sessionCount ? ` Ses ${sessionCount} session(s) seront supprimées aussi.` : "";
+
+    if (!window.confirm(`Supprimer définitivement « ${title} » ?${sessionWarning}\n\nPour la masquer sans rien perdre, utilisez plutôt le brouillon.`)) {
+      return;
+    }
+
+    const response = await fetch(`/api/admin/formations/${slug}`, { method: "DELETE" });
+    const result = (await response.json().catch(() => null)) as { error?: string } | null;
+
+    if (!response.ok) {
+      setError(result?.error || "La formation n'a pas pu être supprimée.");
+      return;
+    }
+
+    setFormations((current) => current.filter((item) => item.slug !== slug));
+    setSessions((current) => current.filter((session) => session.formationSlug !== slug));
+    if (editingFormationSlug === slug) closeFormationDrawer();
+    setSuccess("Formation supprimée.");
+  }
+
   async function handleDeleteSession(sessionId: string, registrationsCount: number) {
     const warning =
       registrationsCount > 0
@@ -1254,7 +1311,7 @@ export function AdminWorkspace({
               <button
                 className={`admin-shell-v2-link${section === item.value ? " active" : ""}`}
                 key={item.value}
-                onClick={() => setSection(item.value)}
+                onClick={() => goToSection(item.value)}
                 type="button"
               >
                 <span className="admin-shell-v2-link-icon">{item.icon}</span>
@@ -1358,7 +1415,12 @@ export function AdminWorkspace({
           <section className="admin-shell">
             <div className="section-heading section-heading-tight">
               <div><h2>Sessions</h2></div>
-              <Button onClick={openNewSessionDrawer}>Nouvelle session</Button>
+              <div className="admin-heading-actions">
+                <a className="ui-button ui-button-secondary" href="/api/admin/sessions.pdf" rel="noreferrer" target="_blank">
+                  Voir toutes les sessions en PDF
+                </a>
+                <Button onClick={openNewSessionDrawer}>Nouvelle session</Button>
+              </div>
             </div>
             <div className="admin-filter-grid admin-filter-grid-compact">
               <label><span>Recherche</span><input className="ui-field" value={sessionSearch} onChange={(event) => setSessionSearch(event.target.value)} placeholder="Formation, ville, mode..." /></label>
@@ -1636,6 +1698,7 @@ export function AdminWorkspace({
                 render: (row) => (
                   <div className="admin-formation-title-cell">
                     <strong>{row.title}</strong>
+                    {row.published === false ? <span className="admin-draft-badge">Brouillon · masquée du site</span> : null}
                   </div>
                 ),
               },
@@ -1657,11 +1720,35 @@ export function AdminWorkspace({
               {
                 key: "actions",
                 label: "Actions",
-                width: "50px",
+                width: "190px",
                 render: (row) => (
-                  <button className="admin-icon-button" onClick={(event) => { event.stopPropagation(); openFormationDrawer(row.slug); }} title="Modifier la formation" type="button">
-                    ✎
-                  </button>
+                  <div className="admin-row-actions">
+                    <button className="admin-icon-button" onClick={(event) => { event.stopPropagation(); openFormationDrawer(row.slug); }} title="Modifier la formation" type="button">
+                      ✎
+                    </button>
+                    <button
+                      className={`admin-publish-toggle${row.published === false ? " is-draft" : ""}`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        handleToggleFormationPublished(row.slug, row.published === false);
+                      }}
+                      title={row.published === false ? "Remettre la formation en ligne" : "Masquer la formation du site sans la supprimer"}
+                      type="button"
+                    >
+                      {row.published === false ? "Publier" : "Brouillon"}
+                    </button>
+                    <button
+                      className="admin-icon-button admin-icon-button-danger"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        handleDeleteFormation(row.slug, row.title);
+                      }}
+                      title="Supprimer définitivement la formation"
+                      type="button"
+                    >
+                      ✕
+                    </button>
+                  </div>
                 ),
               },
             ]}
@@ -1674,6 +1761,7 @@ export function AdminWorkspace({
             emptyLabel="Aucune formation ne correspond à cette recherche."
             onRowClick={(row) => openFormationDrawer(row.slug)}
             isRowActive={(row) => editingFormationSlug === row.slug && formationDrawerOpen}
+            getRowClassName={(row) => (row.published === false ? "admin-data-table-row-draft" : "")}
             pageSize={15}
             className="admin-data-table-compact"
           />
@@ -1773,9 +1861,9 @@ export function AdminWorkspace({
                     <small className="admin-field-hint">Affiche l&apos;étiquette CPF sur la tuile et la fiche.</small>
                   </span>
                 </label>
-                <div className="contact-form-full">
-                  <FormationBannerField draft={formationDraft} onChange={setFormationDraft} onError={setError} />
-                </div>
+                <p className="admin-field-hint contact-form-full">
+                  La photo de cette formation se règle dans l&apos;onglet <strong>Visuels</strong>.
+                </p>
               </div></div>
               <div className="admin-form-section" id="formation-section-contenu"><h3>Contenu</h3>
                 <label>
@@ -1880,12 +1968,22 @@ export function AdminWorkspace({
 
       {section === "retours" ? <FeedbackPanel onError={setError} onFeedback={setFeedback} /> : null}
 
+      {section === "questionnaires" ? <QuizzesPanel formations={formations} onError={setError} /> : null}
+
       {SHOW_DOSSIERS && section === "dossiers" ? (
         <InscriptionDocumentsPanel formations={formations} onError={setError} onFeedback={setFeedback} />
       ) : null}
 
       {section === "visuels" ? (
-        <CategoryVisualsPanel formations={formations} onError={setError} onFeedback={setFeedback} />
+        <CategoryVisualsPanel
+          formations={formations}
+          onError={setError}
+          onFeedback={setFeedback}
+          onDirtyChange={setVisualsDirty}
+          onFormationSaved={(saved) =>
+            setFormations((current) => current.map((item) => (item.slug === saved.slug ? { ...item, ...saved } : item)))
+          }
+        />
       ) : null}
 
       {section === "editorial" ? (

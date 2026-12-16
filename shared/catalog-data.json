@@ -131,8 +131,8 @@
       "seoDescription": "Organiser l’installation d’une structure photovoltaïque du conseil au raccordement. Situer le contexte environnemental du photovoltaïque, l’aspect",
       "videoUrl": null,
       "rgeBadge": {
-        "label": "RGE QualiPV 2024",
-        "imageUrl": "/assets/formations/badges-rge-qualis.webp"
+        "label": "RGE QualiPV Formation 2027",
+        "imageUrl": "/assets/formations/badges/qualipv-2027.svg"
       },
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "890 EUR",
@@ -270,8 +270,8 @@
       "seoDescription": "Être capable de situer pour un client le contexte environnemental du photovoltaïque, l’aspect réglementaire, le marché et les labels de qualité, Être capable",
       "videoUrl": null,
       "rgeBadge": {
-        "label": "RGE QualiPV 2024",
-        "imageUrl": "/assets/formations/badges-rge-qualis.webp"
+        "label": "RGE QualiPV Formation 2027",
+        "imageUrl": "/assets/formations/badges/qualipv-2027.svg"
       },
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "990 EUR",
@@ -405,8 +405,8 @@
       "seoDescription": "Conseiller son client sur les plans techniques, financiers, Concevoir et dimensionner une installation, Organise la mise en œuvre et la mise en service d’une",
       "videoUrl": null,
       "rgeBadge": {
-        "label": "RGE QualiPV 2024",
-        "imageUrl": "/assets/formations/badges-rge-qualis.webp"
+        "label": "RGE QualiPV Formation 2027",
+        "imageUrl": "/assets/formations/badges/qualipv-2027.svg"
       },
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "1300 EUR",
@@ -2912,8 +2912,8 @@
       "seoDescription": "Installer des pompes à chaleur en habitat individuel. Acquérir les compétences pour : Conseiller les clients sur les contextes techniques, financiers et",
       "videoUrl": null,
       "rgeBadge": {
-        "label": "RGE QualiPAC 2024",
-        "imageUrl": "/assets/formations/badges-rge-qualis.webp"
+        "label": "RGE QualiPAC Formation 2027",
+        "imageUrl": "/assets/formations/badges/qualipac-2027.svg"
       },
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "1500 EUR",
@@ -3033,8 +3033,8 @@
       "seoDescription": "Obtenir la certification à l’issue de la formation et être en capacité d’obtenir la certification EV Ready de niveau P1. Cette formation vise l’installation",
       "videoUrl": null,
       "rgeBadge": {
-        "label": "RGE QualiPV 2024",
-        "imageUrl": "/assets/formations/badges-rge-qualis.webp"
+        "label": "Recharge+ elec Formation 2027",
+        "imageUrl": "/assets/formations/badges/recharge-elec-2027.svg"
       },
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "299 EUR",
@@ -3150,8 +3150,8 @@
       "seoDescription": "Obtenir la certification à l’issue de la formation et être en capacité d’obtenir la certification EV Ready de niveau P2. Cette formation vise l’installation",
       "videoUrl": null,
       "rgeBadge": {
-        "label": "RGE QualiPV 2024",
-        "imageUrl": "/assets/formations/badges-rge-qualis.webp"
+        "label": "Recharge+ elec Formation 2027",
+        "imageUrl": "/assets/formations/badges/recharge-elec-2027.svg"
       },
       "priceMemberLabel": "Tarif adhérent Club Intellia",
       "priceMember": "590 EUR",
@@ -6185,24 +6185,6 @@
   ],
   "sessions": [
     {
-      "id": "sess-habilitation-electrique-b1v-br-be-essai-b2v-bc-2026-12-21",
-      "formationSlug": "habilitation-electrique-b1v-br-be-essai-b2v-bc",
-      "city": "Montpellier",
-      "startDate": "2026-12-21",
-      "endDate": "2026-12-23",
-      "seatsLeft": 8,
-      "mode": "Présentiel"
-    },
-    {
-      "id": "sess-habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc-2026-12-22",
-      "formationSlug": "habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc",
-      "city": "Montpellier",
-      "startDate": "2026-12-22",
-      "endDate": "2026-12-23",
-      "seatsLeft": 8,
-      "mode": "Présentiel"
-    },
-    {
       "id": "sess-demarches-administratives-pv-36kva-batterie-visio-2027-01-11",
       "formationSlug": "demarches-administratives-pv-36kva-batterie-visio",
       "city": "Distanciel",
@@ -6275,11 +6257,11 @@
       "mode": "Présentiel"
     },
     {
-      "id": "sess-qualipv-hp-module-haute-puissance-500kva-2027-02-01",
-      "formationSlug": "qualipv-hp-module-haute-puissance-500kva",
+      "id": "sess-prevention-chutes-hauteur-harnais-pont-fixe-2027-01-29",
+      "formationSlug": "prevention-chutes-hauteur-harnais-pont-fixe",
       "city": "Montpellier",
-      "startDate": "2027-02-01",
-      "endDate": "2027-02-04",
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-29",
       "seatsLeft": 8,
       "mode": "Présentiel"
     },
@@ -6289,6 +6271,15 @@
       "city": "Montpellier",
       "startDate": "2027-02-01",
       "endDate": "2027-02-01",
+      "seatsLeft": 8,
+      "mode": "Présentiel"
+    },
+    {
+      "id": "sess-qualipv-hp-module-haute-puissance-500kva-2027-02-01",
+      "formationSlug": "qualipv-hp-module-haute-puissance-500kva",
+      "city": "Montpellier",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-04",
       "seatsLeft": 8,
       "mode": "Présentiel"
     },
@@ -6329,18 +6320,18 @@
       "mode": "Présentiel"
     },
     {
-      "id": "sess-irve-niveau-p2-2027-02-11",
-      "formationSlug": "irve-niveau-p2",
-      "city": "Toulouse",
+      "id": "sess-initiation-installation-climatisation-2027-02-11",
+      "formationSlug": "initiation-installation-climatisation",
+      "city": "Montpellier",
       "startDate": "2027-02-11",
       "endDate": "2027-02-12",
       "seatsLeft": 8,
       "mode": "Présentiel"
     },
     {
-      "id": "sess-initiation-installation-climatisation-2027-02-11",
-      "formationSlug": "initiation-installation-climatisation",
-      "city": "Montpellier",
+      "id": "sess-irve-niveau-p2-2027-02-11",
+      "formationSlug": "irve-niveau-p2",
+      "city": "Toulouse",
       "startDate": "2027-02-11",
       "endDate": "2027-02-12",
       "seatsLeft": 8,
@@ -6392,20 +6383,20 @@
       "mode": "Présentiel"
     },
     {
-      "id": "sess-qualipac-pompes-a-chaleur-habitat-individuel-2027-02-22",
-      "formationSlug": "qualipac-pompes-a-chaleur-habitat-individuel",
-      "city": "Toulouse",
-      "startDate": "2027-02-22",
-      "endDate": "2027-02-26",
-      "seatsLeft": 8,
-      "mode": "Présentiel"
-    },
-    {
       "id": "sess-initiation-installation-climatisation-2027-02-22",
       "formationSlug": "initiation-installation-climatisation",
       "city": "Toulouse",
       "startDate": "2027-02-22",
       "endDate": "2027-02-23",
+      "seatsLeft": 8,
+      "mode": "Présentiel"
+    },
+    {
+      "id": "sess-qualipac-pompes-a-chaleur-habitat-individuel-2027-02-22",
+      "formationSlug": "qualipac-pompes-a-chaleur-habitat-individuel",
+      "city": "Toulouse",
+      "startDate": "2027-02-22",
+      "endDate": "2027-02-26",
       "seatsLeft": 8,
       "mode": "Présentiel"
     },

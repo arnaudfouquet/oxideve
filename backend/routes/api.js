@@ -1,12 +1,16 @@
 const express = require("express");
 const archiver = require("archiver");
 const { z } = require("zod");
-const { formLimiter, honeypotGuard } = require("../middleware/security");
+const { formLimiter, honeypotGuard, loginLimiter } = require("../middleware/security");
+const { adminAuth } = require("../middleware/adminAuth");
 const { isDatabaseConnected } = require("../services/prismaClient");
 const {
   listFormations,
   getFormationBySlug,
   listSessions,
+  deleteFormation,
+  setFormationPublished,
+  setFormationVisual,
   createFormation,
   createSession,
   deleteSession,
@@ -63,6 +67,7 @@ const { createBulletinInscription, listBulletinInscriptions, getBulletinInscript
 const { listParticipants } = require("../services/participantsService");
 const { generateBulletinPdf, generateQuizPdf } = require("../services/pdfService");
 const { generateProgrammePdf } = require("../services/programmePdfService");
+const { generateSessionsPdf } = require("../services/sessionsPdfService");
 const {
   sendBulletinConfirmationEmail,
   sendQuizResultEmail,
@@ -82,6 +87,7 @@ const {
 const { setSessionCookie, clearSessionCookie } = require("../services/adminSession");
 const {
   getQuizBySlug,
+  listQuizzesForAdmin,
   getPublicQuizByFormationSlug,
   getPublicQuizBySlug,
   submitQuizAttempt,
@@ -119,7 +125,13 @@ const feedbackSchema = z.object({
   kind: z.string().max(40).optional().default("Problème"),
   author: z.string().min(2).max(120),
   message: z.string().min(5).max(2000),
-  imageUrl: z.string().max(300).optional().default(""),
+  // Seulement une capture déposée sur ce site (pas d'image externe servant de traceur).
+  imageUrl: z
+    .string()
+    .max(300)
+    .regex(/^(\/uploads\/retours\/[0-9a-f-]{36}\.(png|jpe?g|webp|gif))?$/i, "Image invalide.")
+    .optional()
+    .default(""),
 });
 
 const manualRegistrationSchema = z.object({
@@ -309,13 +321,19 @@ const bulletinInscriptionSchema = z.object({
 });
 
 const quizAttemptSchema = z.object({
-  bulletinInscriptionId: z.string().min(2),
+  // Absent avec le lien général du questionnaire : société, formation et session sont alors obligatoires.
+  bulletinInscriptionId: z.string().min(2).optional(),
+  formationSlug: z.string().max(120).optional(),
+  sessionLabel: z.string().max(160).optional(),
   quizSlug: z.string().min(2).max(80),
   learnerFullName: z.string().min(2).max(160),
   learnerEmail: z.string().email(),
   companyName: z.string().max(200).optional(),
-  answers: z.record(z.string(), z.string()),
-  selfRatings: z.record(z.string(), z.string()).optional(),
+  // Libellé (choix unique), liste de libellés (cases à cocher) ou texte libre.
+  answers: z
+    .record(z.string().max(80), z.union([z.string().max(2000), z.array(z.string().max(300)).max(40)]))
+    .refine((value) => Object.keys(value).length <= 120, "Trop de réponses."),
+  selfRatings: z.record(z.string().max(80), z.string().max(40)).optional(),
 });
 
 function asyncHandler(handler) {
@@ -327,11 +345,17 @@ function asyncHandler(handler) {
 function createApiRouter() {
   const router = express.Router();
 
+  // Garde admin posée aussi dans le routeur : montée seulement sur /api/admin
+  // dans createApp, elle était contournée par /api//admin/... (Express retire
+  // /api puis le routeur voit /admin/...).
+  router.use("/admin", adminAuth);
+
   router.get(
     "/formations",
     asyncHandler(async (_req, res) => {
       const formations = await listFormations();
-      res.json({ data: formations });
+      // Les brouillons ne sortent pas de l'admin.
+      res.json({ data: formations.filter((formation) => formation.published) });
     })
   );
 
@@ -340,7 +364,7 @@ function createApiRouter() {
     asyncHandler(async (req, res) => {
       const formation = await getFormationBySlug(req.params.slug);
 
-      if (!formation) {
+      if (!formation || !formation.published) {
         return res.status(404).json({ error: "Formation not found" });
       }
 
@@ -351,16 +375,18 @@ function createApiRouter() {
   router.get(
     "/sessions",
     asyncHandler(async (_req, res) => {
-      const sessions = await listSessions();
-      res.json({ data: sessions });
+      const [sessions, formations] = await Promise.all([listSessions(), listFormations()]);
+      const hidden = new Set(formations.filter((formation) => !formation.published).map((formation) => formation.slug));
+      res.json({ data: sessions.filter((session) => !hidden.has(session.formationSlug)) });
     })
   );
 
   router.get(
     "/articles",
     asyncHandler(async (_req, res) => {
+      // API publique : jamais les brouillons (l'admin a sa propre route).
       const articles = await listArticles();
-      res.json({ data: articles });
+      res.json({ data: articles.filter((article) => article.published !== false) });
     })
   );
 
@@ -369,7 +395,7 @@ function createApiRouter() {
     asyncHandler(async (req, res) => {
       const article = await getArticleBySlug(req.params.slug);
 
-      if (!article) {
+      if (!article || article.published === false) {
         return res.status(404).json({ error: "Article not found" });
       }
 
@@ -534,7 +560,7 @@ function createApiRouter() {
       await sendQuizResultEmail({ quizTitle: quiz?.title || payload.quizSlug, attempt: result.attempt, pdfBuffer });
 
       try {
-        await markRegistrationCompleteForBulletin(payload.bulletinInscriptionId);
+        if (payload.bulletinInscriptionId) await markRegistrationCompleteForBulletin(payload.bulletinInscriptionId);
       } catch (error) {
         console.error("[api] Échec de la mise à jour du statut suite à l'auto-évaluation", error);
       }
@@ -727,6 +753,19 @@ function createApiRouter() {
     })
   );
 
+  // Calendrier de toutes les sessions (formations, dates, lieux) en un seul PDF.
+  router.get(
+    "/admin/sessions.pdf",
+    asyncHandler(async (_req, res) => {
+      const [formations, sessions] = await Promise.all([listFormations(), listSessions()]);
+      const pdfBuffer = await generateSessionsPdf(formations, sessions);
+
+      res.set("Content-Type", "application/pdf");
+      res.set("Content-Disposition", `inline; filename="calendrier-sessions.pdf"`);
+      return res.send(pdfBuffer);
+    })
+  );
+
   router.get(
     "/admin/sessions/:id/documents.zip",
     asyncHandler(async (req, res) => {
@@ -812,7 +851,7 @@ function createApiRouter() {
 
           const quiz = getQuizBySlug(attempt.quizSlug);
           const attemptResult = await getQuizAttemptById(attempt.id);
-          const quizPdf = await generateQuizPdf(quiz, attemptResult);
+          const quizPdf = await generateQuizPdf(quiz, attemptResult, { forTrainer: true });
           const learnerSlug = slugifyName(learner.fullName);
           files.push({ name: uniqueName(`autoeval-${companySlug}-${learnerSlug}.pdf`), buffer: quizPdf });
         }
@@ -846,7 +885,7 @@ function createApiRouter() {
       }
 
       const quiz = getQuizBySlug(attemptResult.attempt.quizSlug);
-      const pdfBuffer = await generateQuizPdf(quiz, attemptResult);
+      const pdfBuffer = await generateQuizPdf(quiz, attemptResult, { forTrainer: true });
 
       res.set("Content-Type", "application/pdf");
       res.set("Content-Disposition", `inline; filename="auto-evaluation-${attemptResult.attempt.id}.pdf"`);
@@ -938,6 +977,66 @@ function createApiRouter() {
       const payload = formationSchema.omit({ slug: true }).parse(req.body);
       const formation = await updateFormation(req.params.slug, payload);
       res.json({ data: formation, message: "Formation mise à jour" });
+    })
+  );
+
+  // Questionnaires de positionnement, bonnes réponses comprises : réservé à l'admin
+  // (validation par les formateurs). Les résultats reçus sont renvoyés sans le
+  // détail des réponses, consultable dans le PDF de chaque tentative.
+  router.get(
+    "/admin/quizzes",
+    asyncHandler(async (_req, res) => {
+      const attempts = await listAllQuizAttempts();
+
+      res.json({
+        data: listQuizzesForAdmin(),
+        attempts: attempts.map((attempt) => ({
+          id: attempt.id,
+          quizSlug: attempt.quizSlug,
+          bulletinInscriptionId: attempt.bulletinInscriptionId,
+          learnerFullName: attempt.learnerFullName,
+          learnerEmail: attempt.learnerEmail,
+          companyName: attempt.companyName,
+          formationSlug: attempt.formationSlug || "",
+          sessionLabel: attempt.sessionLabel || "",
+          scoreOn20: attempt.scoreOn20,
+          correctCount: attempt.correctCount ?? null,
+          totalQuestions: attempt.totalQuestions ?? null,
+          createdAt: attempt.createdAt,
+        })),
+      });
+    })
+  );
+
+  router.patch(
+    "/admin/formations/:slug/visual",
+    asyncHandler(async (req, res) => {
+      const payload = z
+        .object({
+          bannerImage: z.string().max(500).optional().default(""),
+          bannerPosition: z.string().max(40).optional().default(""),
+          tilePosition: z.string().max(40).optional().default(""),
+        })
+        .parse(req.body);
+      const formation = await setFormationVisual(req.params.slug, payload);
+      res.json({ data: formation, message: "Photo enregistrée" });
+    })
+  );
+
+  router.patch(
+    "/admin/formations/:slug/status",
+    asyncHandler(async (req, res) => {
+      const { published } = z.object({ published: z.boolean() }).parse(req.body);
+      const formation = await setFormationPublished(req.params.slug, published);
+      res.json({ data: formation, message: published ? "Formation publiée" : "Formation passée en brouillon" });
+    })
+  );
+
+  router.delete(
+    "/admin/formations/:slug",
+    asyncHandler(async (req, res) => {
+      const formation = await deleteFormation(req.params.slug);
+      res.json({ data: formation, message: "Formation supprimée" });
     })
   );
 
@@ -1386,6 +1485,7 @@ function createApiRouter() {
 
   router.post(
     "/admin/login",
+    loginLimiter,
     asyncHandler(async (req, res) => {
       const payload = adminLoginSchema.parse(req.body);
       const existingAccounts = await countAdminUsers();

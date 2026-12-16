@@ -1,8 +1,6 @@
 const path = require("path");
 const fs = require("fs");
 const next = require("next");
-const { createBackendApp } = require("./backend/createApp");
-const { startScheduler } = require("./backend/scheduler");
 
 function loadDotEnv(filePath) {
   if (!fs.existsSync(filePath)) {
@@ -42,7 +40,12 @@ function loadDotEnv(filePath) {
   }
 }
 
+// Le .env doit être chargé AVANT les modules du backend : certains lisent leurs
+// variables dès leur chargement.
 loadDotEnv(path.join(__dirname, ".env"));
+
+const { createBackendApp } = require("./backend/createApp");
+const { startScheduler } = require("./backend/scheduler");
 
 const port = Number.parseInt(process.env.PORT || "3000", 10);
 const host = "0.0.0.0";

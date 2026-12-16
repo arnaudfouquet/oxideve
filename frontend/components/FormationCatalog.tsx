@@ -660,7 +660,7 @@ function FormationResultCard({
 
       <div className="cat-result-visual">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img alt="" src={theme.banner} style={theme.tilePosition ? { objectPosition: theme.tilePosition } : undefined} />
+        <img alt="" src={theme.tileImage || theme.banner} style={theme.tilePosition ? { objectPosition: theme.tilePosition } : undefined} />
       </div>
     </article>
   );

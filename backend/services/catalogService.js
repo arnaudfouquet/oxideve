@@ -1,4 +1,5 @@
 const catalog = require("../../shared/catalog-data.json");
+const { normalizeCityName } = require("./cityName");
 const { getPrismaClient } = require("./prismaClient");
 
 const inMemoryFormations = catalog.formations.map((formation) => normalizeFormation(formation));
@@ -56,6 +57,8 @@ function normalizeFormation(formation) {
     bannerImage: formation.bannerImage || "",
     bannerPosition: formation.bannerPosition || "",
     tilePosition: formation.tilePosition || "",
+    // Absent des anciennes lignes et du fichier catalogue : publiée par défaut.
+    published: formation.published !== false,
     videoUrl: formation.videoUrl || null,
     rgeBadge: formation.rgeBadge || null,
     partnerLogos: formation.partnerLogos || null,
@@ -69,19 +72,30 @@ function normalizeFormation(formation) {
   };
 }
 
+// Sans « | Oxideve » : le gabarit des pages ajoute déjà la marque.
 function buildSeoTitle(payload) {
-  return `${payload.title} | Oxideve`;
+  return (payload.seoTitle || "").trim() || payload.title;
 }
 
 function buildSeoDescription(payload) {
-  return payload.summary;
+  return (payload.seoDescription || "").trim() || payload.summary;
+}
+
+/** À la mise à jour, les champs SEO rédigés à la main ne sont pas écrasés. */
+function seoFieldsForUpdate(payload) {
+  return {
+    ...(payload.seoTitle ? { seoTitle: payload.seoTitle.trim() } : {}),
+    ...(payload.seoDescription ? { seoDescription: payload.seoDescription.trim() } : {}),
+  };
 }
 
 function normalizeSession(session) {
   return {
     id: session.id,
     formationSlug: session.formationSlug,
-    city: session.city,
+    // Un seul format de ville (« Montpellier », jamais « MONTPELLIER » ou « MTP »),
+    // y compris pour les lignes déjà en base.
+    city: normalizeCityName(session.city),
     startDate: formatDate(session.startDate),
     endDate: formatDate(session.endDate),
     mode: session.mode,
@@ -239,8 +253,7 @@ async function updateFormation(slug, payload) {
       bannerImage: payload.bannerImage || null,
       bannerPosition: payload.bannerPosition || null,
       tilePosition: payload.tilePosition || null,
-      seoTitle: buildSeoTitle(payload),
-      seoDescription: buildSeoDescription(payload),
+      ...seoFieldsForUpdate(payload),
       videoUrl: payload.videoUrl ?? null,
       rgeBadge: payload.rgeBadge ?? null,
       partnerLogos: payload.partnerLogos ?? null,
@@ -269,7 +282,7 @@ async function createSession(payload) {
   const session = await prisma.session.create({
     data: {
       formationSlug: payload.formationSlug,
-      city: payload.city,
+      city: normalizeCityName(payload.city),
       startDate: new Date(payload.startDate),
       endDate: new Date(payload.endDate),
       mode: payload.mode,
@@ -303,7 +316,7 @@ async function updateSession(id, payload) {
     where: { id },
     data: {
       formationSlug: payload.formationSlug,
-      city: payload.city,
+      city: normalizeCityName(payload.city),
       startDate: new Date(payload.startDate),
       endDate: new Date(payload.endDate),
       mode: payload.mode,
@@ -331,8 +344,82 @@ async function deleteSession(id) {
   return normalizeSession(session);
 }
 
+/** Change uniquement la photo et les cadrages d'une formation (écran Visuels). */
+async function setFormationVisual(slug, visual) {
+  const prisma = getPrismaClient();
+  const data = {
+    bannerImage: visual.bannerImage || null,
+    bannerPosition: visual.bannerPosition || null,
+    tilePosition: visual.tilePosition || null,
+  };
+
+  if (!prisma) {
+    const formation = inMemoryFormations.find((item) => item.slug === slug);
+    if (!formation) throw new Error("Formation not found");
+    Object.assign(formation, {
+      bannerImage: data.bannerImage || "",
+      bannerPosition: data.bannerPosition || "",
+      tilePosition: data.tilePosition || "",
+    });
+    return normalizeFormation(formation);
+  }
+
+  const formation = await prisma.formation.update({ where: { slug }, data });
+  return normalizeFormation(formation);
+}
+
+/** Passe une formation en brouillon (masquée du site) ou la republie. */
+async function setFormationPublished(slug, published) {
+  const prisma = getPrismaClient();
+
+  if (!prisma) {
+    const formation = inMemoryFormations.find((item) => item.slug === slug);
+    if (!formation) throw new Error("Formation not found");
+    formation.published = Boolean(published);
+    return normalizeFormation(formation);
+  }
+
+  const formation = await prisma.formation.update({ where: { slug }, data: { published: Boolean(published) } });
+  return normalizeFormation(formation);
+}
+
+/**
+ * Supprime une formation et ses sessions (suppression en cascade). Refusée si
+ * des inscriptions la concernent : on perdrait le lien avec leur formation.
+ * Le brouillon reste alors la solution.
+ */
+async function deleteFormation(slug) {
+  const prisma = getPrismaClient();
+
+  if (!prisma) {
+    const index = inMemoryFormations.findIndex((item) => item.slug === slug);
+    if (index === -1) throw new Error("Formation not found");
+    const [formation] = inMemoryFormations.splice(index, 1);
+    for (let i = inMemorySessions.length - 1; i >= 0; i -= 1) {
+      if (inMemorySessions[i].formationSlug === slug) inMemorySessions.splice(i, 1);
+    }
+    return normalizeFormation(formation);
+  }
+
+  const inscriptions = await prisma.inscription.count({ where: { formationSlug: slug } });
+  if (inscriptions > 0) {
+    const error = new Error(
+      `Cette formation a ${inscriptions} inscription${inscriptions > 1 ? "s" : ""} : elle ne peut pas être supprimée. Passez-la plutôt en brouillon.`,
+    );
+    error.statusCode = 409;
+    error.expose = true;
+    throw error;
+  }
+
+  const formation = await prisma.formation.delete({ where: { slug } });
+  return normalizeFormation(formation);
+}
+
 module.exports = {
   createFormation,
+  deleteFormation,
+  setFormationPublished,
+  setFormationVisual,
   createSession,
   deleteSession,
   updateFormation,

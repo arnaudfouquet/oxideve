@@ -2,22 +2,35 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { Text } from "@/components/ui";
+import { formatDateRange } from "@/lib/dates";
 
 type PublicQuizOption = {
   label: string;
+  image?: string | null;
 };
 
 type PublicQuizQuestion = {
   id: string;
   domain: string;
   question: string;
+  type?: "single" | "multiple" | "text";
+  optional?: boolean;
+  image?: string | null;
+  imageAlt?: string | null;
+  placeholder?: string | null;
+  layout?: "inline" | null;
   options: PublicQuizOption[];
 };
+
+type OpenFormation = { slug: string; title: string };
+type OpenSession = { id: string; formationSlug: string; city: string; startDate: string; endDate: string };
 
 type PublicQuiz = {
   slug: string;
   formationSlug: string;
+  formationSlugs?: string[];
   title: string;
+  instructions?: string;
   selfRatingDomains: { id: string; label: string }[];
   questions: PublicQuizQuestion[];
 };
@@ -26,6 +39,7 @@ type QuizAttemptDetail = {
   questionId: string;
   domain: string;
   question: string;
+  scored?: boolean;
   submittedLabel: string | null;
   correctLabel: string | null;
   isCorrect: boolean;
@@ -62,8 +76,42 @@ export function QuizForm({
   const [result, setResult] = useState<QuizAttemptResult | null>(null);
   const [formRenderedAt] = useState(() => Date.now());
   const isLearnerFullNameLocked = Boolean(defaultLearnerFullName);
-  const isLearnerEmailLocked = Boolean(defaultLearnerEmail);
   const isCompanyNameLocked = Boolean(defaultCompanyName);
+  // Lien général (sans bulletin) : l'apprenant précise société, formation et session.
+  const isOpenLink = !bulletinInscriptionId;
+  const [openFormations, setOpenFormations] = useState<OpenFormation[]>([]);
+  const [openSessions, setOpenSessions] = useState<OpenSession[]>([]);
+  const [chosenFormation, setChosenFormation] = useState("");
+
+  useEffect(() => {
+    if (!isOpenLink) return;
+    let cancelled = false;
+
+    Promise.all([
+      fetch("/api/formations").then((response) => response.json()),
+      fetch("/api/sessions").then((response) => response.json()),
+    ])
+      .then(([formations, sessions]) => {
+        if (cancelled) return;
+        setOpenFormations((formations?.data || []) as OpenFormation[]);
+        setOpenSessions((sessions?.data || []) as OpenSession[]);
+      })
+      .catch(() => {
+        /* la liste restera vide : l'apprenant ne pourra pas choisir de formation */
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpenLink]);
+
+  const quizFormations = openFormations.filter((formation) =>
+    (quiz?.formationSlugs || (quiz ? [quiz.formationSlug] : [])).includes(formation.slug),
+  );
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const formationSessions = openSessions
+    .filter((session) => session.formationSlug === chosenFormation && session.endDate.slice(0, 10) >= todayIso)
+    .sort((left, right) => left.startDate.localeCompare(right.startDate));
 
   useEffect(() => {
     let cancelled = false;
@@ -111,12 +159,29 @@ export function QuizForm({
     const learnerEmail = String(formData.get("learnerEmail") || "");
     const companyName = String(formData.get("companyName") || "");
     const website = String(formData.get("website") || "");
+    const formationSlug = String(formData.get("formationSlug") || "");
+    const sessionLabel = String(formData.get("sessionLabel") || "");
 
-    const answers: Record<string, string> = {};
+    const answers: Record<string, string | string[]> = {};
     for (const question of quiz.questions) {
-      const value = formData.get(`question-${question.id}`);
-      if (typeof value === "string") {
-        answers[question.id] = value;
+      const name = `question-${question.id}`;
+
+      if (question.type === "multiple") {
+        const values = formData.getAll(name).filter((value): value is string => typeof value === "string");
+        // Les cases à cocher n'ont pas d'attribut required natif pour un groupe.
+        if (!values.length && !question.optional) {
+          setStatus("error");
+          setMessage(`Merci de cocher au moins une réponse à la question « ${question.question} ».`);
+          document.getElementById(`quiz-question-${question.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        if (values.length) answers[question.id] = values;
+        continue;
+      }
+
+      const value = formData.get(name);
+      if (typeof value === "string" && value.trim()) {
+        answers[question.id] = value.trim();
       }
     }
 
@@ -129,7 +194,7 @@ export function QuizForm({
     }
 
     const payload = {
-      bulletinInscriptionId,
+      ...(bulletinInscriptionId ? { bulletinInscriptionId } : { formationSlug, sessionLabel }),
       quizSlug: quiz.slug,
       learnerFullName,
       learnerEmail,
@@ -191,12 +256,12 @@ export function QuizForm({
               <span>✓</span> Auto-évaluation complétée
             </h2>
             <p>
-              {result.correctCount} bonne(s) réponse(s) sur {result.totalQuestions} question(s).
+              {result.correctCount} bonne(s) réponse(s) sur {result.totalQuestions} question(s) notée(s).
             </p>
           </div>
         </div>
         <div className="quiz-result-list">
-          {result.details.map((detail) => (
+          {result.details.filter((detail) => detail.scored !== false).map((detail) => (
             <div key={detail.questionId} className={`quiz-result-item ${detail.isCorrect ? "is-correct" : "is-incorrect"}`}>
               <p className="quiz-result-question">{detail.question}</p>
               <Text size="sm" tone="muted">
@@ -232,6 +297,8 @@ export function QuizForm({
   }
 
   const totalSteps = quiz.questions.length;
+  const hasSelfRating = quiz.selfRatingDomains.length > 0;
+  const questionsStep = hasSelfRating ? 3 : 2;
 
   return (
     <form className="contact-form quiz-form" onSubmit={handleSubmit}>
@@ -264,13 +331,19 @@ export function QuizForm({
           <label>
             Email
             <input
-              className={isLearnerEmailLocked ? "ui-field ui-field-locked" : "ui-field"}
+              className="ui-field"
               name="learnerEmail"
               type="email"
               required
               placeholder="vous@entreprise.fr"
-              {...(isLearnerEmailLocked ? { value: defaultLearnerEmail, readOnly: true } : { defaultValue: "" })}
+              defaultValue={defaultLearnerEmail}
             />
+            {bulletinInscriptionId ? (
+              <span className="quiz-field-hint">
+                Le résultat est envoyé à cette adresse. Si vous passez le test sur le poste de la personne qui a inscrit
+                le groupe, vous pouvez indiquer son adresse.
+              </span>
+            ) : null}
           </label>
           <label>
             Entreprise
@@ -278,57 +351,149 @@ export function QuizForm({
               className={isCompanyNameLocked ? "ui-field ui-field-locked" : "ui-field"}
               name="companyName"
               type="text"
+              required={isOpenLink}
               placeholder="Nom de l'entreprise"
               {...(isCompanyNameLocked ? { value: defaultCompanyName, readOnly: true } : { defaultValue: "" })}
             />
           </label>
+          {isOpenLink ? (
+            <>
+              <label>
+                Formation suivie
+                <select
+                  className="ui-field"
+                  name="formationSlug"
+                  onChange={(event) => setChosenFormation(event.target.value)}
+                  required
+                  value={chosenFormation}
+                >
+                  <option value="">Choisir la formation</option>
+                  {quizFormations.map((formation) => (
+                    <option key={formation.slug} value={formation.slug}>
+                      {formation.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Date de la formation
+                <select className="ui-field" disabled={!chosenFormation} name="sessionLabel" required>
+                  <option value="">{chosenFormation ? "Choisir la session" : "Choisissez d'abord la formation"}</option>
+                  {formationSessions.map((session) => (
+                    <option key={session.id} value={`${session.city} - ${formatDateRange(session.startDate, session.endDate)}`}>
+                      {session.city} - {formatDateRange(session.startDate, session.endDate)}
+                    </option>
+                  ))}
+                  {chosenFormation ? <option value="Autre date / à confirmer">Autre date / à confirmer</option> : null}
+                </select>
+              </label>
+            </>
+          ) : null}
         </div>
       </section>
 
-      <section className="bulletin-form-block">
-        <h2 className="bulletin-form-block-title">
-          <span>2</span> Situez vos connaissances
-        </h2>
-        <div className="quiz-self-rating-grid">
-          {quiz.selfRatingDomains.map((domain) => (
-            <fieldset className="quiz-self-rating-item" key={domain.id}>
-              <legend>{domain.label}</legend>
-              <div className="quiz-self-rating-options">
-                {SELF_RATING_LEVELS.map((level) => (
-                  <label className="quiz-radio-option" key={level}>
-                    <input name={`self-rating-${domain.id}`} type="radio" value={level} />
-                    {level}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ))}
-        </div>
-      </section>
-
-      <section className="bulletin-form-block">
-        <h2 className="bulletin-form-block-title">
-          <span>3</span> Testez vos connaissances
-        </h2>
-        <div className="quiz-question-list">
-          {quiz.questions.map((question, index) => (
-            <fieldset className="quiz-question" key={question.id}>
-              <legend>
-                <span className="quiz-question-number">{index + 1}/{totalSteps}</span> {question.domain}
-              </legend>
-              <div className="quiz-question-body">
-                <p className="quiz-question-text">{question.question}</p>
-                <div className="quiz-question-options">
-                  {question.options.map((option) => (
-                    <label className="quiz-radio-option" key={option.label}>
-                      <input name={`question-${question.id}`} type="radio" value={option.label} required />
-                      {option.label}
+      {hasSelfRating ? (
+        <section className="bulletin-form-block">
+          <h2 className="bulletin-form-block-title">
+            <span>2</span> Situez vos connaissances
+          </h2>
+          <div className="quiz-self-rating-grid">
+            {quiz.selfRatingDomains.map((domain) => (
+              <fieldset className="quiz-self-rating-item" key={domain.id}>
+                <legend>{domain.label}</legend>
+                <div className="quiz-self-rating-options">
+                  {SELF_RATING_LEVELS.map((level) => (
+                    <label className="quiz-radio-option" key={level}>
+                      <input name={`self-rating-${domain.id}`} type="radio" value={level} />
+                      {level}
                     </label>
                   ))}
                 </div>
+              </fieldset>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="bulletin-form-block">
+        <h2 className="bulletin-form-block-title">
+          <span>{questionsStep}</span> Répondez au questionnaire
+        </h2>
+        {quiz.instructions ? <p className="quiz-instructions">{quiz.instructions}</p> : null}
+        <div className="quiz-question-list">
+          {quiz.questions.map((question, index) => {
+            const type = question.type || "single";
+            const name = `question-${question.id}`;
+            const previous = quiz.questions[index - 1];
+            const showDomain = !previous || previous.domain !== question.domain;
+            const hasOptionImages = question.options.some((option) => option.image);
+            const manyOptions = type === "multiple" && question.options.length > 8;
+            // Réponses longues : une par ligne plutôt qu'en pastilles alignées à droite.
+            const longOptions = !hasOptionImages && question.options.some((option) => option.label.length > 60);
+            const stacked = Boolean(question.image) || type === "text" || hasOptionImages || manyOptions || longOptions;
+
+            return (
+              <div key={question.id}>
+                {showDomain ? <h3 className="quiz-domain-title">{question.domain}</h3> : null}
+                <fieldset
+                  className={`quiz-question${question.layout === "inline" ? " quiz-question-inline" : ""}${stacked ? " quiz-question-stacked" : ""}`}
+                  id={`quiz-question-${question.id}`}
+                >
+                  <legend>
+                    <span className="quiz-question-number">
+                      {index + 1}/{totalSteps}
+                    </span>
+                    {question.optional ? <span className="quiz-question-optional">Facultatif</span> : null}
+                  </legend>
+                  <div className="quiz-question-body">
+                    <p className="quiz-question-text">
+                      {question.question}
+                      {type === "multiple" ? <span className="quiz-question-hint"> Plusieurs réponses possibles.</span> : null}
+                    </p>
+                    {question.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img alt={question.imageAlt || ""} className="quiz-question-image" src={question.image} />
+                    ) : null}
+
+                    {type === "text" ? (
+                      <input
+                        className="ui-field"
+                        maxLength={2000}
+                        name={name}
+                        placeholder={question.placeholder || "Votre réponse"}
+                        required={!question.optional}
+                        type="text"
+                      />
+                    ) : (
+                      <div
+                        className={`quiz-question-options${hasOptionImages ? " quiz-question-options-images" : ""}${manyOptions ? " quiz-question-options-grid" : ""}${longOptions ? " quiz-question-options-list" : ""}`}
+                      >
+                        {question.options.map((option) => (
+                          <label className={`quiz-radio-option${option.image ? " quiz-image-option" : ""}`} key={option.label}>
+                            <input
+                              name={name}
+                              required={type === "single" && !question.optional}
+                              type={type === "multiple" ? "checkbox" : "radio"}
+                              value={option.label}
+                            />
+                            {option.image ? (
+                              <>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img alt={option.label} src={option.image} />
+                                <span>{option.label}</span>
+                              </>
+                            ) : (
+                              option.label
+                            )}
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </fieldset>
               </div>
-            </fieldset>
-          ))}
+            );
+          })}
         </div>
       </section>
 

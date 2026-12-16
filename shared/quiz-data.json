@@ -2,11 +2,15 @@
   {
     "slug": "qualipv",
     "formationSlug": "qualipv-36-generateur-photovoltaique-electricite",
-    "title": "Auto-évaluation Formation QualiPV",
+    "formationSlugs": [
+      "qualipv-36-generateur-photovoltaique-electricite"
+    ],
+    "title": "Questionnaire de positionnement - Générateur photovoltaïque raccordé au réseau, compétence électrique",
+    "source": "Questionnaire de positionnement PV ELEC 2026",
     "selfRatingDomains": [
       {
         "id": "unites",
-        "label": "Unités, formules, schémas"
+        "label": "Unités, formules, mesures, schémas"
       },
       {
         "id": "reglementation",
@@ -24,7 +28,7 @@
     "questions": [
       {
         "id": "unites-1",
-        "domain": "Unités, formules, schémas",
+        "domain": "Unités, formules, mesures, schémas",
         "question": "Avec quoi mesure-t-on une intensité ?",
         "options": [
           {
@@ -41,6 +45,33 @@
           },
           {
             "label": "Pince ampèremétrique",
+            "isCorrect": true
+          }
+        ]
+      },
+      {
+        "id": "unites-2",
+        "domain": "Unités, formules, mesures, schémas",
+        "question": "Quel schéma représente un « disjoncteur différentiel » ?",
+        "options": [
+          {
+            "label": "Schéma A",
+            "image": "/assets/quiz/schema-disjoncteur-a.png",
+            "isCorrect": false
+          },
+          {
+            "label": "Schéma B",
+            "image": "/assets/quiz/schema-disjoncteur-b.png",
+            "isCorrect": false
+          },
+          {
+            "label": "Schéma C",
+            "image": "/assets/quiz/schema-disjoncteur-c.png",
+            "isCorrect": false
+          },
+          {
+            "label": "Schéma D",
+            "image": "/assets/quiz/schema-disjoncteur-d.png",
             "isCorrect": true
           }
         ]
@@ -63,7 +94,7 @@
             "isCorrect": false
           },
           {
-            "label": "NFC 15-100",
+            "label": "NF C 15-100",
             "isCorrect": true
           }
         ]
@@ -71,7 +102,7 @@
       {
         "id": "reglementation-2",
         "domain": "Réglementation électrique",
-        "question": "A quoi correspond l'indice IP ?",
+        "question": "À quoi correspond l'indice IP ?",
         "options": [
           {
             "label": "Le degré de protection contre la pénétration de corps solides et de l'eau",
@@ -124,15 +155,15 @@
             "isCorrect": false
           },
           {
-            "label": "Protection des biens : interrupteur différentiel 30 mA + circuit de mise à la terre, Protection des personnes : disjoncteur divisionnaire magnéto-thermique",
+            "label": "Protection des biens : interrupteur différentiel 30 mA + circuit de mise à la terre. Protection des personnes : disjoncteur divisionnaire magnéto-thermique",
             "isCorrect": false
           },
           {
-            "label": "Protection des biens : classe de protection 1 minimum, Protection des personnes : Tension inférieure à 500 V",
+            "label": "Protection des biens : classe de protection 1 minimum. Protection des personnes : tension inférieure à 500 V",
             "isCorrect": false
           },
           {
-            "label": "Protection des biens : disjoncteur divisionnaire magnéto-thermique, Protection des personnes : interrupteur différentiel 30 mA + circuit de mise à la terre",
+            "label": "Protection des biens : disjoncteur divisionnaire magnéto-thermique. Protection des personnes : interrupteur différentiel 30 mA + circuit de mise à la terre",
             "isCorrect": true
           }
         ]
@@ -209,7 +240,7 @@
       {
         "id": "pv-3",
         "domain": "Connaissances en photovoltaïques (PV)",
-        "question": "Quel organe sépare la partie \"Module PV\" et la partie \"Habitation\" ?",
+        "question": "Quel organe sépare la partie « Module PV » et la partie « Habitation » ?",
         "options": [
           {
             "label": "Disjoncteur différentiel 30 mA",
@@ -234,11 +265,15 @@
   {
     "slug": "qualipv-hp",
     "formationSlug": "qualipv-hp-module-haute-puissance-500kva",
-    "title": "Auto-évaluation Formation QualiPV Haute Puissance",
+    "formationSlugs": [
+      "qualipv-hp-module-haute-puissance-500kva"
+    ],
+    "title": "Questionnaire de positionnement - Générateur photovoltaïque raccordé au réseau, haute puissance",
+    "source": "Questionnaire de positionnement PV HP 2026",
     "selfRatingDomains": [
       {
         "id": "unites",
-        "label": "Unités, formules, schémas"
+        "label": "Unités, formules, mesures, schémas"
       },
       {
         "id": "reglementation",
@@ -256,7 +291,7 @@
     "questions": [
       {
         "id": "unites-1",
-        "domain": "Unités, formules, schémas",
+        "domain": "Unités, formules, mesures, schémas",
         "question": "Avec quoi mesure-t-on une intensité ?",
         "options": [
           {
@@ -273,6 +308,33 @@
           },
           {
             "label": "Pince ampèremétrique",
+            "isCorrect": true
+          }
+        ]
+      },
+      {
+        "id": "unites-2",
+        "domain": "Unités, formules, mesures, schémas",
+        "question": "Quel schéma représente un « disjoncteur différentiel » ?",
+        "options": [
+          {
+            "label": "Schéma A",
+            "image": "/assets/quiz/schema-disjoncteur-a.png",
+            "isCorrect": false
+          },
+          {
+            "label": "Schéma B",
+            "image": "/assets/quiz/schema-disjoncteur-b.png",
+            "isCorrect": false
+          },
+          {
+            "label": "Schéma C",
+            "image": "/assets/quiz/schema-disjoncteur-c.png",
+            "isCorrect": false
+          },
+          {
+            "label": "Schéma D",
+            "image": "/assets/quiz/schema-disjoncteur-d.png",
             "isCorrect": true
           }
         ]
@@ -295,7 +357,7 @@
             "isCorrect": false
           },
           {
-            "label": "NFC 15-100",
+            "label": "NF C 15-100",
             "isCorrect": true
           }
         ]
@@ -303,7 +365,7 @@
       {
         "id": "reglementation-2",
         "domain": "Réglementation électrique",
-        "question": "A quoi correspond l'indice IP ?",
+        "question": "À quoi correspond l'indice IP ?",
         "options": [
           {
             "label": "Le degré de protection contre la pénétration de corps solides et de l'eau",
@@ -356,15 +418,15 @@
             "isCorrect": false
           },
           {
-            "label": "Protection des biens : interrupteur différentiel 30 mA + circuit de mise à la terre, Protection des personnes : disjoncteur divisionnaire magnéto-thermique",
+            "label": "Protection des biens : interrupteur différentiel 30 mA + circuit de mise à la terre. Protection des personnes : disjoncteur divisionnaire magnéto-thermique",
             "isCorrect": false
           },
           {
-            "label": "Protection des biens : classe de protection 1 minimum, Protection des personnes : Tension inférieure à 500 V",
+            "label": "Protection des biens : classe de protection 1 minimum. Protection des personnes : tension inférieure à 500 V",
             "isCorrect": false
           },
           {
-            "label": "Protection des biens : disjoncteur divisionnaire magnéto-thermique, Protection des personnes : interrupteur différentiel 30 mA + circuit de mise à la terre",
+            "label": "Protection des biens : disjoncteur divisionnaire magnéto-thermique. Protection des personnes : interrupteur différentiel 30 mA + circuit de mise à la terre",
             "isCorrect": true
           }
         ]
@@ -441,7 +503,7 @@
       {
         "id": "pv-3",
         "domain": "Connaissances en photovoltaïques (PV)",
-        "question": "Quel organe sépare la partie \"Module PV\" et la partie \"Habitation\" ?",
+        "question": "Quel organe sépare la partie « Module PV » et la partie « Habitation » ?",
         "options": [
           {
             "label": "Disjoncteur différentiel 30 mA",
@@ -466,11 +528,15 @@
   {
     "slug": "qualipv-bati",
     "formationSlug": "qualipv-bati-generateur-photovoltaique-competence-bati",
-    "title": "Auto-évaluation Formation QualiPV Bâti",
+    "formationSlugs": [
+      "qualipv-bati-generateur-photovoltaique-competence-bati"
+    ],
+    "title": "Questionnaire de positionnement - Générateur photovoltaïque raccordé au réseau, compétence implantation en bâti",
+    "source": "Questionnaire de positionnement PV BAT 2026",
     "selfRatingDomains": [
       {
         "id": "unites",
-        "label": "Unités, formules, schémas"
+        "label": "Unités, formules, mesures, schémas"
       },
       {
         "id": "reglementation",
@@ -483,12 +549,16 @@
       {
         "id": "pv",
         "label": "Connaissances en photovoltaïques (PV)"
+      },
+      {
+        "id": "couverture",
+        "label": "Connaissances en couverture"
       }
     ],
     "questions": [
       {
         "id": "unites-1",
-        "domain": "Unités, formules, schémas",
+        "domain": "Unités, formules, mesures, schémas",
         "question": "Avec quoi mesure-t-on une intensité ?",
         "options": [
           {
@@ -527,7 +597,7 @@
             "isCorrect": false
           },
           {
-            "label": "NFC 15-100",
+            "label": "NF C 15-100",
             "isCorrect": true
           }
         ]
@@ -535,7 +605,7 @@
       {
         "id": "reglementation-2",
         "domain": "Réglementation électrique",
-        "question": "A quoi correspond l'indice IP ?",
+        "question": "À quoi correspond l'indice IP ?",
         "options": [
           {
             "label": "Le degré de protection contre la pénétration de corps solides et de l'eau",
@@ -627,7 +697,7 @@
       {
         "id": "pv-3",
         "domain": "Connaissances en photovoltaïques (PV)",
-        "question": "Quel organe sépare la partie \"Module PV\" et la partie \"Habitation\" ?",
+        "question": "Quel organe sépare la partie « Module PV » et la partie « Habitation » ?",
         "options": [
           {
             "label": "Disjoncteur différentiel 30 mA",
@@ -648,49 +718,70 @@
         ]
       },
       {
-        "id": "pv-4",
-        "domain": "Connaissances en photovoltaïques (PV)",
-        "question": "Quelle fonction n'est pas réalisée par un écran de sous-toiture ?",
-        "note": "Question à compléter : les options exactes n'ont pas pu être récupérées depuis la page source, à vérifier avec un formateur.",
+        "id": "couverture-1",
+        "domain": "Connaissances en couverture",
+        "question": "Quelle fonction n'est pas réalisée par l'écran de sous-toiture ?",
         "options": [
           {
-            "label": "Assurer l'étanchéité secondaire à l'eau",
+            "label": "Empêcher la poussière, le pollen, le sable de pénétrer",
             "isCorrect": false
           },
           {
-            "label": "Assurer la ventilation de la toiture",
+            "label": "Isoler thermiquement",
             "isCorrect": true
           },
           {
-            "label": "Protéger l'isolant contre les infiltrations",
+            "label": "Protéger la structure contre les infiltrations de neige",
             "isCorrect": false
           },
           {
-            "label": "Limiter les remontées de condensation",
+            "label": "Éviter que la couverture ne se soulève sous l'effet du vent",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "pv-5",
-        "domain": "Connaissances en photovoltaïques (PV)",
-        "question": "Quelle technique de fixation permet la libre dilatation des modules ?",
-        "note": "Question à compléter : les options exactes n'ont pas pu être récupérées depuis la page source, à vérifier avec un formateur.",
+        "id": "couverture-2",
+        "domain": "Connaissances en couverture",
+        "question": "Ces affirmations correspondent à des types de pannes, sauf une. Laquelle ?",
         "options": [
           {
-            "label": "Fixation rigide sur chaque coin du module",
+            "label": "Panne faîtière",
             "isCorrect": false
           },
           {
-            "label": "Clips de fixation avec jeu de dilatation",
+            "label": "Panne voligée",
             "isCorrect": true
           },
           {
-            "label": "Collage structurel continu",
+            "label": "Panne intermédiaire",
             "isCorrect": false
           },
           {
-            "label": "Vissage direct sans rondelle",
+            "label": "Panne sablière",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "couverture-3",
+        "domain": "Connaissances en couverture",
+        "question": "Quelle technique de fixation permet la libre dilatation des abergements ?",
+        "options": [
+          {
+            "label": "Agrafe",
+            "isCorrect": true
+          },
+          {
+            "label": "Vis en inox",
+            "isCorrect": false
+          },
+          {
+            "label": "Pare-pluie",
+            "isCorrect": false
+          },
+          {
+            "label": "Clou",
             "isCorrect": false
           }
         ]
@@ -700,23 +791,27 @@
   {
     "slug": "qualipac",
     "formationSlug": "qualipac-pompes-a-chaleur-habitat-individuel",
-    "title": "Auto-évaluation Formation QualiPAC",
+    "formationSlugs": [
+      "qualipac-pompes-a-chaleur-habitat-individuel"
+    ],
+    "title": "Questionnaire de positionnement - Pompe à chaleur en habitat individuel",
+    "source": "Questionnaire de positionnement PAC 2026",
     "selfRatingDomains": [
       {
         "id": "unites",
-        "label": "Unités, formules, schémas"
+        "label": "Unités & formules"
       },
       {
         "id": "deperditions",
-        "label": "Déperditions et dimensionnement"
+        "label": "Déperditions & dimensionnement"
       },
       {
         "id": "fonctionnement",
-        "label": "Fonctionnement et composants de la PAC"
+        "label": "Fonctionnement et composants d'une PAC"
       },
       {
         "id": "hydraulique",
-        "label": "Circuit hydraulique et équilibrage"
+        "label": "Composants et équilibrage d'un circuit hydraulique"
       },
       {
         "id": "electrique",
@@ -734,8 +829,8 @@
     "questions": [
       {
         "id": "unites-1",
-        "domain": "Unités, formules, schémas",
-        "question": "0,5 m³ correspond à :",
+        "domain": "Unités & formules",
+        "question": "0,5 m³ = ?",
         "options": [
           {
             "label": "5 L",
@@ -757,142 +852,138 @@
       },
       {
         "id": "unites-2",
-        "domain": "Unités, formules, schémas",
-        "question": "Quelle formule permet de calculer un débit ?",
-        "note": "Question à compléter : les 4 formules exactes proposées n'ont pas pu être récupérées depuis la page source, à vérifier avec un formateur.",
+        "domain": "Unités & formules",
+        "question": "Pour calculer un débit, j'utilise la formule :",
         "options": [
           {
-            "label": "Q = V / t (volume / temps)",
+            "label": "Débit = Puissance (W) / (Cp × ΔT)",
             "isCorrect": true
           },
           {
-            "label": "Q = P × t",
+            "label": "Débit = (Puissance (W) × Cp) / ΔT",
             "isCorrect": false
           },
           {
-            "label": "Q = m × c × ΔT",
+            "label": "Débit = (Cp × ΔT) / Puissance (W)",
             "isCorrect": false
           },
           {
-            "label": "Q = U × I",
+            "label": "Débit = ΔT / (Cp × Puissance (W))",
             "isCorrect": false
           }
         ]
       },
       {
         "id": "deperditions-1",
-        "domain": "Déperditions et dimensionnement",
-        "question": "Quel élément n'est pas nécessaire pour un calcul de déperditions ?",
-        "note": "Question à compléter : les options exactes n'ont pas pu être récupérées depuis la page source, à vérifier avec un formateur.",
+        "domain": "Déperditions & dimensionnement",
+        "question": "Quel élément est inutile pour le calcul des déperditions ?",
         "options": [
           {
-            "label": "La surface et le volume à chauffer",
+            "label": "Surface habitée chauffée",
             "isCorrect": false
           },
           {
-            "label": "La couleur des murs extérieurs",
+            "label": "Nombre d'occupants",
             "isCorrect": true
           },
           {
-            "label": "La zone climatique et la température de base",
+            "label": "La région",
             "isCorrect": false
           },
           {
-            "label": "Le niveau d'isolation des parois",
+            "label": "La hauteur sous plafond",
             "isCorrect": false
           }
         ]
       },
       {
         "id": "deperditions-2",
-        "domain": "Déperditions et dimensionnement",
-        "question": "Quelle réserve de puissance est recommandée lors du dimensionnement d'une PAC avec appoint ?",
-        "note": "Question à compléter : les options exactes n'ont pas pu être récupérées depuis la page source, à vérifier avec un formateur.",
+        "domain": "Déperditions & dimensionnement",
+        "question": "Lors du dimensionnement de l'ensemble PAC + appoint, quelle réserve de puissance est conseillée ?",
         "options": [
           {
-            "label": "Aucune marge nécessaire",
+            "label": "Aucune réserve",
             "isCorrect": false
           },
           {
-            "label": "Une marge d'environ 10 à 20 %",
+            "label": "5 % au-dessus des déperditions",
+            "isCorrect": false
+          },
+          {
+            "label": "10 à 20 % au-dessus des déperditions",
             "isCorrect": true
           },
           {
-            "label": "Une marge de 100 %",
-            "isCorrect": false
-          },
-          {
-            "label": "Une marge de 300 %",
+            "label": "30 à 50 % au-dessus des déperditions",
             "isCorrect": false
           }
         ]
       },
       {
         "id": "fonctionnement-1",
-        "domain": "Fonctionnement et composants de la PAC",
-        "question": "Quel type d'échangeur extérieur équipe une PAC split en mode chauffage ?",
-        "note": "Question à compléter : les options exactes n'ont pas pu être récupérées depuis la page source, à vérifier avec un formateur.",
+        "domain": "Fonctionnement et composants d'une PAC",
+        "question": "Sur une PAC split, en mode chauffage, l'échangeur extérieur est :",
         "options": [
           {
-            "label": "Évaporateur",
+            "label": "Le condenseur",
+            "isCorrect": false
+          },
+          {
+            "label": "Le détendeur",
+            "isCorrect": false
+          },
+          {
+            "label": "L'évaporateur",
             "isCorrect": true
           },
           {
-            "label": "Condenseur",
-            "isCorrect": false
-          },
-          {
-            "label": "Compresseur",
-            "isCorrect": false
-          },
-          {
-            "label": "Détendeur",
+            "label": "Le compresseur",
             "isCorrect": false
           }
         ]
       },
       {
         "id": "hydraulique-1",
-        "domain": "Circuit hydraulique et équilibrage",
-        "question": "Quelle est la fonction du vase d'expansion ?",
+        "domain": "Composants et équilibrage d'un circuit hydraulique",
+        "question": "Quel est le rôle du vase d'expansion ?",
         "options": [
           {
-            "label": "Absorber la dilatation de l'eau du circuit lors de la montée en température",
+            "label": "Permettre l'intégration d'une production d'ECS",
+            "isCorrect": false
+          },
+          {
+            "label": "Réguler le débit du circuit secondaire",
+            "isCorrect": false
+          },
+          {
+            "label": "Prendre en compte la dilatation de l'eau",
             "isCorrect": true
           },
           {
-            "label": "Filtrer les particules du circuit",
-            "isCorrect": false
-          },
-          {
-            "label": "Réguler le débit dans chaque émetteur",
-            "isCorrect": false
-          },
-          {
-            "label": "Purger l'air du circuit",
+            "label": "Augmenter la pression du circuit de chauffage en cas de manque de pression",
             "isCorrect": false
           }
         ]
       },
       {
         "id": "hydraulique-2",
-        "domain": "Circuit hydraulique et équilibrage",
-        "question": "Quel composant permet de régler les pertes de charge sur un réseau hydraulique ?",
+        "domain": "Composants et équilibrage d'un circuit hydraulique",
+        "question": "Avec quel composant peut-on régler les pertes de charge d'un réseau de chauffage ?",
         "options": [
           {
-            "label": "Le vase d'expansion",
+            "label": "Des robinets thermostatiques",
             "isCorrect": false
           },
           {
-            "label": "Le té d'équilibrage / vanne d'équilibrage",
+            "label": "Une vanne 3 voies",
+            "isCorrect": false
+          },
+          {
+            "label": "Une vanne d'équilibrage",
             "isCorrect": true
           },
           {
-            "label": "Le disconnecteur",
-            "isCorrect": false
-          },
-          {
-            "label": "Le groupe de sécurité",
+            "label": "Une soupape de sécurité",
             "isCorrect": false
           }
         ]
@@ -900,11 +991,11 @@
       {
         "id": "electrique-1",
         "domain": "Installation électrique",
-        "question": "A quelle norme électrique doit se conformer l'installation d'une PAC ?",
+        "question": "À quelle norme électrique doit-on se conformer ?",
         "options": [
           {
-            "label": "NF C 15-100",
-            "isCorrect": true
+            "label": "EN 61000-3-3",
+            "isCorrect": false
           },
           {
             "label": "RT 2012",
@@ -915,30 +1006,30 @@
             "isCorrect": false
           },
           {
-            "label": "EN 61000-3-3",
-            "isCorrect": false
+            "label": "NF C 15-100",
+            "isCorrect": true
           }
         ]
       },
       {
         "id": "aerothermie-1",
         "domain": "Aérothermie",
-        "question": "Quel est l'effet d'une baisse de la température d'air extérieur sur le COP d'une PAC air/eau ?",
+        "question": "Si la température de l'air extérieur diminue sur une PAC aérothermique, que fait le COP ?",
         "options": [
-          {
-            "label": "Le COP augmente",
-            "isCorrect": false
-          },
           {
             "label": "Le COP diminue",
             "isCorrect": true
           },
           {
-            "label": "Le COP reste identique",
+            "label": "Le COP augmente",
             "isCorrect": false
           },
           {
-            "label": "Le COP devient négatif",
+            "label": "Le COP se stabilise à partir de 0 °C",
+            "isCorrect": false
+          },
+          {
+            "label": "Le COP se stabilise à partir de -7 °C",
             "isCorrect": false
           }
         ]
@@ -946,22 +1037,22 @@
       {
         "id": "geothermie-1",
         "domain": "Géothermie",
-        "question": "Quelle est la profondeur minimale d'enfouissement d'un capteur horizontal enterré ?",
+        "question": "À quelle profondeur minimale faut-il enterrer un capteur enterré horizontal ?",
         "options": [
           {
-            "label": "Environ 0,3 m",
+            "label": "Au moins à 1 mètre",
             "isCorrect": false
           },
           {
-            "label": "Environ 0,6 à 1,2 m",
+            "label": "Pas de minimum : il faut l'enterrer au plus proche du sol",
+            "isCorrect": false
+          },
+          {
+            "label": "Au moins 20 cm sous la couche de gel locale",
             "isCorrect": true
           },
           {
-            "label": "Environ 3 m",
-            "isCorrect": false
-          },
-          {
-            "label": "Environ 10 m",
+            "label": "Pas de minimum : il faut l'enterrer au plus profond possible",
             "isCorrect": false
           }
         ]
@@ -971,7 +1062,12 @@
   {
     "slug": "irve",
     "formationSlug": "irve-niveau-1",
-    "title": "Auto-évaluation Formation IRVE",
+    "formationSlugs": [
+      "irve-niveau-1",
+      "irve-niveau-p2"
+    ],
+    "title": "Questionnaire de positionnement - Infrastructure de recharge pour véhicule électrique",
+    "source": "Questionnaire de positionnement IRVE",
     "selfRatingDomains": [
       {
         "id": "unites",
@@ -988,13 +1084,17 @@
       {
         "id": "composants",
         "label": "Composants du circuit d'alimentation"
+      },
+      {
+        "id": "installation",
+        "label": "Installation électrique"
       }
     ],
     "questions": [
       {
         "id": "unites-1",
         "domain": "Unités",
-        "question": "0,5 kW correspond à :",
+        "question": "0,5 kW = ?",
         "options": [
           {
             "label": "5 W",
@@ -1040,22 +1140,22 @@
       {
         "id": "fonctionnement-1",
         "domain": "Fonctionnement d'une borne IRVE",
-        "question": "Sur une borne IRVE dite charge lente, de quel type de courant parle-t-on :",
+        "question": "Sur une borne IRVE dite « charge lente », de quel type de courant parle-t-on ?",
         "options": [
           {
-            "label": "Courant continu 230V",
+            "label": "Courant continu 230 V",
             "isCorrect": false
           },
           {
-            "label": "Courant alternatif 230V",
+            "label": "Courant alternatif 230 V",
             "isCorrect": true
           },
           {
-            "label": "Courant alternatif 400V",
+            "label": "Courant alternatif 400 V",
             "isCorrect": false
           },
           {
-            "label": "Courant continu 400V",
+            "label": "Courant continu 400 V",
             "isCorrect": false
           }
         ]
@@ -1063,30 +1163,30 @@
       {
         "id": "composants-1",
         "domain": "Composants du circuit d'alimentation",
-        "question": "Dans le résidentiel quel est le type du différentiel (au minimum) utilisé ?",
+        "question": "Dans le résidentiel, quel est le type du différentiel (au minimum) utilisé ?",
         "options": [
           {
-            "label": "30mA type A",
+            "label": "30 mA type A",
             "isCorrect": true
           },
           {
-            "label": "30mA type AC",
+            "label": "30 mA type AC",
             "isCorrect": false
           },
           {
-            "label": "300mA type B",
+            "label": "300 mA type B",
             "isCorrect": false
           },
           {
-            "label": "30mA type B",
+            "label": "30 mA type B",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "composants-2",
-        "domain": "Composants du circuit d'alimentation",
-        "question": "A quelle norme électrique doit-on se conformer ?",
+        "id": "installation-1",
+        "domain": "Installation électrique",
+        "question": "À quelle norme électrique doit-on se conformer ?",
         "options": [
           {
             "label": "EN 61000-3-3",
@@ -1105,6 +1205,835 @@
             "isCorrect": true
           }
         ]
+      }
+    ]
+  },
+  {
+    "slug": "fluides-frigorigenes",
+    "formationSlug": "attestation-aptitude-fluides-frigorigenes-categorie-1",
+    "formationSlugs": [
+      "attestation-aptitude-fluides-frigorigenes-categorie-1"
+    ],
+    "title": "Questionnaire de positionnement - Préparation à l'attestation d'aptitude de catégorie 1",
+    "source": "Questionnaire de positionnement AFF",
+    "instructions": "Ce test est à réaliser seul sans aide extérieure (internet, documents, tiers personnes…), ceci nous permettra de vous faire un retour le plus objectif possible.",
+    "selfRatingDomains": [],
+    "questions": [
+      {
+        "id": "aff-1",
+        "domain": "Circuit frigorifique",
+        "question": "Quel est le rôle du détendeur ?",
+        "options": [
+          {
+            "label": "Augmenter la pression",
+            "isCorrect": false
+          },
+          {
+            "label": "Diminuer la pression",
+            "isCorrect": true
+          },
+          {
+            "label": "Augmenter la température",
+            "isCorrect": false
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-2",
+        "domain": "Circuit frigorifique",
+        "question": "Quel est le rôle de l'évaporateur ?",
+        "options": [
+          {
+            "label": "Capter l'énergie",
+            "isCorrect": true
+          },
+          {
+            "label": "Restituer de la chaleur",
+            "isCorrect": false
+          },
+          {
+            "label": "Transformer la vapeur en liquide",
+            "isCorrect": false
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-3",
+        "domain": "Circuit frigorifique",
+        "question": "Qu'est-ce que le « sous-refroidissement » ?",
+        "options": [
+          {
+            "label": "Une différence de température sur un échangeur à eau",
+            "isCorrect": false
+          },
+          {
+            "label": "Un abaissement de température en fin de condenseur",
+            "isCorrect": true
+          },
+          {
+            "label": "Une température de changement d'état d'un fluide frigorigène",
+            "isCorrect": false
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-4",
+        "domain": "Circuit frigorifique",
+        "question": "Quel est le rôle du compresseur ?",
+        "options": [
+          {
+            "label": "Permettre la chute de pression",
+            "isCorrect": false
+          },
+          {
+            "label": "Permettre le changement d'état",
+            "isCorrect": false
+          },
+          {
+            "label": "Permettre la montée en pression",
+            "isCorrect": true
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-5",
+        "domain": "Circuit frigorifique",
+        "question": "Lors d'une charge de réfrigérant en phase liquide, la bouteille se vide : que fait la pression à l'intérieur de la bouteille neuve ?",
+        "options": [
+          {
+            "label": "Elle reste constante",
+            "isCorrect": true
+          },
+          {
+            "label": "Elle diminue",
+            "isCorrect": false
+          },
+          {
+            "label": "Elle augmente",
+            "isCorrect": false
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-6",
+        "domain": "Circuit frigorifique",
+        "question": "Quel composant permet de voir le niveau d'humidité dans un circuit frigorifique ?",
+        "options": [
+          {
+            "label": "Le voyant liquide",
+            "isCorrect": true
+          },
+          {
+            "label": "Le filtre déshydrateur",
+            "isCorrect": false
+          },
+          {
+            "label": "La bouteille anti-coups de liquide",
+            "isCorrect": false
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-7",
+        "domain": "Réglementation",
+        "question": "Que doit obligatoirement faire effectuer annuellement le propriétaire d'une climatisation contenant plus de 5 t éq. CO2 de fluide frigorigène ?",
+        "options": [
+          {
+            "label": "Un nettoyage de l'unité extérieure",
+            "isCorrect": false
+          },
+          {
+            "label": "Une vérification du tableau électrique",
+            "isCorrect": false
+          },
+          {
+            "label": "Un contrôle d'étanchéité",
+            "isCorrect": true
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-8",
+        "domain": "Réglementation",
+        "question": "Quel type d'attestation doit détenir un technicien manipulant des réfrigérants ?",
+        "options": [
+          {
+            "label": "Une attestation de capacité",
+            "isCorrect": false
+          },
+          {
+            "label": "Une attestation de compétence",
+            "isCorrect": false
+          },
+          {
+            "label": "Une attestation d'aptitude",
+            "isCorrect": true
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-9",
+        "domain": "Réglementation",
+        "question": "La récupération des fluides frigorigènes est obligatoire à partir de :",
+        "options": [
+          {
+            "label": "Il n'y a pas de seuil minimal, à partir de 0,001 kg",
+            "isCorrect": true
+          },
+          {
+            "label": "Seulement certains fluides sont concernés",
+            "isCorrect": false
+          },
+          {
+            "label": "2 kg",
+            "isCorrect": false
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-10",
+        "domain": "Réglementation",
+        "question": "Actuellement, quel type de fluide frigorigène est interdit à la recharge ?",
+        "options": [
+          {
+            "label": "Les HCFC",
+            "isCorrect": true
+          },
+          {
+            "label": "Les HFC",
+            "isCorrect": false
+          },
+          {
+            "label": "Les HC",
+            "isCorrect": false
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-11",
+        "domain": "Réglementation",
+        "question": "Les HFC détruisent-ils la couche d'ozone ?",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": true
+          },
+          {
+            "label": "Cela dépend de sa durée de vie dans l'atmosphère",
+            "isCorrect": false
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "aff-12",
+        "domain": "Bonnes pratiques",
+        "question": "Quel est le rôle du tirage au vide d'une installation frigorifique ? (plusieurs réponses possibles)",
+        "options": [
+          {
+            "label": "Nettoyer l'installation de la calamine",
+            "isCorrect": false
+          },
+          {
+            "label": "Évacuer l'air",
+            "isCorrect": true
+          },
+          {
+            "label": "Éliminer l'humidité",
+            "isCorrect": true
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ],
+        "type": "multiple"
+      },
+      {
+        "id": "aff-13",
+        "domain": "Bonnes pratiques",
+        "question": "Que faut-il éviter lors de la manipulation de réfrigérant ? (plusieurs réponses possibles)",
+        "options": [
+          {
+            "label": "Introduire de l'air dans le circuit",
+            "isCorrect": true
+          },
+          {
+            "label": "Perdre du réfrigérant",
+            "isCorrect": true
+          },
+          {
+            "label": "Perdre du temps",
+            "isCorrect": false
+          },
+          {
+            "label": "Je ne sais pas",
+            "isCorrect": false
+          }
+        ],
+        "type": "multiple"
+      }
+    ]
+  },
+  {
+    "slug": "habilitation-electrique",
+    "formationSlug": "habilitation-electrique-b0-h0-h0v",
+    "formationSlugs": [
+      "habilitation-electrique-b0-h0-h0v",
+      "habilitation-electrique-recyclage-b0-h0-h0v",
+      "habilitation-electrique-b1v-br-be-essai-b2v-bc",
+      "habilitation-electrique-recyclage-b1v-br-be-essai-b2v-bc",
+      "habilitation-electrique-bp-photovoltaique",
+      "habilitation-electrique-recyclage-bp-photovoltaique"
+    ],
+    "title": "Questionnaire de positionnement - Habilitation électrique",
+    "source": "Questionnaire de positionnement HB rev03",
+    "instructions": "Ce test est à réaliser seul sans aide extérieure (internet, documents, tiers personnes…), ceci nous permettra de vous faire un retour le plus objectif possible.",
+    "selfRatingDomains": [],
+    "questions": [
+      {
+        "id": "profil-formation",
+        "domain": "Votre parcours",
+        "question": "Avez-vous déjà suivi une formation de préparation à l'habilitation électrique ?",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "profil-indices",
+        "domain": "Votre parcours",
+        "question": "Si oui, pour quel(s) indice(s) ?",
+        "options": [
+          {
+            "label": "B0",
+            "isCorrect": false
+          },
+          {
+            "label": "H0/H0V",
+            "isCorrect": false
+          },
+          {
+            "label": "BE Manœuvre",
+            "isCorrect": false
+          },
+          {
+            "label": "BS",
+            "isCorrect": false
+          },
+          {
+            "label": "BE Mesurage",
+            "isCorrect": false
+          },
+          {
+            "label": "BE Essai",
+            "isCorrect": false
+          },
+          {
+            "label": "BE Vérification",
+            "isCorrect": false
+          },
+          {
+            "label": "B1/B1V",
+            "isCorrect": false
+          },
+          {
+            "label": "B2/B2V",
+            "isCorrect": false
+          },
+          {
+            "label": "BR",
+            "isCorrect": false
+          },
+          {
+            "label": "BC",
+            "isCorrect": false
+          },
+          {
+            "label": "H1/H1V",
+            "isCorrect": false
+          },
+          {
+            "label": "H2/H2V",
+            "isCorrect": false
+          },
+          {
+            "label": "HC",
+            "isCorrect": false
+          },
+          {
+            "label": "HE Manœuvre",
+            "isCorrect": false
+          },
+          {
+            "label": "HE Mesurage",
+            "isCorrect": false
+          },
+          {
+            "label": "HE Essai",
+            "isCorrect": false
+          },
+          {
+            "label": "HE Vérification",
+            "isCorrect": false
+          }
+        ],
+        "type": "multiple",
+        "optional": true
+      },
+      {
+        "id": "profil-date-titre",
+        "domain": "Votre parcours",
+        "question": "Date d'obtention de votre titre",
+        "type": "text",
+        "optional": true,
+        "placeholder": "Ex. : mars 2024"
+      },
+      {
+        "id": "profil-metier",
+        "domain": "Votre parcours",
+        "question": "Quel est votre métier actuel au sein de l'entreprise ?",
+        "type": "text"
+      },
+      {
+        "id": "profil-competences-formation",
+        "domain": "Votre parcours",
+        "question": "Avez-vous, dans le domaine électrique, des compétences résultant d'une formation ? Laquelle ?",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "id": "profil-pratique",
+        "domain": "Votre parcours",
+        "question": "Avez-vous, dans le domaine électrique, une pratique professionnelle ? Laquelle, et depuis combien de temps ?",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "id": "activite-1",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Exécuter des travaux d'ordre électrique BT sous la responsabilité d'un tiers",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "activite-2",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Diriger des travaux d'ordre électrique BT",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "activite-3",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Consigner une installation ou un équipement du domaine BT pour vous ou un tiers pour réaliser des travaux électriques",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "activite-4",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Réaliser des interventions d'entretien et de dépannage en BT (consignation pour vous-même, connexion et déconnexion sous tension, mesurages…)",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "activite-5",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Réaliser des essais et mesurages de grandeur électrique sur du matériel électrique dans un laboratoire ou une plateforme d'essai BT",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "activite-6",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Réaliser des essais sur un équipement comportant de la HT issue de la BT ou TBT",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "activite-7",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Exécuter des travaux d'ordre électrique HT sous la responsabilité d'un tiers",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "activite-8",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Diriger des travaux d'ordre électrique du domaine HT",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "activite-9",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Réaliser des interventions de raccordement, de dépannage de panneaux photovoltaïques",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "activite-10",
+        "domain": "Lors de votre activité, vous êtes amené à…",
+        "question": "Consigner une installation ou un équipement du domaine HT pour vous ou un tiers pour réaliser des travaux électriques",
+        "options": [
+          {
+            "label": "Oui",
+            "isCorrect": false
+          },
+          {
+            "label": "Non",
+            "isCorrect": false
+          }
+        ],
+        "layout": "inline"
+      },
+      {
+        "id": "profil-titres-souhaites",
+        "domain": "Votre besoin",
+        "question": "Le(s) titre(s) d'habilitation souhaité(s)",
+        "type": "text",
+        "placeholder": "Ex. : B1V, BR"
+      },
+      {
+        "id": "hb-1",
+        "domain": "Questionnaire",
+        "question": "Quel est le rôle du conducteur de protection ?",
+        "options": [
+          {
+            "label": "Protéger des contacts directs",
+            "isCorrect": false
+          },
+          {
+            "label": "Contribuer à protéger des contacts indirects",
+            "isCorrect": true
+          },
+          {
+            "label": "Protéger des surcharges",
+            "isCorrect": false
+          },
+          {
+            "label": "Éviter des courts-circuits",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "hb-2",
+        "domain": "Questionnaire",
+        "question": "Un interrupteur sert :",
+        "options": [
+          {
+            "label": "À protéger contre les surcharges",
+            "isCorrect": false
+          },
+          {
+            "label": "À commander l'ouverture et la fermeture d'un circuit électrique",
+            "isCorrect": true
+          },
+          {
+            "label": "À isoler un circuit",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "hb-3",
+        "domain": "Questionnaire",
+        "question": "Une canalisation d'une section de 1,5 mm² peut être protégée contre les surintensités par un fusible d'une valeur de :",
+        "options": [
+          {
+            "label": "10 A",
+            "isCorrect": true
+          },
+          {
+            "label": "16 A",
+            "isCorrect": false
+          },
+          {
+            "label": "12 A",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "hb-4",
+        "domain": "Questionnaire",
+        "question": "Un réseau triphasé avec terre comprend :",
+        "options": [
+          {
+            "label": "Trois conducteurs",
+            "isCorrect": false
+          },
+          {
+            "label": "Quatre conducteurs",
+            "isCorrect": true
+          },
+          {
+            "label": "Deux conducteurs actifs et un conducteur de protection",
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "hb-5",
+        "domain": "Questionnaire",
+        "question": "Un radiateur électrique de 2300 W est alimenté sous une tension de 230 volts. Indiquez la valeur de l'intensité absorbée par le radiateur :",
+        "options": [
+          {
+            "label": "2 A",
+            "isCorrect": false
+          },
+          {
+            "label": "23 A",
+            "isCorrect": false
+          },
+          {
+            "label": "10 A",
+            "isCorrect": true
+          }
+        ]
+      },
+      {
+        "id": "hb-6",
+        "domain": "Questionnaire",
+        "question": "Que signifie la présence du double carré (symbole ci-dessous) sur un appareil électrique ?",
+        "options": [
+          {
+            "label": "L'appareil supporte les projections d'eau",
+            "isCorrect": false
+          },
+          {
+            "label": "L'appareil ne doit pas être raccordé à la terre",
+            "isCorrect": true
+          },
+          {
+            "label": "L'appareil résiste aux chocs mécaniques",
+            "isCorrect": false
+          }
+        ],
+        "image": "/assets/quiz/double-carre.svg",
+        "imageAlt": "Symbole double carré (classe II)"
+      },
+      {
+        "id": "hb-7",
+        "domain": "Questionnaire",
+        "question": "Un interrupteur différentiel sert à protéger contre :",
+        "options": [
+          {
+            "label": "Les surcharges",
+            "isCorrect": false
+          },
+          {
+            "label": "Les courts-circuits",
+            "isCorrect": false
+          },
+          {
+            "label": "Les défauts d'isolement",
+            "isCorrect": true
+          }
+        ]
+      },
+      {
+        "id": "hb-8-intensite",
+        "domain": "Questionnaire",
+        "question": "Un chauffe-eau triphasé de 20 kW doit être raccordé sur un réseau en 400 V. Quelle est l'intensité absorbée ?",
+        "type": "text",
+        "placeholder": "Intensité en ampères",
+        "expected": "Environ 29 A (I = P / (U × 1,732) = 20 000 / (400 × 1,732))"
+      },
+      {
+        "id": "hb-8-section",
+        "domain": "Questionnaire",
+        "question": "Pour ce même chauffe-eau, quelle section de fils faut-il pour le circuit ?",
+        "options": [
+          {
+            "label": "Circuit en 1,5 mm²",
+            "isCorrect": false
+          },
+          {
+            "label": "Circuit en 2,5 mm²",
+            "isCorrect": false
+          },
+          {
+            "label": "Circuit en 4 mm²",
+            "isCorrect": false
+          },
+          {
+            "label": "Circuit en 6 mm²",
+            "isCorrect": true
+          }
+        ]
+      },
+      {
+        "id": "hb-9-1",
+        "domain": "Schéma",
+        "question": "Indiquez le nom de l'appareillage n° 1 :",
+        "type": "text",
+        "image": "/assets/quiz/symbole-1.png",
+        "imageAlt": "Symbole électrique n° 1",
+        "expected": "Disjoncteur phase + neutre (bipolaire)"
+      },
+      {
+        "id": "hb-9-2",
+        "domain": "Schéma",
+        "question": "Indiquez le nom de l'appareillage n° 2 :",
+        "type": "text",
+        "image": "/assets/quiz/symbole-2.png",
+        "imageAlt": "Symbole électrique n° 2",
+        "expected": "Transformateur"
+      },
+      {
+        "id": "hb-9-3",
+        "domain": "Schéma",
+        "question": "Indiquez le nom de l'appareillage n° 3 :",
+        "type": "text",
+        "image": "/assets/quiz/symbole-3.png",
+        "imageAlt": "Symbole électrique n° 3",
+        "expected": "Interrupteur va-et-vient (inverseur)"
+      },
+      {
+        "id": "hb-9-4",
+        "domain": "Schéma",
+        "question": "Indiquez le nom de l'appareillage n° 4 :",
+        "type": "text",
+        "image": "/assets/quiz/symbole-4.png",
+        "imageAlt": "Symbole électrique n° 4",
+        "expected": "Bouton-poussoir"
       }
     ]
   }

@@ -1,9 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPublishedArticles, getSiteUrl } from "@/lib/content";
-
-type CatalogData = {
-  formations: Array<{ slug: string }>;
-};
+import { getFormations, getPublishedArticles, getSiteUrl } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/politique-confidentialite",
   ];
 
-  const { formations } = require("../../shared/catalog-data.json") as CatalogData;
+  // Formations de la base, brouillons et formations supprimées exclus.
+  const formations = await getFormations();
   const formationRoutes = formations.map((formation) => `/formations/${formation.slug}`);
 
   // Seuls les articles publiés ET référençables entrent dans le sitemap.

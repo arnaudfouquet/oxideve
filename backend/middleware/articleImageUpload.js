@@ -96,7 +96,13 @@ function createImageUploadHandler(folder) {
     },
   });
 
-  const upload = multer({ storage, fileFilter, limits: { fileSize: MAX_FILE_SIZE } });
+  // Un seul fichier et quelques champs courts : sans ces bornes, busboy garde
+  // en mémoire autant de champs texte qu'on lui en envoie.
+  const upload = multer({
+    storage,
+    fileFilter,
+    limits: { fileSize: MAX_FILE_SIZE, files: 1, fields: 10, fieldSize: 10 * 1024, parts: 12 },
+  });
 
   return function handleUpload(req, res, next) {
     upload.single("image")(req, res, (error) => {

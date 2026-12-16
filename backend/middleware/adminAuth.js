@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 const { readSessionFromRequest } = require("../services/adminSession");
-const { countAdminUsers } = require("../services/adminUserService");
+const { countAdminUsers, getAdminUserById } = require("../services/adminUserService");
 
 function safeEqual(left, right) {
   const leftBuffer = Buffer.from(left || "", "utf8");
@@ -60,7 +60,23 @@ function sendUnauthorized(req, res) {
   return res.redirect(`/admin/login?next=${encodeURIComponent(req.originalUrl)}`);
 }
 
+/**
+ * Anti-CSRF : une écriture admin déclenchée depuis un autre site (y compris un
+ * sous-domaine, ex. l'ancien WordPress) est refusée. Les navigateurs récents
+ * envoient Sec-Fetch-Site ; absent (curl, vieux navigateur), on laisse passer
+ * et le cookie SameSite=Lax reste la protection.
+ */
+function isCrossSiteWrite(req) {
+  if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return false;
+  const site = req.headers["sec-fetch-site"];
+  return Boolean(site) && site !== "same-origin" && site !== "none";
+}
+
 async function adminAuth(req, res, next) {
+  if (isCrossSiteWrite(req)) {
+    return res.status(403).json({ error: "Requête refusée." });
+  }
+
   if (req.path === "/login") {
     return next();
   }
@@ -76,8 +92,17 @@ async function adminAuth(req, res, next) {
 
   const session = readSessionFromRequest(req);
   if (session) {
-    req.adminUserId = session.adminUserId;
-    return next();
+    // Compte supprimé depuis la connexion : le cookie ne vaut plus rien.
+    let user = null;
+    try {
+      user = await getAdminUserById(session.adminUserId);
+    } catch (error) {
+      console.error("[adminAuth] Échec de la vérification du compte admin", error);
+    }
+    if (user) {
+      req.adminUserId = session.adminUserId;
+      return next();
+    }
   }
 
   try {

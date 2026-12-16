@@ -2,6 +2,14 @@ const { randomUUID } = require("crypto");
 const quizzes = require("../../shared/quiz-data.json");
 const { getPrismaClient } = require("./prismaClient");
 const { getBulletinInscriptionById } = require("./bulletinInscriptionService");
+const catalogFormations = require("../../shared/catalog-data.json").formations || [];
+
+function exposedError(message, statusCode) {
+  const error = new Error(message);
+  error.statusCode = statusCode;
+  error.expose = true;
+  return error;
+}
 
 const inMemoryQuizAttempts = [];
 
@@ -9,12 +17,29 @@ function getQuizBySlug(slug) {
   return quizzes.find((quiz) => quiz.slug === slug);
 }
 
+/** Un questionnaire peut servir à plusieurs formations (ex. toutes les habilitations). */
 function getQuizByFormationSlug(formationSlug) {
-  return quizzes.find((quiz) => quiz.formationSlug === formationSlug);
+  return quizzes.find((quiz) => (quiz.formationSlugs || [quiz.formationSlug]).includes(formationSlug));
+}
+
+/** Réponse soumise ramenée à une liste de libellés (radio = 1, cases = n). */
+function toAnswerList(value) {
+  if (Array.isArray(value)) return value.filter((item) => typeof item === "string" && item);
+  return typeof value === "string" && value ? [value] : [];
 }
 
 function normalizeLearnerEmail(email) {
   return String(email || "").trim().toLowerCase();
+}
+
+/**
+ * Un apprenant est identifié par son nom ET son email : le commanditaire peut
+ * faire passer plusieurs salariés sur son poste avec sa propre adresse, donc
+ * l'email seul ne distingue plus deux apprenants.
+ */
+function learnerKey(fullName, email) {
+  const name = String(fullName || "").trim().toLowerCase().replace(/\s+/g, " ");
+  return `${name}|${normalizeLearnerEmail(email)}`;
 }
 
 function normalizeQuizAttempt(attempt) {
@@ -27,6 +52,9 @@ function normalizeQuizAttempt(attempt) {
     learnerFullName: attempt.learnerFullName,
     learnerEmail: attempt.learnerEmail,
     companyName: attempt.companyName || "",
+    formationSlug: attempt.formationSlug || "",
+    formationTitle: catalogFormations.find((item) => item.slug === attempt.formationSlug)?.title || "",
+    sessionLabel: attempt.sessionLabel || "",
     answers: rawAnswers.answers || rawAnswers,
     selfRatings: rawAnswers.selfRatings || {},
     scoreOn20: attempt.scoreOn20,
@@ -36,29 +64,44 @@ function normalizeQuizAttempt(attempt) {
 }
 
 /**
- * Calcule le score sur 20 et le détail correct/incorrect pour chaque question du quiz.
- * payload.answers est un objet { [questionId]: optionLabel }.
+ * Calcule le score sur 20 et le détail par question.
+ * payload.answers : { [questionId]: libellé | libellés[] | texte libre }.
+ * Seules les questions ayant au moins une bonne réponse comptent dans le score :
+ * les questions de profil (oui/non, parcours) et les réponses libres sont
+ * conservées pour le formateur mais jamais notées.
  */
 function scoreQuizAnswers(quiz, answers) {
   const details = quiz.questions.map((question) => {
-    const submittedLabel = answers ? answers[question.id] : undefined;
-    const correctOption = question.options.find((option) => option.isCorrect);
-    const isCorrect = Boolean(submittedLabel) && submittedLabel === correctOption?.label;
+    const type = question.type || "single";
+    const raw = answers ? answers[question.id] : undefined;
+    const base = { questionId: question.id, domain: question.domain, question: question.question, type };
+
+    if (type === "text") {
+      const value = typeof raw === "string" ? raw.trim() : "";
+      return { ...base, scored: false, submittedLabel: value || null, correctLabel: null, isCorrect: false };
+    }
+
+    const submitted = toAnswerList(raw);
+    const correct = (question.options || []).filter((option) => option.isCorrect).map((option) => option.label);
+    const scored = correct.length > 0;
+    const isCorrect =
+      scored && submitted.length === correct.length && correct.every((label) => submitted.includes(label));
 
     return {
-      questionId: question.id,
-      domain: question.domain,
-      question: question.question,
-      submittedLabel: submittedLabel || null,
-      correctLabel: correctOption ? correctOption.label : null,
+      ...base,
+      scored,
+      submittedLabel: submitted.length ? submitted.join(" ; ") : null,
+      correctLabel: scored ? correct.join(" ; ") : null,
       isCorrect,
     };
   });
 
-  const correctCount = details.filter((detail) => detail.isCorrect).length;
-  const scoreOn20 = quiz.questions.length > 0 ? Math.round(((correctCount / quiz.questions.length) * 20) * 100) / 100 : 0;
+  const scoredDetails = details.filter((detail) => detail.scored);
+  const correctCount = scoredDetails.filter((detail) => detail.isCorrect).length;
+  const totalQuestions = scoredDetails.length;
+  const scoreOn20 = totalQuestions > 0 ? Math.round(((correctCount / totalQuestions) * 20) * 100) / 100 : 0;
 
-  return { details, scoreOn20, correctCount, totalQuestions: quiz.questions.length };
+  return { details, scoreOn20, correctCount, totalQuestions };
 }
 
 async function submitQuizAttempt(payload) {
@@ -76,6 +119,51 @@ async function submitQuizAttempt(payload) {
 
   const prisma = getPrismaClient();
 
+  // Lien général du questionnaire (apprenant ajouté après le bulletin) : pas de
+  // bulletin à rattacher, donc société, formation et session sont exigées.
+  if (!payload.bulletinInscriptionId) {
+    const formationSlugs = quiz.formationSlugs || [quiz.formationSlug];
+
+    if (!payload.companyName?.trim() || !payload.sessionLabel?.trim() || !formationSlugs.includes(payload.formationSlug)) {
+      throw exposedError("Merci d'indiquer votre entreprise, la formation et la session concernées.", 400);
+    }
+
+    const email = normalizeLearnerEmail(payload.learnerEmail);
+    const key = learnerKey(payload.learnerFullName, email);
+    const duplicate = prisma
+      ? (await prisma.quizAttempt.findMany({ where: { quizSlug: payload.quizSlug, bulletinInscriptionId: null } })).some(
+          (attempt) => learnerKey(attempt.learnerFullName, attempt.learnerEmail) === key,
+        )
+      : inMemoryQuizAttempts.some(
+          (attempt) =>
+            !attempt.bulletinInscriptionId &&
+            attempt.quizSlug === payload.quizSlug &&
+            learnerKey(attempt.learnerFullName, attempt.learnerEmail) === key,
+        );
+
+    if (duplicate) throw exposedError("Cette auto-évaluation a déjà été complétée.", 409);
+
+    const data = {
+      quizSlug: payload.quizSlug,
+      learnerFullName: payload.learnerFullName,
+      learnerEmail: payload.learnerEmail,
+      companyName: payload.companyName.trim(),
+      formationSlug: payload.formationSlug,
+      sessionLabel: payload.sessionLabel.trim(),
+      answers: storedAnswers,
+      scoreOn20,
+    };
+    const created = prisma
+      ? await prisma.quizAttempt.create({ data })
+      : (() => {
+          const attempt = { id: randomUUID(), ...data, bulletinInscriptionId: null, createdAt: new Date().toISOString() };
+          inMemoryQuizAttempts.push(attempt);
+          return attempt;
+        })();
+
+    return { attempt: normalizeQuizAttempt(created), details, correctCount, totalQuestions };
+  }
+
   if (prisma) {
     // On vérifie que le bulletin existe pour éviter une violation de contrainte de clé étrangère silencieuse.
     const bulletin = await getBulletinInscriptionById(payload.bulletinInscriptionId);
@@ -88,11 +176,26 @@ async function submitQuizAttempt(payload) {
     }
 
     const normalizedEmail = normalizeLearnerEmail(payload.learnerEmail);
+
+    // Le résultat part par email : seule une adresse du bulletin est acceptée
+    // (apprenants ou commanditaire, dont le salarié peut utiliser le poste),
+    // sinon le formulaire servirait à écrire à n'importe qui.
+    const learners = Array.isArray(bulletin.learners) ? bulletin.learners : [];
+    const allowedEmails = [...learners.map((learner) => learner.email), bulletin.sponsorEmail].map(normalizeLearnerEmail);
+    if (!allowedEmails.includes(normalizedEmail)) {
+      const error = new Error("Cet email ne correspond à aucun apprenant de l'inscription.");
+      error.statusCode = 403;
+      error.expose = true;
+      throw error;
+    }
+
     const existingAttempts = await prisma.quizAttempt.findMany({
       where: { bulletinInscriptionId: payload.bulletinInscriptionId },
     });
     const alreadySubmitted = existingAttempts.some(
-      (attempt) => normalizeLearnerEmail(attempt.learnerEmail) === normalizedEmail,
+      (attempt) =>
+        attempt.quizSlug === payload.quizSlug &&
+        learnerKey(attempt.learnerFullName, attempt.learnerEmail) === learnerKey(payload.learnerFullName, payload.learnerEmail),
     );
 
     if (alreadySubmitted) {
@@ -122,11 +225,11 @@ async function submitQuizAttempt(payload) {
     };
   }
 
-  const normalizedEmailFallback = normalizeLearnerEmail(payload.learnerEmail);
   const alreadySubmittedFallback = inMemoryQuizAttempts.some(
     (attempt) =>
       attempt.bulletinInscriptionId === payload.bulletinInscriptionId &&
-      normalizeLearnerEmail(attempt.learnerEmail) === normalizedEmailFallback,
+      attempt.quizSlug === payload.quizSlug &&
+      learnerKey(attempt.learnerFullName, attempt.learnerEmail) === learnerKey(payload.learnerFullName, payload.learnerEmail),
   );
 
   if (alreadySubmittedFallback) {
@@ -230,14 +333,22 @@ function toPublicQuiz(quiz) {
   return {
     slug: quiz.slug,
     formationSlug: quiz.formationSlug,
+    formationSlugs: quiz.formationSlugs || [quiz.formationSlug],
     title: quiz.title,
-    selfRatingDomains: quiz.selfRatingDomains,
-    // Ne jamais exposer isCorrect au client avant la soumission du quiz.
+    instructions: quiz.instructions || "",
+    selfRatingDomains: quiz.selfRatingDomains || [],
+    // Ne jamais exposer isCorrect ni la réponse attendue avant la soumission.
     questions: quiz.questions.map((question) => ({
       id: question.id,
       domain: question.domain,
       question: question.question,
-      options: question.options.map((option) => ({ label: option.label })),
+      type: question.type || "single",
+      optional: Boolean(question.optional),
+      image: question.image || null,
+      imageAlt: question.imageAlt || null,
+      placeholder: question.placeholder || null,
+      layout: question.layout || null,
+      options: (question.options || []).map((option) => ({ label: option.label, image: option.image || null })),
     })),
   };
 }
@@ -250,7 +361,13 @@ function getPublicQuizBySlug(slug) {
   return toPublicQuiz(getQuizBySlug(slug));
 }
 
+/** Version complète (bonnes réponses comprises) pour l'écran Questionnaires de l'admin. */
+function listQuizzesForAdmin() {
+  return quizzes;
+}
+
 module.exports = {
+  listQuizzesForAdmin,
   getQuizBySlug,
   getQuizByFormationSlug,
   getPublicQuizByFormationSlug,

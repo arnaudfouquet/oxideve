@@ -5,6 +5,7 @@ import { getFormations, getSessions } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact et inscription",
+  alternates: { canonical: "/contact" },
   description: "Contactez Oxideve pour obtenir des informations ou réserver une formation.",
 };
 

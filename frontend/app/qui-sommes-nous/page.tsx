@@ -4,6 +4,7 @@ import { FranceMap } from "@/components/FranceMap";
 
 export const metadata: Metadata = {
   title: "Qui sommes-nous",
+  alternates: { canonical: "/qui-sommes-nous" },
   description: "Découvrez Oxideve, organisme de formation professionnelle : notre organisme, notre approche et nos engagements.",
 };
 

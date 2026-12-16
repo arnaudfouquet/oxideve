@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Catalogue des formations",
+  alternates: { canonical: "/formations" },
   description:
     "Trouvez la formation adaptée à votre activité, à vos objectifs et à vos besoins parmi l'ensemble de nos domaines.",
 };

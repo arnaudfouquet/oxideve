@@ -91,8 +91,18 @@ function generateBulletinPdf(bulletin, formation, session) {
 /**
  * Génère un PDF récapitulatif d'une tentative d'auto-évaluation (score et
  * détail par question), dans la charte Oxideve. Retourne une Promise<Buffer>.
+ *
+ * Les questions non notées (profil, Oui/Non, réponses libres) sont imprimées
+ * sans couleur juste/faux. Avec { forTrainer: true } (PDF téléchargé depuis
+ * l'admin), la réponse attendue des questions libres est ajoutée pour le
+ * formateur ; le candidat ne la reçoit jamais.
  */
-function generateQuizPdf(quiz, attemptResult) {
+/** La police standard du PDF ne connaît que le jeu WinAnsi : Δ et √ sortaient illisibles. */
+function pdfText(value) {
+  return String(value ?? "").replace(/Δ/g, "Delta ").replace(/√/g, "racine de ");
+}
+
+function generateQuizPdf(quiz, attemptResult, options = {}) {
   return new Promise((resolve, reject) => {
     try {
       const doc = new PDFDocument({
@@ -115,6 +125,8 @@ function generateQuizPdf(quiz, attemptResult) {
       drawFactRow(doc, "Nom", attemptResult.attempt.learnerFullName);
       drawFactRow(doc, "Email", attemptResult.attempt.learnerEmail);
       drawFactRow(doc, "Entreprise", attemptResult.attempt.companyName);
+      if (attemptResult.attempt.formationSlug) drawFactRow(doc, "Formation", attemptResult.attempt.formationTitle || attemptResult.attempt.formationSlug);
+      if (attemptResult.attempt.sessionLabel) drawFactRow(doc, "Session", attemptResult.attempt.sessionLabel);
 
       drawSectionTitle(doc, "Score");
       drawFactRow(doc, "Score", `${attemptResult.attempt.scoreOn20} / 20`);
@@ -122,16 +134,40 @@ function generateQuizPdf(quiz, attemptResult) {
 
       drawSectionTitle(doc, "Détail des réponses");
 
-      attemptResult.details.forEach((detail, index) => {
-        doc.fillColor(NAVY).fontSize(10.5).font("Helvetica-Bold").text(`${index + 1}. ${detail.question}`, { lineGap: 2 });
-        doc
-          .fillColor(detail.isCorrect ? GREEN : "#b13030")
-          .fontSize(10)
-          .font("Helvetica")
-          .text(`Réponse donnée : ${detail.submittedLabel || "Non répondu"}`, { indent: 10 });
+      const questionsById = new Map((quiz?.questions || []).map((question) => [question.id, question]));
+      let previousDomain = null;
 
-        if (!detail.isCorrect) {
-          doc.fillColor(MUTED).text(`Bonne réponse : ${detail.correctLabel || "-"}`, { indent: 10 });
+      (attemptResult.details || []).forEach((detail, index) => {
+        if (detail.domain && detail.domain !== previousDomain) {
+          doc.moveDown(0.2);
+          doc.fillColor(MUTED).fontSize(9).font("Helvetica-Bold").text(detail.domain.toUpperCase(), { lineGap: 2 });
+          doc.moveDown(0.2);
+          previousDomain = detail.domain;
+        }
+
+        doc.fillColor(NAVY).fontSize(10.5).font("Helvetica-Bold").text(`${index + 1}. ${pdfText(detail.question)}`, { lineGap: 2 });
+
+        if (detail.scored === false) {
+          doc
+            .fillColor(NAVY)
+            .fontSize(10)
+            .font("Helvetica")
+            .text(`Réponse : ${pdfText(detail.submittedLabel || "Non répondu")}`, { indent: 10 });
+
+          const expected = options.forTrainer ? questionsById.get(detail.questionId)?.expected : null;
+          if (expected) {
+            doc.fillColor(MUTED).text(`Réponse attendue (formateur) : ${pdfText(expected)}`, { indent: 10 });
+          }
+        } else {
+          doc
+            .fillColor(detail.isCorrect ? GREEN : "#b13030")
+            .fontSize(10)
+            .font("Helvetica")
+            .text(`Réponse donnée : ${pdfText(detail.submittedLabel || "Non répondu")}`, { indent: 10 });
+
+          if (!detail.isCorrect) {
+            doc.fillColor(MUTED).text(`Bonne réponse : ${pdfText(detail.correctLabel || "-")}`, { indent: 10 });
+          }
         }
 
         doc.moveDown(0.5);

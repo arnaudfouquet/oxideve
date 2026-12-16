@@ -7,6 +7,8 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Bulletin d'inscription",
+  // L'URL peut porter l'email et le téléphone du demandeur : jamais indexée.
+  robots: { index: false, follow: true },
   description: "Complétez le bulletin d'inscription détaillé pour finaliser votre demande de formation Oxideve.",
 };
 

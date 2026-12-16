@@ -57,6 +57,8 @@ model Formation {
   bannerImage     String?
   bannerPosition  String?
   tilePosition    String?
+  // Brouillon : false masque la formation (et ses sessions) du site public.
+  published       Boolean       @default(true)
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
   sessions        Session[]
@@ -250,15 +252,19 @@ model BulletinInscription {
 
 model QuizAttempt {
   id                     String    @id @default(cuid())
-  bulletinInscriptionId  String
+  // Vide quand l'apprenant utilise le lien général du questionnaire (apprenant
+  // ajouté après le bulletin) : on garde alors formation, session et société saisies.
+  bulletinInscriptionId  String?
   quizSlug               String
   learnerFullName        String
   learnerEmail           String
   companyName            String?
+  formationSlug          String?
+  sessionLabel           String?
   answers                Json
   scoreOn20              Float
   createdAt              DateTime  @default(now())
-  bulletinInscription    BulletinInscription @relation(fields: [bulletinInscriptionId], references: [id], onDelete: Cascade)
+  bulletinInscription    BulletinInscription? @relation(fields: [bulletinInscriptionId], references: [id], onDelete: Cascade)
 }
 
 model Article {

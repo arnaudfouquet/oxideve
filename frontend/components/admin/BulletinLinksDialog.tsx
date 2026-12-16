@@ -47,7 +47,9 @@ export function BulletinLinksDialog({
       .replace(/[̀-ͯ]/g, "");
     const byCategory = new Map<string, Formation[]>();
 
-    [...formations]
+    // Une formation en brouillon n'a pas de bulletin accessible sur le site.
+    formations
+      .filter((formation) => formation.published !== false)
       .sort((left, right) => left.title.localeCompare(right.title, "fr"))
       .filter((formation) => {
         if (!term) return true;

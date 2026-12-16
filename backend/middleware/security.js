@@ -7,6 +7,15 @@ const apiLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+/** Connexion admin : 10 essais par quart d'heure et par IP (force brute). */
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Trop de tentatives de connexion. Réessayez dans quelques minutes." },
+});
+
 const formLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 20,
@@ -78,6 +87,7 @@ function honeypotGuard(req, res, next) {
 module.exports = {
   apiLimiter,
   formLimiter,
+  loginLimiter,
   sanitizeInputs,
   honeypotGuard,
 };

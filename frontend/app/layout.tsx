@@ -3,7 +3,7 @@ import { Nunito } from "next/font/google";
 import { LayoutShell } from "@/components/LayoutShell";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { siteDescription, siteName } from "@/lib/content";
+import { getSiteUrl, siteDescription, siteName } from "@/lib/content";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -12,7 +12,7 @@ const nunito = Nunito({
   variable: "--font-sans",
 });
 
-const siteUrl = process.env.SITE_URL || "http://localhost:3000";
+const siteUrl = getSiteUrl();
 const defaultTitle = `${siteName} | Organisme de formation professionnelle`;
 
 export const metadata: Metadata = {
@@ -22,22 +22,17 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
-  // Canonique par défaut : chaque page peut la redéfinir pour la sienne.
-  alternates: { canonical: "/" },
-  // Aperçus de partage, absents jusqu'ici sur tout le site.
+  // Pas de canonical par défaut : hérité, il désignait la page d'accueil comme
+  // version officielle de toutes les pages. Chaque page déclare la sienne.
+  // Titre, description et url des aperçus de partage sont repris de chaque page.
   openGraph: {
     type: "website",
     siteName,
     locale: "fr_FR",
-    title: defaultTitle,
-    description: siteDescription,
-    url: siteUrl,
     images: ["/assets/home/illustration-home.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: defaultTitle,
-    description: siteDescription,
     images: ["/assets/home/illustration-home.png"],
   },
 };
@@ -55,11 +50,22 @@ const organizationJsonLd = {
       name: siteName,
       description: siteDescription,
       url: siteUrl,
+      logo: `${siteUrl}/assets/brand/logo-oxideve-blanc.svg`,
       telephone: "+33636445593",
       email: "contact@oxideve.com",
+      foundingDate: "2018",
+      identifier: [
+        { "@type": "PropertyValue", propertyID: "SIRET", value: "84076431000024" },
+        { "@type": "PropertyValue", propertyID: "Numéro de déclaration d'activité", value: "76660220966" },
+      ],
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        name: "Certification Qualiopi – actions de formation",
+      },
+      sameAs: ["https://www.facebook.com/OXIDEVE/", "https://www.linkedin.com/company/oxideve"],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "39 avenue Jean François Champollion",
+        streetAddress: "39 avenue Jean-François Champollion",
         postalCode: "31100",
         addressLocality: "Toulouse",
         addressCountry: "FR",
@@ -83,7 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
         />
         <LayoutShell header={<SiteHeader />} footer={<SiteFooter />}>
           {children}
