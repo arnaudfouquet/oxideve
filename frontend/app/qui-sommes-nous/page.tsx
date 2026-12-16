@@ -198,7 +198,13 @@ export default function QuiSommesNousPage() {
 
               <h3>La qualité</h3>
               <p>Oxideve est certifié Qualiopi au titre de ses actions de formation.</p>
-              <ButtonLink href="/contact" variant="primary" className="qsn-commitment-cta home-cta-arrow">
+              <ButtonLink
+                href="/assets/qsn/certificat-qualiopi-oxideve.pdf"
+                target="_blank"
+                rel="noopener"
+                variant="primary"
+                className="qsn-commitment-cta home-cta-arrow"
+              >
                 Consulter notre certificat
               </ButtonLink>
 

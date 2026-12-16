@@ -158,7 +158,7 @@ const DOCUMENTS = [
       {
         titre: "Règles principales",
         points: [
-          "Horaires et modalités d'émargement",
+          "Horaires : 8h00 – 12h00 et 13h30 – 17h30 (le vendredi jusqu'à 16h30), émargement à chaque demi-journée",
           "Consignes de sécurité et équipements de protection",
           "Usage des équipements et des supports pédagogiques",
           "Procédure en cas d'absence ou de retard",
@@ -179,7 +179,7 @@ const DOCUMENTS = [
         points: [
           "Accès en tramway : arrêt le plus proche à cinq minutes à pied",
           "Stationnement gratuit sur le parking visiteurs",
-          "Accueil à partir de 8 h 30, la formation débute à 9 h 00",
+          "Horaires : 8h00 – 12h00 et 13h30 – 17h30 (le vendredi : 8h00 – 12h00 et 13h30 – 16h30)",
         ],
       },
       {

@@ -238,12 +238,20 @@ export function AdminWorkspace({
   const [visualsDirty, setVisualsDirty] = useState(false);
 
   function goToSection(next: Section) {
-    if (visualsDirty && next !== section) {
-      const leave = window.confirm(
-        "Des modifications de visuels ne sont pas enregistrées. Cliquez sur « Annuler » puis sur « Mettre à jour » pour les conserver, ou sur « OK » pour les abandonner.",
-      );
-      if (!leave) return;
-      setVisualsDirty(false);
+    if (next !== section) {
+      if (visualsDirty) {
+        const leave = window.confirm(
+          "Des modifications de visuels ne sont pas enregistrées. Cliquez sur « Annuler » puis sur « Mettre à jour » pour les conserver, ou sur « OK » pour les abandonner.",
+        );
+        if (!leave) return;
+        setVisualsDirty(false);
+      }
+      if (!confirmDiscardFormation()) return;
+      setFormationDrawerOpen(false);
+      if (!confirmDiscardSession()) return;
+      setSessionDrawerOpen(false);
+      if (!confirmDiscardArticle()) return;
+      if (articleDirty) resetArticleDraft();
     }
     setSection(next);
   }
@@ -338,6 +346,10 @@ export function AdminWorkspace({
   const [clientDrawerOpen, setClientDrawerOpen] = useState(false);
 
   const [formationDraft, setFormationDraft] = useState(toFormationDraft(initialFormations[0]));
+  // Photo de la fiche à l'ouverture (ou après enregistrement) : sert à détecter les modifications non enregistrées.
+  const [formationBaseline, setFormationBaseline] = useState(() => JSON.stringify(toFormationDraft(initialFormations[0])));
+  const [sessionBaseline, setSessionBaseline] = useState(() => JSON.stringify(toSessionDraft(initialSessions[0])));
+  const [articleBaseline, setArticleBaseline] = useState(() => JSON.stringify(toArticleDraft()));
   const [sessionDraft, setSessionDraft] = useState(toSessionDraft(initialSessions[0]));
   const [articleDraft, setArticleDraft] = useState(toArticleDraft());
   const [articleSearch, setArticleSearch] = useState("");
@@ -877,45 +889,103 @@ export function AdminWorkspace({
 
   function selectSession(sessionId: string) {
     const session = sessions.find((item) => item.id === sessionId);
+    const draft = toSessionDraft(session);
     setEditingSessionId(sessionId);
-    setSessionDraft(toSessionDraft(session));
+    setSessionDraft(draft);
+    setSessionBaseline(JSON.stringify(draft));
     setFeedback("");
   }
 
   function openSessionDrawer(sessionId: string) {
+    if (!confirmDiscardSession()) return;
     selectSession(sessionId);
     setSessionDrawerOpen(true);
   }
 
   function openNewSessionDrawer() {
+    if (!confirmDiscardSession()) return;
     selectSession("");
     setSessionDrawerOpen(true);
   }
 
   function closeSessionDrawer() {
+    if (!confirmDiscardSession()) return;
     setSessionDrawerOpen(false);
   }
 
+  const formationDirty = formationDrawerOpen && JSON.stringify(formationDraft) !== formationBaseline;
+
+  /** Vrai si on peut quitter la fiche : rien à perdre, ou l'utilisateur accepte d'abandonner ses changements. */
+  function confirmDiscardFormation() {
+    if (!formationDirty) return true;
+    return window.confirm(
+      "Des modifications de la formation ne sont pas enregistrées. Cliquez sur « Annuler » puis sur « Mettre à jour » pour les conserver, ou sur « OK » pour les abandonner.",
+    );
+  }
+
+  const sessionDirty = sessionDrawerOpen && JSON.stringify(sessionDraft) !== sessionBaseline;
+  const articleDirty = section === "editorial" && JSON.stringify(articleDraft) !== articleBaseline;
+
+  function confirmDiscardSession() {
+    if (!sessionDirty) return true;
+    return window.confirm("Des modifications de la session ne sont pas enregistrées. Cliquez sur « Annuler » puis sur « Mettre à jour » pour les conserver, ou sur « OK » pour les abandonner.");
+  }
+
+  function confirmDiscardArticle() {
+    if (!articleDirty) return true;
+    return window.confirm("Des modifications de l'article ne sont pas enregistrées. Cliquez sur « Annuler » puis sur « Mettre à jour » pour les conserver, ou sur « OK » pour les abandonner.");
+  }
+
+  /** Recharge l'article en cours depuis la liste (abandon des changements). */
+  function resetArticleDraft() {
+    if (editingArticleSlug) {
+      selectArticle(editingArticleSlug);
+    } else {
+      const draft = toArticleDraft();
+      setArticleDraft(draft);
+      setArticleBaseline(JSON.stringify(draft));
+    }
+  }
+
+  const anyUnsaved = formationDirty || sessionDirty || articleDirty;
+
+  useEffect(() => {
+    if (!anyUnsaved) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [anyUnsaved]);
+
   function selectFormation(slug: string) {
     const formation = formations.find((item) => item.slug === slug);
+    const draft = toFormationDraft(formation);
     setEditingFormationSlug(slug);
-    setFormationDraft(toFormationDraft(formation));
+    setFormationDraft(draft);
+    setFormationBaseline(JSON.stringify(draft));
     setFeedback("");
   }
 
   function openFormationDrawer(slug: string) {
+    if (slug !== editingFormationSlug && !confirmDiscardFormation()) return;
     selectFormation(slug);
     setFormationDrawerOpen(true);
   }
 
   function openNewFormationDrawer() {
+    if (!confirmDiscardFormation()) return;
+    const draft = toFormationDraft();
     setEditingFormationSlug("");
-    setFormationDraft(toFormationDraft());
+    setFormationDraft(draft);
+    setFormationBaseline(JSON.stringify(draft));
     setFeedback("");
     setFormationDrawerOpen(true);
   }
 
   function closeFormationDrawer() {
+    if (!confirmDiscardFormation()) return;
     setFormationDrawerOpen(false);
   }
 
@@ -989,8 +1059,10 @@ export function AdminWorkspace({
 
   function selectArticle(slug: string) {
     const article = articles.find((item) => item.slug === slug);
+    const draft = toArticleDraft(article);
     setEditingArticleSlug(slug);
-    setArticleDraft(toArticleDraft(article));
+    setArticleDraft(draft);
+    setArticleBaseline(JSON.stringify(draft));
     setFeedback("");
   }
 
@@ -1260,7 +1332,11 @@ export function AdminWorkspace({
     const saved = result.data as Article;
 
     setArticles((current) => [...current.filter((item) => item.slug !== saved.slug && item.slug !== editingArticleSlug), saved]);
-    selectArticle(saved.slug);
+    // On repart de l'article renvoyé par le serveur (la liste n'est pas encore à jour dans cette fonction).
+    const savedDraft = toArticleDraft(saved);
+    setEditingArticleSlug(saved.slug);
+    setArticleDraft(savedDraft);
+    setArticleBaseline(JSON.stringify(savedDraft));
     setSaving(false);
     setSuccess(result.message || "Article enregistré.");
 
@@ -1550,8 +1626,16 @@ export function AdminWorkspace({
             open={sessionDrawerOpen}
             onClose={closeSessionDrawer}
             title={editingSessionId ? "Modifier la session" : "Créer une session"}
+            actions={
+              <>
+                {sessionDirty ? <span className="admin-drawer-unsaved">Modifications non enregistrées</span> : null}
+                <Button disabled={saving} type="submit" form="session-form">
+                  {saving ? "Enregistrement..." : editingSessionId ? "Mettre à jour" : "Créer la session"}
+                </Button>
+              </>
+            }
           >
-            <form className="contact-form" onSubmit={handleSessionSubmit}>
+            <form id="session-form" className="contact-form" onSubmit={handleSessionSubmit}>
               <div className="form-grid">
                 <label><span>Formation</span><select className="ui-field" value={sessionDraft.formationSlug} onChange={(event) => setSessionDraft((current) => ({ ...current, formationSlug: event.target.value }))} required><option value="">Choisir</option>{formations.map((formation) => <option key={formation.slug} value={formation.slug}>{formation.title}</option>)}</select></label>
                 <label>
@@ -1601,9 +1685,6 @@ export function AdminWorkspace({
               <div className="admin-session-overview">
                 <div><span>État</span><strong>{editingSessionId ? getSessionState(sessions.find((item) => item.id === editingSessionId) || sessions[0]) : "Nouvelle"}</strong></div>
                 <div><span>Leads (tous statuts)</span><strong>{registrationsBySession[editingSessionId] || 0}</strong></div>
-              </div>
-              <div className="admin-form-actions">
-                <Button disabled={saving} type="submit">{saving ? "Enregistrement..." : editingSessionId ? "Mettre à jour" : "Créer la session"}</Button>
               </div>
             </form>
 
@@ -1770,6 +1851,14 @@ export function AdminWorkspace({
             open={formationDrawerOpen}
             onClose={closeFormationDrawer}
             title={editingFormationSlug ? "Modifier la formation" : "Créer une formation"}
+            actions={
+              <>
+                {formationDirty ? <span className="admin-drawer-unsaved">Modifications non enregistrées</span> : null}
+                <Button disabled={saving} type="submit" form="formation-form">
+                  {saving ? "Enregistrement..." : editingFormationSlug ? "Mettre à jour" : "Créer la formation"}
+                </Button>
+              </>
+            }
           >
             <nav className="admin-form-toc">
               <a href="#formation-section-identite">Identité</a>
@@ -1786,7 +1875,7 @@ export function AdminWorkspace({
                 </a>
               ) : null}
             </nav>
-            <form className="contact-form" onSubmit={handleFormationSubmit}>
+            <form id="formation-form" className="contact-form" onSubmit={handleFormationSubmit}>
               <div className="admin-form-section" id="formation-section-identite"><h3>Identité</h3><div className="form-grid">
                 <label><span>Slug</span><input className="ui-field" disabled={Boolean(editingFormationSlug)} value={formationDraft.slug} onChange={(event) => setFormationDraft((current) => ({ ...current, slug: event.target.value }))} required /></label>
                 <label><span>Nom complet</span><input className="ui-field" value={formationDraft.title} onChange={(event) => setFormationDraft((current) => ({ ...current, title: event.target.value }))} required /></label>
@@ -1953,12 +2042,11 @@ export function AdminWorkspace({
                 </label>
               </div>
                 <label>
-                  <span>Finalité / certification</span>
+                  <span>Sanction</span>
                   <textarea className="ui-field admin-textarea-long" rows={4} value={formationDraft.certification} onChange={(event) => setFormationDraft((current) => ({ ...current, certification: event.target.value }))} required />
                   <p className="admin-field-hint">{formationDraft.certification.length} caractères</p>
                 </label>
               </div>
-              <Button disabled={saving} type="submit">{saving ? "Enregistrement..." : editingFormationSlug ? "Mettre à jour" : "Créer la formation"}</Button>
             </form>
           </Drawer>
         </section>
@@ -1994,11 +2082,26 @@ export function AdminWorkspace({
               <span>{articles.length} article{articles.length > 1 ? "s" : ""}</span>
             </div>
             <div className="admin-editorial-head-actions">
+              {articleDirty ? <span className="admin-drawer-unsaved">Modifications non enregistrées</span> : null}
+              <Button
+                disabled={saving}
+                onClick={(event) => handleArticleSubmit(event as unknown as React.FormEvent<HTMLFormElement>, true)}
+                type="button"
+                variant="secondary"
+              >
+                Enregistrer et voir l&apos;aperçu
+              </Button>
+              <Button disabled={saving} type="submit" form="article-form">
+                {saving ? "Enregistrement..." : editingArticleSlug ? "Mettre à jour" : "Créer l'article"}
+              </Button>
               {editingArticleSlug ? (
                 <Button
                   onClick={() => {
+                    if (!confirmDiscardArticle()) return;
                     setEditingArticleSlug("");
-                    setArticleDraft(toArticleDraft());
+                    const draft = toArticleDraft();
+                    setArticleDraft(draft);
+                    setArticleBaseline(JSON.stringify(draft));
                   }}
                   variant="secondary"
                 >
@@ -2015,7 +2118,7 @@ export function AdminWorkspace({
             <span className="admin-editorial-form-title">
               {editingArticleSlug ? "Modifier l'article" : "Nouvel article"}
             </span>
-            <form className="contact-form" onSubmit={handleArticleSubmit}>
+            <form id="article-form" className="contact-form" onSubmit={handleArticleSubmit}>
               <label className="admin-article-title-field">
                 <span>Titre de l&apos;article</span>
                 <input
@@ -2183,19 +2286,6 @@ export function AdminWorkspace({
 
               <ArticleSeoPanel draft={articleDraft} onChange={setArticleDraft} />
 
-              <div className="admin-article-actions">
-                <Button disabled={saving} type="submit">
-                  {saving ? "Enregistrement..." : editingArticleSlug ? "Mettre à jour" : "Créer l'article"}
-                </Button>
-                <Button
-                  disabled={saving}
-                  onClick={(event) => handleArticleSubmit(event as unknown as React.FormEvent<HTMLFormElement>, true)}
-                  type="button"
-                  variant="secondary"
-                >
-                  Enregistrer et voir l&apos;aperçu
-                </Button>
-              </div>
             </form>
           </section>
 
@@ -2261,7 +2351,7 @@ export function AdminWorkspace({
                           >
                             Aperçu
                           </a>
-                          <button className="admin-copy-button" onClick={() => selectArticle(article.slug)} type="button">
+                          <button className="admin-copy-button" onClick={() => { if (confirmDiscardArticle()) selectArticle(article.slug); }} type="button">
                             Modifier
                           </button>
                           <button

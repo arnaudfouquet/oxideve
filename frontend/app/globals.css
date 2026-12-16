@@ -4805,7 +4805,8 @@ main {
   gap: 14px;
   width: 100%;
   padding: 14px 32px 48px;
-  overflow-x: hidden;
+  /* clip (et non hidden) : hidden fait de ce bloc un conteneur de défilement et casse les en-têtes sticky. */
+  overflow-x: clip;
 }
 
 .admin-shell-v2-feedback {
@@ -7898,8 +7899,21 @@ main {
 
 .admin-drawer-header h2 {
   margin: 0;
+  margin-right: auto;
   font-size: 1.05rem;
   color: var(--color-navy);
+}
+
+.admin-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-drawer-unsaved {
+  color: #b45309;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .admin-drawer-close {
@@ -11214,6 +11228,13 @@ a.ct-channel-value:hover {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+  /* Reste visible pendant le défilement : les boutons d'enregistrement sont toujours à portée. */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 0.6rem 0;
+  background: rgba(238, 244, 248, 0.95);
+  backdrop-filter: blur(6px);
 }
 
 .admin-editorial-head h2 {

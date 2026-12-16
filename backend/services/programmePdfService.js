@@ -61,7 +61,7 @@ function generateProgrammePdf(formation) {
       drawFactRow(doc, "Accessibilité", formation.handicapPolicy);
 
       if (formation.certification) {
-        drawSectionTitle(doc, "Finalité");
+        drawSectionTitle(doc, "Sanction");
         drawParagraph(doc, formation.certification);
       }
 

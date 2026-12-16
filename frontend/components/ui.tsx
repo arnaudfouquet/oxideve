@@ -72,6 +72,8 @@ export function Button({ className, variant = "primary", type = "button", ...pro
 
 type ButtonLinkProps = ButtonBaseProps & {
   href: string;
+  target?: string;
+  rel?: string;
 };
 
 export function ButtonLink({ className, variant = "primary", href, ...props }: ButtonLinkProps) {
