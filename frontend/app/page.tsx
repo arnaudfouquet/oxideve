@@ -77,6 +77,9 @@ const faqItems = [
   },
 ];
 
+/** Lien direct de dépôt d'avis sur la fiche Google (bouton « Je partage mon avis »). */
+const GOOGLE_REVIEW_URL = "https://g.page/r/CSgBqh6NfK_JEBM/review";
+
 export default async function HomePage() {
   const formations = await getFormations();
   const sessions = await getSessions();
@@ -267,7 +270,13 @@ export default async function HomePage() {
             <img alt="4,7/5 sur les avis stagiaires" src="/assets/home/bulle-note.png" />
           </div>
           <TestimonialCarousel reviews={reviews} />
-          <ButtonLink href="/contact" variant="primary" className="home-reviews-cta home-cta-arrow">
+          <ButtonLink
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener"
+            variant="primary"
+            className="home-reviews-cta home-cta-arrow"
+          >
             Je partage mon avis
           </ButtonLink>
         </Container>
