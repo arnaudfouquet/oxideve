@@ -260,6 +260,16 @@
           }
         ]
       }
+    ],
+    "logos": [
+      {
+        "label": "Qualit'EnR",
+        "imageUrl": "/assets/quiz/logo-qualit-enr.png"
+      },
+      {
+        "label": "QualiPV Formation 2027",
+        "imageUrl": "/assets/quiz/logo-qualipv-2027.png"
+      }
     ]
   },
   {
@@ -523,6 +533,16 @@
           }
         ]
       }
+    ],
+    "logos": [
+      {
+        "label": "Qualit'EnR",
+        "imageUrl": "/assets/quiz/logo-qualit-enr.png"
+      },
+      {
+        "label": "QualiPV Formation 2027",
+        "imageUrl": "/assets/quiz/logo-qualipv-2027.png"
+      }
     ]
   },
   {
@@ -785,6 +805,16 @@
             "isCorrect": false
           }
         ]
+      }
+    ],
+    "logos": [
+      {
+        "label": "Qualit'EnR",
+        "imageUrl": "/assets/quiz/logo-qualit-enr.png"
+      },
+      {
+        "label": "QualiPV Formation 2027",
+        "imageUrl": "/assets/quiz/logo-qualipv-2027.png"
       }
     ]
   },
@@ -1057,6 +1087,16 @@
           }
         ]
       }
+    ],
+    "logos": [
+      {
+        "label": "Qualit'EnR",
+        "imageUrl": "/assets/quiz/logo-qualit-enr.png"
+      },
+      {
+        "label": "QualiPAC Formation 2027",
+        "imageUrl": "/assets/quiz/logo-qualipac-2027.png"
+      }
     ]
   },
   {
@@ -1205,6 +1245,16 @@
             "isCorrect": true
           }
         ]
+      }
+    ],
+    "logos": [
+      {
+        "label": "Qualit'EnR",
+        "imageUrl": "/assets/quiz/logo-qualit-enr.png"
+      },
+      {
+        "label": "Recharge+ elec Formation 2027",
+        "imageUrl": "/assets/quiz/logo-recharge-elec-2027.png"
       }
     ]
   },

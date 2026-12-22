@@ -9,6 +9,8 @@ const {
   drawFactRow,
   drawParagraph,
   drawSectionTitle,
+  drawPartnerLogos,
+  measurePartnerLogos,
   formatDate,
 } = require("./pdfTheme");
 
@@ -118,7 +120,11 @@ function generateQuizPdf(quiz, attemptResult, options = {}) {
 
       applyPageFrame(doc);
 
-      drawDocumentTitle(doc, "Résultat de l'auto-évaluation", quiz?.title);
+      // Logos (Qualit'EnR + qualification 2027) à droite du titre, comme sur le PDF du programme.
+      const hautTitre = doc.y;
+      const largeurLogos = measurePartnerLogos(doc, quiz?.logos);
+      drawDocumentTitle(doc, "Résultat de l'auto-évaluation", quiz?.title, largeurLogos);
+      drawPartnerLogos(doc, quiz?.logos, hautTitre);
       drawParagraph(doc, `Généré le ${formatDate(new Date())}`, { size: 9 });
 
       drawSectionTitle(doc, "Candidat");

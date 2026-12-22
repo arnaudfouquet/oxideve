@@ -7904,6 +7904,19 @@ main {
   color: var(--color-navy);
 }
 
+.quiz-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.quiz-logos img {
+  height: 56px;
+  width: auto;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

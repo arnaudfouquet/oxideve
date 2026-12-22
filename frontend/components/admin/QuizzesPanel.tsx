@@ -105,21 +105,13 @@ export function QuizzesPanel({
       <div className="admin-quiz-list">
         {quizzes.map((quiz) => {
           const slugs = quiz.formationSlugs || [quiz.formationSlug];
-          const scoredCount = quiz.questions.filter(isScored).length;
           const isOpen = openSlug === quiz.slug;
-          const quizAttempts = attempts.filter((attempt) => attempt.quizSlug === quiz.slug).length;
 
           return (
             <article className="admin-quiz-card" key={quiz.slug}>
               <header className="admin-quiz-card-head">
                 <div>
                   <h3>{quiz.title.replace(/^Questionnaire de positionnement\s*-\s*/i, "")}</h3>
-                  <p className="admin-quiz-meta">
-                    {quiz.questions.length} questions dont {scoredCount} notées
-                    {quiz.selfRatingDomains.length ? ` · auto-positionnement sur ${quiz.selfRatingDomains.length} thèmes` : ""}
-                    {` · ${quizAttempts} résultat${quizAttempts > 1 ? "s" : ""} reçu${quizAttempts > 1 ? "s" : ""}`}
-                    {quiz.source ? ` · source : ${quiz.source}` : ""}
-                  </p>
                 </div>
                 <div className="admin-quiz-actions">
                   <a className="admin-copy-button" href={`/auto-evaluation/${quiz.slug}`} rel="noreferrer" target="_blank">

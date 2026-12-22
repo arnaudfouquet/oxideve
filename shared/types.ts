@@ -212,6 +212,8 @@ export type QuizDefinition = {
   /** Toutes les formations qui utilisent ce questionnaire. */
   formationSlugs?: string[];
   title: string;
+  /** Logos à afficher sur le questionnaire et son PDF (Qualit'EnR + qualification 2027). */
+  logos?: { label: string; imageUrl: string }[];
   /** Document source fourni par OXIDEVE. */
   source?: string;
   instructions?: string;

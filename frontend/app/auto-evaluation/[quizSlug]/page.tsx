@@ -41,6 +41,14 @@ export default async function AutoEvaluationPage({ params, searchParams }: Props
     <section className="section">
       <div className="container">
         <div className="page-title">
+          {quiz.logos?.length ? (
+            <div className="quiz-logos">
+              {quiz.logos.map((logo) => (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img alt={logo.label} key={logo.imageUrl} src={logo.imageUrl} />
+              ))}
+            </div>
+          ) : null}
           <span className="eyebrow">Auto-évaluation</span>
           <h1 className="quiz-page-title">{quiz.title}</h1>
           <Text tone="muted">
