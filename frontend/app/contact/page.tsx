@@ -32,7 +32,7 @@ const channels: ContactChannel[] = [
     icon: "/assets/formations/icone-heure.svg",
     label: "Nous appeler",
     value: contactPhone,
-    hint: "Du lundi au vendredi, de 9h à 18h.",
+    hint: "Du lundi au jeudi : 8h00 à 12h00 et 13h30 à 17h30. Le vendredi : 8h00 à 12h00 et 13h30 à 16h30.",
     href: `tel:+33${contactPhone.replace(/\D/g, "").slice(1)}`,
   },
 ];

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { ButtonLink, Container } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ type Scheme = {
   pill: string;
   icon: string;
   title: string;
-  intro: string;
+  intro: ReactNode;
   body: string;
   stepsTitle: string;
   steps: string[];
@@ -95,8 +96,13 @@ const schemes: Scheme[] = [
     pill: "Droits Acquis",
     icon: "/assets/financement/cpf-bleu.svg",
     title: "Financer une formation avec votre Compte personnel de formation (CPF)",
-    intro:
-      "Le Compte personnel de formation, ou CPF, permet aux personnes actives d'acquérir des droits mobilisables pour suivre certaines formations certifiantes.",
+    intro: (
+      <>
+        Un salarié alimente automatiquement son <strong>Compte personnel de formation (CPF)</strong> grâce à son
+        activité professionnelle. Ces fonds permettent aux salariés, aux demandeurs d'emploi de financer des formations
+        certifiantes.
+      </>
+    ),
     body: "Certaines formations proposées par Oxideve sont éligibles au CPF et peuvent être financées en mobilisant les droits disponibles sur votre Compte personnel de formation.",
     stepsTitle: "Comment mobiliser votre CPF ?",
     steps: [
@@ -123,7 +129,7 @@ const schemes: Scheme[] = [
       "Échangez avec votre conseiller France Travail sur votre projet.",
       "Demandez à Oxideve le programme et le devis de la formation.",
       "Transmettez les documents à votre conseiller.",
-      "Attendez la validation avant de débuter la formation.",
+      "Revenez vers Oxideve dès validation par votre conseiller pour enregistrement du devis sur Kairos (plateforme de France Travail).",
     ],
     info: "Les délais d'instruction peuvent être longs : anticipez votre demande plusieurs semaines avant le début de la session visée.",
     footerQuestion: "Besoin des documents pour votre conseiller ?",
@@ -145,7 +151,7 @@ const schemes: Scheme[] = [
       "Validez votre inscription.",
       "Réglez selon les modalités indiquées sur votre convention.",
     ],
-    info: "Un échelonnement du règlement peut être étudié selon la formation et la situation. Parlez-en à notre équipe.",
+    info: "Contacter notre équipe, elle vous conseillera la formation la plus adaptée à votre projet.",
     footerQuestion: "Vous souhaitez vous inscrire directement ?",
     ctaLabel: "Voir les formations",
     ctaHref: "/formations",
@@ -156,17 +162,17 @@ const faqItems: FaqItem[] = [
   {
     question: "Toutes les formations Oxideve peuvent-elles être financées ?",
     answer:
-      "La plupart de nos formations peuvent faire l'objet d'une prise en charge. Les modalités varient selon le dispositif et la formation : contactez-nous pour vérifier votre situation.",
+      "Toutes nos formations font l'objet d'une prise en charge. Les modalités varient selon le dispositif et la formation : contactez-nous pour vérifier votre situation.",
   },
   {
     question: "Quelles formations sont éligibles au CPF ?",
     answer:
-      "Seules les formations certifiantes référencées sur Mon Compte Formation sont éligibles. Nous vous indiquons celles qui le sont lors de votre demande.",
+      "Actuellement, l'attestation à la manipulation des fluides est éligible au CPF.",
   },
   {
     question: "Combien de temps faut-il prévoir pour obtenir un financement ?",
     answer:
-      "Comptez généralement plusieurs semaines entre le dépôt du dossier et l'accord de l'organisme. Anticipez votre demande avant le début de la session visée.",
+      "La plupart des OPCO apprécient d'avoir un délai d'1 mois pour le dépôt de demande de prise en charge financière.",
   },
   {
     question: "Oxideve peut-il effectuer les démarches à ma place ?",

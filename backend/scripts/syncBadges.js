@@ -1,5 +1,6 @@
 /**
- * Aligne les badges de qualification (QualiPV, QualiPAC, Recharge+ elec) des
+ * Aligne les badges de qualification (QualiPV, QualiPAC, Recharge+ elec) et les
+ * logos partenaires (Feebat sur QualiPAC) des
  * formations de la base sur shared/catalog-data.json, sans toucher au reste des
  * fiches. À lancer une fois en production après le passage aux logos 2027 :
  *
@@ -25,15 +26,18 @@ async function main() {
   try {
     let updated = 0;
 
-    for (const formation of formations.filter((item) => item.rgeBadge)) {
+    for (const formation of formations.filter((item) => item.rgeBadge || item.partnerLogos?.length)) {
       const result = await prisma.formation.updateMany({
         where: { slug: formation.slug },
-        data: { rgeBadge: formation.rgeBadge },
+        data: {
+          ...(formation.rgeBadge ? { rgeBadge: formation.rgeBadge } : {}),
+          ...(formation.partnerLogos?.length ? { partnerLogos: formation.partnerLogos } : {}),
+        },
       });
       updated += result.count;
     }
 
-    console.log(`${updated} formation(s) mise(s) à jour avec les badges 2027.`);
+    console.log(`${updated} formation(s) mise(s) à jour (badges 2027 et logos partenaires).`);
   } finally {
     await prisma.$disconnect();
   }
