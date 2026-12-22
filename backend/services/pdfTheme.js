@@ -299,6 +299,34 @@ function measurePartnerLogos(doc, logos) {
   return total ? total - LOGO_GAP : 0;
 }
 
+/**
+ * Rangée de logos alignés à gauche, dans le flux : le curseur descend sous eux.
+ * Contrairement à drawPartnerLogos, elle ne réserve rien à droite du titre, qui
+ * garde toute sa largeur.
+ */
+function drawLogoRow(doc, logos) {
+  if (!Array.isArray(logos) || !logos.length) return;
+
+  const haut = doc.y;
+  let x = doc.page.margins.left;
+
+  for (const logo of logos) {
+    const chemin = resolveLogoFile(logo.imageUrl);
+    if (!chemin) continue;
+
+    try {
+      const image = doc.openImage(chemin);
+      doc.image(chemin, x, haut, { height: LOGO_HEIGHT });
+      x += (image.width / image.height) * LOGO_HEIGHT + LOGO_GAP;
+    } catch (error) {
+      console.error(`[pdfTheme] Logo illisible, ignoré : ${logo.imageUrl}`, error);
+    }
+  }
+
+  doc.x = doc.page.margins.left;
+  doc.y = haut + LOGO_HEIGHT + 14;
+}
+
 function drawPartnerLogos(doc, logos, hautDepart) {
   if (!Array.isArray(logos) || !logos.length) return;
 
@@ -355,6 +383,7 @@ module.exports = {
   drawPageFrame,
   drawParagraph,
   drawPartnerLogos,
+  drawLogoRow,
   drawSectionTitle,
   measurePartnerLogos,
   formatDate,

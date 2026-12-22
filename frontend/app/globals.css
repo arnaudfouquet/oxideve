@@ -7907,7 +7907,7 @@ main {
 .quiz-logos {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
   margin-bottom: 18px;
 }
