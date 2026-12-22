@@ -61,8 +61,32 @@ const organizationJsonLd = {
       hasCredential: {
         "@type": "EducationalOccupationalCredential",
         name: "Certification Qualiopi – actions de formation",
+        credentialCategory: "certification",
+        identifier: "QUA006534",
+        recognizedBy: { "@type": "Organization", name: "ICPF", url: "https://www.certif-icpf.org" },
+        validFrom: "2026-12-12",
+        validUntil: "2029-12-11",
       },
-      sameAs: ["https://www.facebook.com/OXIDEVE/", "https://www.linkedin.com/company/oxideve"],
+      sameAs: [
+        "https://www.facebook.com/OXIDEVE/",
+        "https://www.linkedin.com/company/oxideve",
+        // Fiche Google Business Profile.
+        "https://maps.google.com/?cid=14532971468094570792",
+      ],
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:00", closes: "12:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "13:30", closes: "17:30" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "08:00", closes: "12:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "13:30", closes: "16:30" },
+      ],
+      // Seconde adresse, celle du certificat Qualiopi.
+      location: [
+        {
+          "@type": "Place",
+          name: "Oxideve Narbonne",
+          address: { "@type": "PostalAddress", streetAddress: "38 avenue du Champs de Mars", postalCode: "11100", addressLocality: "Narbonne", addressCountry: "FR" },
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: "39 avenue Jean-François Champollion",

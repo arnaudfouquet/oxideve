@@ -65,7 +65,10 @@ export function cleanSeoDescription(value: string | null | undefined, fallback: 
   if (text.length <= 158 && /[.!?…]$/.test(text)) return text;
   const slice = text.slice(0, 158);
   const sentenceEnd = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("! "), slice.lastIndexOf("? "));
-  if (sentenceEnd > 80) return slice.slice(0, sentenceEnd + 1);
+  if (sentenceEnd > 60) return slice.slice(0, sentenceEnd + 1);
+  // Sinon, on coupe sur une virgule ou un point-virgule plutôt qu'au milieu d'un groupe de mots.
+  const clauseEnd = Math.max(slice.lastIndexOf(", "), slice.lastIndexOf(" ; "), slice.lastIndexOf(" : "));
+  if (clauseEnd > 100) return `${slice.slice(0, clauseEnd).replace(/[,;:\s]+$/, "")}…`;
   if (text.length <= 158) return `${text.replace(/[,;:]$/, "")}…`;
   return `${slice.slice(0, slice.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
 }

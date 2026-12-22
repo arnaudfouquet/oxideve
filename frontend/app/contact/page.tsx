@@ -6,7 +6,8 @@ import { getFormations, getSessions } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Contact et inscription",
   alternates: { canonical: "/contact" },
-  description: "Contactez Oxideve pour obtenir des informations ou réserver une formation.",
+  description:
+    "Contactez Oxideve pour choisir une formation, obtenir un devis ou vous inscrire : réponse sous 48 heures ouvrées. Sessions à Toulouse, Montpellier et Perpignan.",
 };
 
 const contactEmail = "contact@oxideve.com";

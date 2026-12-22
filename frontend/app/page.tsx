@@ -4,6 +4,8 @@ import { FranceMap } from "@/components/FranceMap";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import type { Metadata } from "next";
 import { getFormations, getPublishedReviews, getSessions, getSiteUrl } from "@/lib/content";
+import { homeFaq as faqItems } from "@/lib/faq";
+import { faqJsonLd, jsonLdString } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -49,33 +51,6 @@ const keyStats = [
   { value: "8", label: "Années d'expérience", detail: "", image: "/assets/home/stat-experience.jpg" },
 ];
 
-const faqItems = [
-  {
-    question: "À qui s'adressent les formations Oxideve ?",
-    answer:
-      "À tous les professionnels souhaitant développer leurs compétences : salariés, dirigeants, indépendants ou demandeurs d'emploi, quel que soit leur secteur d'activité.",
-  },
-  {
-    question: "Où se déroulent les formations ?",
-    answer:
-      "Selon la formation choisie, nos sessions peuvent être organisées partout en France, dans les agences de nos partenaires, directement dans votre entreprise ou à distance.",
-  },
-  {
-    question: "Proposez-vous des formations à distance ?",
-    answer:
-      "Oui, certaines formations sont disponibles en visio. Les modalités disponibles sont précisées sur chaque fiche de formation.",
-  },
-  {
-    question: "Est-il possible de faire financer sa formation ?",
-    answer:
-      "Oui, nos formations sont éligibles à différents dispositifs : OPCO, employeur, CPF, France Travail ou financement personnel. Notre équipe vous accompagne dans vos démarches.",
-  },
-  {
-    question: "Les formations sont-elles accessibles aux personnes en situation de handicap ?",
-    answer:
-      "Oui, nous mettons tout en œuvre pour adapter nos formations. Contactez notre référent handicap pour étudier ensemble les aménagements possibles.",
-  },
-];
 
 /** Lien direct de dépôt d'avis sur la fiche Google (bouton « Je partage mon avis »). */
 const GOOGLE_REVIEW_URL = "https://g.page/r/CSgBqh6NfK_JEBM/review";
@@ -113,6 +88,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(catalogJsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(faqItems)) }} />
 
       {/* HERO */}
       <section className="home-hero">
@@ -148,7 +124,7 @@ export default async function HomePage() {
             {categoriesWithCount.map((category) => (
               <a className="home-category-card" href={category.href} key={category.label}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="home-category-image" alt={category.label} src={category.image} />
+                <img loading="lazy" decoding="async" className="home-category-image" alt={category.label} src={category.image} />
                 <span className="home-category-body">
                   <strong>{category.label}</strong>
                   <span className="home-category-foot">
@@ -232,7 +208,7 @@ export default async function HomePage() {
                   </span>
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="home-stat-image" alt="" src={stat.image} />
+                <img loading="lazy" decoding="async" className="home-stat-image" alt="" src={stat.image} />
               </div>
             ))}
           </div>
@@ -248,7 +224,7 @@ export default async function HomePage() {
               <article className="home-why-card" key={item.title}>
                 <span className="home-why-icon">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img alt="" src={item.icon} />
+                  <img loading="lazy" decoding="async" alt="" src={item.icon} />
                 </span>
                 <strong>{item.title}</strong>
                 {item.link ? (
@@ -267,7 +243,7 @@ export default async function HomePage() {
         <Container>
           <div className="home-reviews-badge">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img alt="4,7/5 sur les avis stagiaires" src="/assets/home/bulle-note.png" />
+            <img loading="lazy" decoding="async" alt="4,7/5 sur les avis stagiaires" src="/assets/home/bulle-note.png" />
           </div>
           <TestimonialCarousel reviews={reviews} />
           <ButtonLink

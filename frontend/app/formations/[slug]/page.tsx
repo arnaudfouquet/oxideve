@@ -8,6 +8,7 @@ import { ShortList } from "@/components/ShortList";
 import { ButtonLink, Container } from "@/components/ui";
 import { getCategoryTheme, indexCategoryVisuals } from "@/lib/formation-theme";
 import { cleanSeoDescription, cleanSeoTitle, getCategoryVisuals, getFormationBySlug, getFormations, getSessionsForFormation, getSiteUrl } from "@/lib/content";
+import { faqJsonLd } from "@/lib/seo";
 import type { Formation } from "../../../../shared/types";
 
 export const dynamic = "force-dynamic";
@@ -107,14 +108,16 @@ export default async function FormationDetailPage({ params }: Props) {
       {
         "@type": "Course",
         name: formation.title,
-        description: formation.description,
+        // Le résumé décrit la formation ; `description` reprenait la liste des objectifs.
+        description: formation.summary || formation.description,
         url: `${siteUrl}/formations/${formation.slug}`,
         inLanguage: "fr-FR",
+        ...(formation.certification ? { educationalCredentialAwarded: formation.certification } : {}),
         provider: { "@type": "EducationalOrganization", "@id": `${siteUrl}/#organisation`, name: "Oxideve", url: siteUrl },
         ...(priceAmount
           ? { offers: { "@type": "Offer", price: priceAmount, priceCurrency: "EUR", url: `${siteUrl}/formations/${formation.slug}` } }
           : {}),
-        hasCourseInstance: sessions.map((session) => ({
+        ...(sessions.length ? { hasCourseInstance: sessions.map((session) => ({
           "@type": "CourseInstance",
           courseMode: session.mode === "Distanciel" ? "online" : "onsite",
           name: `${formation.title} - session ${session.city}`,
@@ -124,8 +127,9 @@ export default async function FormationDetailPage({ params }: Props) {
             session.mode === "Distanciel"
               ? { "@type": "VirtualLocation", url: `${siteUrl}/formations/${formation.slug}` }
               : { "@type": "Place", name: session.city, address: { "@type": "PostalAddress", addressLocality: session.city, addressCountry: "FR" } },
-        })),
+        })) } : {}),
       },
+      ...(formation.faq?.length ? [faqJsonLd(formation.faq)] : []),
       {
         // Fil d'Ariane : Google peut afficher le chemin sous le titre.
         "@type": "BreadcrumbList",
@@ -209,7 +213,7 @@ export default async function FormationDetailPage({ params }: Props) {
               {facts.map((fact) => (
                 <div className="fd-fact" key={fact.label}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img alt="" src={fact.icon} />
+                  <img loading="lazy" decoding="async" alt="" src={fact.icon} />
                   <span className="fd-fact-label">{fact.label}</span>
                   {/* La taille s'adapte à la longueur : « Installateurs
                       photovoltaïques et techniciens mise en service » ne peut
@@ -239,7 +243,7 @@ export default async function FormationDetailPage({ params }: Props) {
             </div>
             {/* Visuel fourni : l'epingle est deja inclinee et rognee. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img alt="" aria-hidden="true" className="fd-local-pin" src="/assets/formations/icone-lieu-bleu.png" />
+            <img loading="lazy" decoding="async" alt="" aria-hidden="true" className="fd-local-pin" src="/assets/formations/icone-lieu-bleu.png" />
             <ButtonLink href="/contact" variant="primary" className="fd-local-cta home-cta-arrow">
               Faire une demande
             </ButtonLink>

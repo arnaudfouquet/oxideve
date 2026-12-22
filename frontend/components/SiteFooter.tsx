@@ -28,7 +28,7 @@ export async function SiteFooter() {
         <div className="site-footer-grid">
           <div className="site-footer-brand">
             <div className="brand-mark brand-mark-footer">
-              <img alt="Oxideve" className="brand-logo brand-logo-footer" src={logoUrl} />
+              <img loading="lazy" decoding="async" alt="Oxideve" className="brand-logo brand-logo-footer" src={logoUrl} />
             </div>
             <Text className="site-footer-tagline" tone="inverse">Organisme de formation professionnelle généraliste : sécurité, bureautique, management, habilitations et énergies renouvelables.</Text>
           </div>

@@ -37,6 +37,7 @@ export async function GET() {
     `- Catalogue : ${siteUrl}/formations`,
     `- Financement (OPCO, FAF, entreprise) : ${siteUrl}/financement`,
     `- Contact : ${siteUrl}/contact`,
+    `- Version détaillée (FAQ, certificat Qualiopi, fiches complètes) : ${siteUrl}/llms-full.txt`,
     "",
   ];
 

@@ -124,7 +124,7 @@ export default function QuiSommesNousPage() {
             </p>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="qsn-organisme-schema" alt="" src="/assets/qsn/schema.webp" />
+          <img loading="lazy" decoding="async" className="qsn-organisme-schema" alt="" src="/assets/qsn/schema.webp" />
         </div>
       </section>
 
@@ -152,7 +152,7 @@ export default function QuiSommesNousPage() {
                 key={category.label}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="home-category-image" alt={category.label} src={category.image} />
+                <img loading="lazy" decoding="async" className="home-category-image" alt={category.label} src={category.image} />
                 <span className="home-category-body">
                   <strong>{category.label}</strong>
                   <span className="home-category-foot">
@@ -180,7 +180,7 @@ export default function QuiSommesNousPage() {
             {approach.map((item) => (
               <article className="qsn-approach-item" key={item.title}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img alt="" src={item.icon} />
+                <img loading="lazy" decoding="async" alt="" src={item.icon} />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </article>

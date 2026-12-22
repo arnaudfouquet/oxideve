@@ -6,7 +6,7 @@ import { NewsCategoryFilter } from "@/components/NewsCategoryFilter";
 import { getPublishedArticles } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Actus sur la formation",
+  title: "Actualités RGE, photovoltaïque et pompes à chaleur",
   alternates: { canonical: "/actualites" },
   description: "Notes Oxideve sur les pratiques chantier, les qualifications RGE et l'organisation des parcours de formation.",
 };

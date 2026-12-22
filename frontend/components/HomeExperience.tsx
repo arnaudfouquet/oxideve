@@ -146,7 +146,7 @@ export function HomeIdentitySection() {
           <p>{activeIdentityStep.description}</p>
         </div>
         <div className="home-identity-visual">
-          <img alt={activeIdentityStep.title} src={activeIdentityStep.image} />
+          <img loading="lazy" decoding="async" alt={activeIdentityStep.title} src={activeIdentityStep.image} />
         </div>
       </div>
     </section>

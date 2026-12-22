@@ -59,6 +59,7 @@ function normalizeFormation(formation) {
     tilePosition: formation.tilePosition || "",
     // Absent des anciennes lignes et du fichier catalogue : publiée par défaut.
     published: formation.published !== false,
+    updatedAt: formation.updatedAt ? new Date(formation.updatedAt).toISOString() : undefined,
     videoUrl: formation.videoUrl || null,
     rgeBadge: formation.rgeBadge || null,
     partnerLogos: formation.partnerLogos || null,

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui";
 import { FormationCatalog } from "@/components/FormationCatalog";
-import { getCategoryVisuals, getFormations, getSessions } from "@/lib/content";
+import { getCategoryVisuals, getFormations, getSessions, getSiteUrl } from "@/lib/content";
+import { jsonLdString } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Catalogue des formations",
+  title: "Catalogue des formations professionnelles",
   alternates: { canonical: "/formations" },
   description:
     "Trouvez la formation adaptée à votre activité, à vos objectifs et à vos besoins parmi l'ensemble de nos domaines.",
@@ -40,8 +41,23 @@ export default async function FormationsPage() {
       return accumulator;
     }, {});
 
+  const siteUrl = getSiteUrl();
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Catalogue des formations Oxideve",
+    numberOfItems: formations.length,
+    itemListElement: formations.map((formation, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: formation.title,
+      url: `${siteUrl}/formations/${formation.slug}`,
+    })),
+  };
+
   return (
     <section className="catalog-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(itemListJsonLd) }} />
       <Container>
         <div className="catalog-intro">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,6 +71,8 @@ export default async function FormationsPage() {
           </div>
         </div>
 
+        {/* Les fiches du catalogue sont des h3 : ce h2 évite de sauter un niveau de titre. */}
+        <h2 className="sr-only">Catalogue des formations</h2>
         <FormationCatalog
           categoryVisuals={categoryVisuals}
           categories={categories}

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { financementFaq as faqItems } from "@/lib/faq";
+import { faqJsonLd, jsonLdString } from "@/lib/seo";
 import { ButtonLink, Container } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Financement",
+  title: "Financer sa formation : OPCO, CPF, France Travail",
   alternates: { canonical: "/financement" },
   description:
     "OPCO, CPF, France Travail ou autofinancement : découvrez les solutions pour financer votre formation professionnelle chez Oxideve et les démarches à effectuer.",
@@ -29,11 +31,6 @@ type Scheme = {
   footerQuestion: string;
   ctaLabel: string;
   ctaHref: string;
-};
-
-type FaqItem = {
-  question: string;
-  answer: string;
 };
 
 const anchors: AnchorItem[] = [
@@ -158,37 +155,11 @@ const schemes: Scheme[] = [
   },
 ];
 
-const faqItems: FaqItem[] = [
-  {
-    question: "Toutes les formations Oxideve peuvent-elles être financées ?",
-    answer:
-      "Toutes nos formations font l'objet d'une prise en charge. Les modalités varient selon le dispositif et la formation : contactez-nous pour vérifier votre situation.",
-  },
-  {
-    question: "Quelles formations sont éligibles au CPF ?",
-    answer:
-      "Actuellement, l'attestation à la manipulation des fluides est éligible au CPF.",
-  },
-  {
-    question: "Combien de temps faut-il prévoir pour obtenir un financement ?",
-    answer:
-      "La plupart des OPCO apprécient d'avoir un délai d'1 mois pour le dépôt de demande de prise en charge financière.",
-  },
-  {
-    question: "Oxideve peut-il effectuer les démarches à ma place ?",
-    answer:
-      "Nous vous transmettons tous les documents nécessaires (programme, devis, convention) et vous guidons, mais la demande doit être déposée par vous ou votre employeur.",
-  },
-  {
-    question: "Que se passe-t-il si mon financement est refusé ?",
-    answer:
-      "Vous pouvez étudier un autre dispositif, un financement complémentaire ou un autofinancement. Notre équipe vous aide à trouver une solution.",
-  },
-];
 
 export default function FinancementPage() {
   return (
     <main className="fin-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(faqItems)) }} />
       <section className="fin-hero">
         <Container className="fin-hero-inner">
           <h1 className="fin-hero-title">
@@ -236,7 +207,7 @@ export default function FinancementPage() {
               <header className="fin-card-head">
                 <span className="fin-pill-blue">{scheme.pill}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="fin-card-icon" src={scheme.icon} alt="" />
+                <img loading="lazy" decoding="async" className="fin-card-icon" src={scheme.icon} alt="" />
               </header>
               <h2 className="fin-card-title">{scheme.title}</h2>
               <p className="fin-card-intro">{scheme.intro}</p>
@@ -281,7 +252,7 @@ export default function FinancementPage() {
         <Container>
           <div className="fin-support-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="fin-support-bubble" src="/assets/financement/bulle.png" alt="" />
+            <img loading="lazy" decoding="async" className="fin-support-bubble" src="/assets/financement/bulle.png" alt="" />
             <h2 className="fin-support-title">Oxideve vous accompagne dans vos démarches</h2>
             <p className="fin-support-text">
               Vous ne savez pas quel financement correspond à votre situation ? Notre équipe vous
@@ -290,7 +261,7 @@ export default function FinancementPage() {
             </p>
             <p className="fin-support-note">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="fin-support-note-icon" src="/assets/financement/attention.svg" alt="" />
+              <img loading="lazy" decoding="async" className="fin-support-note-icon" src="/assets/financement/attention.svg" alt="" />
               <span>
                 L&apos;accord de financement reste toutefois délivré par l&apos;employeur ou
                 l&apos;organisme financeur concerné.

@@ -85,6 +85,8 @@ export type Formation = {
   memberProgram?: { name: string; description: string; logoUrl?: string } | null;
   faq?: FaqEntry[];
   stats?: FormationStats | null;
+  /** Dernière modification en base (absente du fichier catalogue). */
+  updatedAt?: string;
   gallery?: string[];
   relatedSlugs?: RelatedFormationLink[];
 };

@@ -67,7 +67,7 @@ export function HomeSessionsCarousel({ formations, sessions }: Props) {
       >
         {session.icon ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="home-session-icon" alt="" src={session.icon} />
+          <img loading="lazy" decoding="async" className="home-session-icon" alt="" src={session.icon} />
         ) : (
           <span className="home-session-icon home-session-icon-placeholder" aria-hidden="true" />
         )}

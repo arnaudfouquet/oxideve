@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { Container, Section, Text, Title } from "@/components/ui";
+
+export const metadata: Metadata = {
+  title: "Politique de confidentialité",
+  alternates: { canonical: "/politique-confidentialite" },
+  description: "Comment Oxideve utilise et conserve les informations transmises via ses formulaires d'inscription et de contact.",
+};
 
 export default function PolitiqueConfidentialitePage() {
   return (
