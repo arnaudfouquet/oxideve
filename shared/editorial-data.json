@@ -2,30 +2,30 @@
   {
     "id": "art-rge-2026",
     "slug": "rge-2026-points-de-controle-chantier",
-    "title": "RGE 2026 : les points de controle a verifier avant ouverture chantier",
+    "title": "RGE 2026 : les points de contrôle à vérifier avant ouverture de chantier",
     "category": "RGE",
-    "excerpt": "Une trame simple pour preparer les justificatifs, les points de vigilance et les preuves d'execution avant le passage en revue d'un chantier.",
+    "excerpt": "Une trame simple pour préparer les justificatifs, les points de vigilance et les preuves d'exécution avant le passage en revue d'un chantier.",
     "body": [
-      "Le sujet n'est pas seulement la qualification. Le sujet est la continuite entre l'etude, la pose, le controle et la documentation finale. Une equipe qui anticipe les pieces et les preuves gagne du temps et reduit les reprises.",
-      "Avant ouverture chantier, il faut verrouiller trois zones : les pre requis administratifs, la coherence technique de la solution et les controles d'execution prevus a la remise. Cette lecture evite les dossiers incomplets et les arbitrages trop tardifs.",
-      "Dans les parcours Oxideve, ces points sont travailles comme une routine d'equipe : check de conformite, logistique des materiaux, points d'autocontrôle et recapitulatif exploitable par le responsable technique."
+      "Le sujet n'est pas seulement la qualification. Le sujet est la continuité entre l'étude, la pose, le contrôle et la documentation finale. Une équipe qui anticipe les pièces et les preuves gagne du temps et réduit les reprises.",
+      "Avant l'ouverture du chantier, il faut verrouiller trois zones : les prérequis administratifs, la cohérence technique de la solution et les contrôles d'exécution prévus à la remise. Cette lecture évite les dossiers incomplets et les arbitrages trop tardifs.",
+      "Dans les parcours Oxideve, ces points sont travaillés comme une routine d'équipe : check de conformité, logistique des matériaux, points d'autocontrôle et récapitulatif exploitable par le responsable technique."
     ],
-    "readingTime": "4 min",
+    "readingTime": "1 min",
     "publishedAt": "2026-04-02",
     "featuredFormationSlug": "formation-qualipv"
   },
   {
     "id": "art-irve-bureau-etude",
     "slug": "irve-bureau-detude-et-equipe-pose",
-    "title": "IRVE : mieux faire circuler les decisions entre bureau d'etude et equipe de pose",
+    "title": "IRVE : mieux faire circuler les décisions entre bureau d'étude et équipe de pose",
     "category": "IRVE",
-    "excerpt": "Les projets IRVE se fragilisent souvent au moment du passage du dossier a l'equipe terrain. Voici les points a normaliser pour eviter les ecarts de mise en oeuvre.",
+    "excerpt": "Les projets IRVE se fragilisent souvent au moment du passage du dossier à l'équipe terrain. Voici les points à normaliser pour éviter les écarts de mise en œuvre.",
     "body": [
-      "Le vrai point de friction n'est pas l'equipement lui-meme. C'est le transfert de decisions : architecture retenue, protections, reserve de puissance, contraintes de site et logique de supervision.",
-      "Une fiche de passage bien structuree doit indiquer la logique technique attendue, les verifications critiques a la pose et les limites a ne pas depasser. Sans cela, le chantier bascule vite dans des arbitrages locaux qui fragilisent l'ensemble.",
-      "Un module court de formation permet souvent d'aligner bureau d'etude, charge d'affaires et poseurs autour d'une meme grille de lecture. C'est la difference entre une installation simplement posee et une installation vraiment exploitable."
+      "Le vrai point de friction n'est pas l'équipement lui-même. C'est le transfert de décisions : architecture retenue, protections, réserve de puissance, contraintes de site et logique de supervision.",
+      "Une fiche de passage bien structurée doit indiquer la logique technique attendue, les vérifications critiques à la pose et les limites à ne pas dépasser. Sans cela, le chantier bascule vite dans des arbitrages locaux qui fragilisent l'ensemble.",
+      "Un module court de formation permet souvent d'aligner bureau d'étude, chargé d'affaires et poseurs autour d'une même grille de lecture. C'est la différence entre une installation simplement posée et une installation vraiment exploitable."
     ],
-    "readingTime": "5 min",
+    "readingTime": "1 min",
     "publishedAt": "2026-03-20",
     "featuredFormationSlug": "formation-irve"
   },
@@ -34,13 +34,13 @@
     "slug": "pac-mise-en-service-sans-angles-morts",
     "title": "PAC : structurer la mise en service sans angle mort",
     "category": "Pompes à chaleur",
-    "excerpt": "Une mise en service reussie se joue sur la preparation des relevés, des reglages et de la tracabilite. Cette note reprend la trame a imposer a l'equipe.",
+    "excerpt": "Une mise en service réussie se joue sur la préparation des relevés, des réglages et de la traçabilité. Cette note reprend la trame à imposer à l'équipe.",
     "body": [
-      "Les equipes gagnent rarement du temps en improvisant la mise en service. Elles gagnent du temps en standardisant ce qui doit etre releve, compare et remis en fin d'intervention.",
-      "La lecture technique doit etre partagee : conditions de fonctionnement, reglages retenus, verification des debits et points d'alerte a transmettre au client ou au mainteneur. C'est cette trame qui limite les retours terrain inutiles.",
-      "La formation devient alors un outil d'harmonisation. On ne forme pas seulement pour connaitre le materiel, mais pour installer une methode de verification commune a toute l'equipe."
+      "Les équipes gagnent rarement du temps en improvisant la mise en service. Elles gagnent du temps en standardisant ce qui doit être relevé, comparé et remis en fin d'intervention.",
+      "La lecture technique doit être partagée : conditions de fonctionnement, réglages retenus, vérification des débits et points d'alerte à transmettre au client ou au mainteneur. C'est cette trame qui limite les retours terrain inutiles.",
+      "La formation devient alors un outil d'harmonisation. On ne forme pas seulement pour connaître le matériel, mais pour installer une méthode de vérification commune à toute l'équipe."
     ],
-    "readingTime": "4 min",
+    "readingTime": "1 min",
     "publishedAt": "2026-03-08",
     "featuredFormationSlug": "formation-qualipac"
   }

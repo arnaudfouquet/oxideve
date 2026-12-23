@@ -37,7 +37,7 @@ export default async function ActualitesPage() {
             <div className="news-featured-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={getArticleCover(featured)} alt="" />
-              <span className="news-featured-flag">A la une</span>
+              <span className="news-featured-flag">À la une</span>
             </div>
             <div className="news-featured-body">
               <span className="news-card-chip news-featured-chip">{featured.category}</span>

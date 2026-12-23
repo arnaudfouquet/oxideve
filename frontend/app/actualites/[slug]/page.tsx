@@ -132,7 +132,7 @@ export default async function ArticlePage({ params, searchParams }: Props) {
 
       <Container>
         <Link className="news-back" href="/actualites">
-          Retour aux actualites
+          Retour aux actualités
         </Link>
 
         <header className="news-article-head">
@@ -171,7 +171,7 @@ export default async function ArticlePage({ params, searchParams }: Props) {
         {others.length > 0 ? (
           <section className="news-section news-more">
             <h2 className="news-section-title">
-              Nos dernieres <em>actualites</em>
+              Nos dernières <em>actualités</em>
             </h2>
             <div className="news-grid">
               {others.map((item) => (
