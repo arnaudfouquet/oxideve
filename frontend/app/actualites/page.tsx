@@ -8,7 +8,7 @@ import { getPublishedArticles } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Actualités RGE, photovoltaïque et pompes à chaleur",
   alternates: { canonical: "/actualites" },
-  description: "Notes Oxideve sur les pratiques chantier, les qualifications RGE et l'organisation des parcours de formation.",
+  description: "Actualités Oxideve : évolutions réglementaires, qualifications RGE, nouveautés formations et tendances des métiers de l'énergie et de la sécurité.",
 };
 
 export const dynamic = "force-dynamic";
@@ -22,13 +22,13 @@ export default async function ActualitesPage() {
     <div className="news-page">
       <Container>
         <header className="news-hero">
-          <span className="news-pill">Actualites</span>
+          <span className="news-pill">Actualités</span>
           <h1 className="news-hero-title">
-            Nos <em>actualites</em> terrain
+            Nos <em>actualités</em>
           </h1>
           <p className="news-hero-copy">
-            Nos notes sur les pratiques chantier, les qualifications RGE, l&apos;IRVE et les pompes a chaleur : des reperes
-            concrets pour organiser vos parcours de formation et securiser vos interventions.
+            Retrouvez les dernières actualités d&apos;Oxideve, les évolutions réglementaires, les nouveautés formations et les
+            tendances de vos métiers.
           </p>
         </header>
 
@@ -65,12 +65,12 @@ export default async function ActualitesPage() {
         <aside className="news-outro">
           <div>
             <h2 className="news-outro-title">
-              Besoin d&apos;un <em>parcours</em> adapte a vos equipes ?
+              Prêt à développer vos <em>compétences</em> ?
             </h2>
-            <p className="news-outro-copy">Parcourez le catalogue ou echangez avec nous pour construire un plan de formation.</p>
+            <p className="news-outro-copy">Découvrez nos formations : préparez-vous aux évolutions de votre métier.</p>
           </div>
           <ButtonLink className="home-cta-arrow news-outro-cta" href="/formations">
-            Voir le catalogue
+            Découvrir nos formations
           </ButtonLink>
         </aside>
       </Container>
