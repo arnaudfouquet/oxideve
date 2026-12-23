@@ -77,7 +77,7 @@ export async function SiteFooter() {
         <div className="site-footer-bottom">
           <Link href="/mentions-legales">Mentions légales</Link>
           <Link href="/politique-confidentialite">Politique de confidentialité</Link>
-          <CookieSettingsButton enabled={Boolean(process.env.GA_MEASUREMENT_ID)} />
+          <CookieSettingsButton />
         </div>
       </Container>
     </footer>

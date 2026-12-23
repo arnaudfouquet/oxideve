@@ -49,16 +49,15 @@ function removeAnalyticsCookies() {
 /**
  * Bandeau de consentement. Google Analytics n'est chargé qu'après un « Accepter » ;
  * « Refuser » et « Accepter » ont le même poids visuel. Sans identifiant de mesure
- * configuré, aucun cookie n'est déposé et le bandeau n'apparaît pas.
+ * configuré, le bandeau s'affiche et mémorise le choix, mais aucun cookie n'est déposé.
  */
 export function ConsentBanner({ measurementId }: { measurementId?: string }) {
   const pathname = usePathname() || "";
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!measurementId) return;
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "granted") loadAnalytics(measurementId);
+    if (stored === "granted" && measurementId) loadAnalytics(measurementId);
     else if (stored !== "denied") setOpen(true);
 
     const reopen = () => setOpen(true);
@@ -80,7 +79,7 @@ export function ConsentBanner({ measurementId }: { measurementId?: string }) {
     [measurementId],
   );
 
-  if (!measurementId || !open || pathname.startsWith("/admin")) return null;
+  if (!open || pathname.startsWith("/admin")) return null;
 
   return (
     <div className="consent-banner" role="dialog" aria-live="polite" aria-label="Gestion des cookies">
@@ -101,8 +100,7 @@ export function ConsentBanner({ measurementId }: { measurementId?: string }) {
 }
 
 /** Lien du pied de page : permet de revenir sur son choix à tout moment. */
-export function CookieSettingsButton({ enabled }: { enabled: boolean }) {
-  if (!enabled) return null;
+export function CookieSettingsButton() {
   return (
     <button type="button" className="footer-link-button" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
       Gérer les cookies
