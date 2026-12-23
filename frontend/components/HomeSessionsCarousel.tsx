@@ -23,6 +23,13 @@ const CATEGORY_ICONS: Record<string, string> = {
   // Pas de visuel dédié aux fluides : on reprend celui de la pompe à chaleur,
   // le domaine technique étant le même (froid et climatisation).
   "Fluides frigorigènes": "/assets/home/icone-pompe-chaleur.png",
+  // Même logique pour la climatisation et le chauffage bois (domaine thermique).
+  Climatisation: "/assets/home/icone-pompe-chaleur.png",
+  "Chauffage bois": "/assets/home/icone-pompe-chaleur.png",
+  // Catégories tertiaires : pas de visuel dédié, on reprend celui de la bureautique.
+  Management: "/assets/home/icone-bureautique.png",
+  Commerce: "/assets/home/icone-bureautique.png",
+  Accompagnement: "/assets/home/icone-bureautique.png",
 };
 
 function formatDateRange(startDate: string, endDate: string) {
