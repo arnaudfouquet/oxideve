@@ -499,7 +499,7 @@ async function sendRegistrationAcknowledgement({ registration, formation, sessio
       <p style="margin-top: 24px;">
         Une question d'ici là ? Écrivez-nous à
         <a href="mailto:contact@oxideve.com" style="color: #009cdc;">contact@oxideve.com</a>
-        ou appelez le <strong>06.36.44.55.93</strong>.
+        ou appelez le <strong>06 36 44 55 93</strong>.
       </p>
       <p style="margin-top: 32px; color: #4d6a78; font-size: 0.85rem;">
         Oxideve - Organisme de formation professionnelle<br />
@@ -542,7 +542,7 @@ async function sendWeeklyExportEmail({ buffer, fileName, registrationsCount, ses
     .map((address) => address.trim())
     .filter(Boolean);
 
-  const today = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+  const today = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
   const html = `
     <div style="font-family: Arial, sans-serif; color: #004d6d; max-width: 560px; margin: 0 auto;">

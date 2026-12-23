@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
+import { ConsentBanner } from "@/components/ConsentBanner";
 import { LayoutShell } from "@/components/LayoutShell";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -35,6 +36,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/assets/home/illustration-home.png"],
   },
+  // Validation Google Search Console par balise meta (facultatif : la validation DNS ne demande rien).
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 /**
@@ -118,6 +121,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <LayoutShell header={<SiteHeader />} footer={<SiteFooter />}>
           {children}
         </LayoutShell>
+        <ConsentBanner measurementId={process.env.GA_MEASUREMENT_ID} />
       </body>
     </html>
   );

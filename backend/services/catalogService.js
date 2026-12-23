@@ -24,6 +24,12 @@ function normalizeProgramme(programme) {
   );
 }
 
+/** "990 EUR", "990 euros" ou "990 €uros" -> "990 €" : un seul format d'affichage. */
+function formatPriceLabel(value) {
+  if (!value) return value;
+  return String(value).replace(/\s*(?:€\s*uros?|euros?|EUR)\b/gi, "\u00a0€").replace(/\s*€(?!\w)/g, "\u00a0€");
+}
+
 function normalizeFormation(formation) {
   return {
     id: formation.id,
@@ -43,7 +49,7 @@ function normalizeFormation(formation) {
     modalities: Array.isArray(formation.modalities) ? formation.modalities : [],
     programme: normalizeProgramme(formation.programme),
     certification: formation.certification || "",
-    price: formation.price,
+    price: formatPriceLabel(formation.price),
     priceDetails: formation.priceDetails || "",
     successRate: formation.successRate || "",
     handicapPolicy: formation.handicapPolicy || "",
@@ -64,7 +70,7 @@ function normalizeFormation(formation) {
     rgeBadge: formation.rgeBadge || null,
     partnerLogos: formation.partnerLogos || null,
     priceMemberLabel: formation.priceMemberLabel || null,
-    priceMember: formation.priceMember || null,
+    priceMember: formatPriceLabel(formation.priceMember) || null,
     memberProgram: formation.memberProgram || null,
     faq: Array.isArray(formation.faq) ? formation.faq : [],
     stats: formation.stats || null,

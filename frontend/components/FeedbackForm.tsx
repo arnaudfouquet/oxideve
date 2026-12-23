@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import { FormPrivacyNote } from "@/components/FormPrivacyNote";
 
 type Props = {
   pages: string[];
@@ -184,6 +185,7 @@ export function FeedbackForm({ pages, kinds, onSent }: Props) {
         <small className="feedback-upload-hint">JPG, PNG ou WEBP, 5 Mo maximum.</small>
       </div>
 
+      <FormPrivacyNote purpose="recueillir et traiter votre retour" />
       <button className="ui-button ui-button-primary home-cta-arrow" type="submit" disabled={status === "loading" || uploading}>
         {status === "loading" ? "Envoi..." : "Envoyer mon retour"}
       </button>

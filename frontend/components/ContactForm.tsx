@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import type { Formation, Session } from "../../shared/types";
+import { FormPrivacyNote } from "@/components/FormPrivacyNote";
 
 type Props = {
   defaultFormationSlug?: string;
@@ -192,6 +193,7 @@ export function ContactForm({
           }
         />
       </label>
+      <FormPrivacyNote purpose="traiter votre demande de contact ou d'inscription" />
       <button className="ui-button ui-button-primary home-cta-arrow" type="submit" disabled={status === "loading"}>
         {status === "loading" ? "Envoi..." : submitLabel}
       </button>

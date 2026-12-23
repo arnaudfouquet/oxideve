@@ -16,7 +16,7 @@ const BANNER_HEIGHT = Math.round(A4_WIDTH * BANNER_RATIO);
 
 const FOOTER_LINES = [
   "OXIDEVE – 39 av Jean François Champollion – 31100 TOULOUSE – contact@oxideve.com",
-  "OXIDEVE : contact@oxideve.com – 06.36.44.55.93.",
+  "OXIDEVE : contact@oxideve.com – 06 36 44 55 93.",
   "Organisme de formation déclaré auprès du préfet de l'Occitanie n° 76 66 022 09 66.",
   "SIRET : 840 764 310 000 24 – APE : 8559A",
 ];

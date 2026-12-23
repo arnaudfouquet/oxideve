@@ -26,7 +26,7 @@ export function formatDateRange(startDate: string, endDate: string) {
 
 export function formatShortDate(date: string) {
   return new Intl.DateTimeFormat("fr-FR", {
-    day: "2-digit",
+    day: "numeric",
     month: "short",
   }).format(new Date(date));
 }

@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import type { Formation, LearnerInput, Session } from "../../shared/types";
 import { formatDateRange } from "@/lib/dates";
+import { FormPrivacyNote } from "@/components/FormPrivacyNote";
 
 function createEmptyLearner(): LearnerInput {
   return { fullName: "", email: "", role: "", phone: "", birthDate: "", hasDisability: false, disabilityDetails: "" };
@@ -392,6 +393,7 @@ export function BulletinInscriptionForm({
         </button>
       ) : null}
 
+      <FormPrivacyNote purpose="traiter votre inscription et assurer le suivi administratif de la formation" />
       <button className="ui-button ui-button-primary" type="submit" disabled={status === "loading"}>
         {status === "loading" ? "Envoi..." : "Envoyer le bulletin d'inscription"}
       </button>

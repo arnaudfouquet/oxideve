@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const contactEmail = "contact@oxideve.com";
-const contactPhone = "06.36.44.55.93";
+const contactPhone = "06 36 44 55 93";
 
 type ContactChannel = {
   icon: string;

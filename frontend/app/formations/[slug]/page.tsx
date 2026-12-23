@@ -15,6 +15,7 @@ export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ sessionId?: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -57,8 +58,9 @@ function theme(formation: Formation) {
   return getCategoryTheme(formation.category, formation.subCategory, formation);
 }
 
-export default async function FormationDetailPage({ params }: Props) {
+export default async function FormationDetailPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const { sessionId: requestedSessionId } = searchParams ? await searchParams : {};
   const formation = await getFormationBySlug(slug);
 
   if (!formation) {
@@ -403,7 +405,7 @@ export default async function FormationDetailPage({ params }: Props) {
                 catalogue donnait un nom different de celui de la page. */}
             <h2>Préparer votre inscription</h2>
             <p className="fd-signup-formation">{formation.title}</p>
-            <FormationSessionBooking formation={formation} sessions={sessions} />
+            <FormationSessionBooking formation={formation} sessions={sessions} initialSessionId={requestedSessionId} />
           </div>
         </Container>
       </section>

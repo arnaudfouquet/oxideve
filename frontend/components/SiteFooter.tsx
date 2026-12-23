@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container, Text } from "@/components/ui";
+import { CookieSettingsButton } from "@/components/ConsentBanner";
 import { contactAddress, contactEmail, contactPhone, getFormations } from "@/lib/content";
 
 const navLinks = [
@@ -76,6 +77,7 @@ export async function SiteFooter() {
         <div className="site-footer-bottom">
           <Link href="/mentions-legales">Mentions légales</Link>
           <Link href="/politique-confidentialite">Politique de confidentialité</Link>
+          <CookieSettingsButton enabled={Boolean(process.env.GA_MEASUREMENT_ID)} />
         </div>
       </Container>
     </footer>

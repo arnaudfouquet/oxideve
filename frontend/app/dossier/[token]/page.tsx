@@ -136,7 +136,7 @@ export default async function DossierPage({ params }: Props) {
             Notre équipe vous accompagne dans vos démarches, y compris pour la prise en charge financière.
           </p>
           <p className="dossier-help-contact">
-            <a href="tel:+33636445593">06.36.44.55.93</a>
+            <a href="tel:+33636445593">06 36 44 55 93</a>
             <a href="mailto:contact@oxideve.com">contact@oxideve.com</a>
           </p>
         </aside>

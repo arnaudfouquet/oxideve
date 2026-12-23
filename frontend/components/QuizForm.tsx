@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Text } from "@/components/ui";
 import { formatDateRange } from "@/lib/dates";
+import { FormPrivacyNote } from "@/components/FormPrivacyNote";
 
 type PublicQuizOption = {
   label: string;
@@ -497,6 +498,7 @@ export function QuizForm({
         </div>
       </section>
 
+      <FormPrivacyNote purpose="calculer et vous transmettre votre résultat d'auto-évaluation" />
       <button className="ui-button ui-button-primary" type="submit" disabled={status === "loading"}>
         {status === "loading" ? "Envoi..." : "Valider mon auto-évaluation"}
       </button>

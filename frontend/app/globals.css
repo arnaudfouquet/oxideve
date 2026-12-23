@@ -9490,7 +9490,7 @@ main {
   padding: 38px 40px;
 }
 
-.news-featured-chip {
+.news-card-chip.news-featured-chip {
   position: static;
 }
 
@@ -12975,4 +12975,87 @@ body.is-resizing-columns {
   font-size: 0.82rem;
   font-weight: 400;
   color: var(--color-muted, #5b7482);
+}
+
+/* Bandeau de consentement aux cookies et mention RGPD des formulaires */
+.consent-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(6, 40, 61, 0.22);
+  color: var(--color-navy);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.consent-banner p {
+  margin: 0;
+}
+
+.consent-banner a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.consent-banner-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .consent-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .consent-banner-actions .ui-button {
+    flex: 1;
+  }
+}
+
+.footer-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.form-privacy-note {
+  margin: 4px 0 0;
+  color: #5b6b78;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.form-privacy-note a {
+  text-decoration: underline;
+}
+
+.legal-stack h2 {
+  margin: var(--space-3) 0 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-navy);
+}
+
+.legal-stack ul {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
 }

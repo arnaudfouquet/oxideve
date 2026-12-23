@@ -81,7 +81,7 @@ export function SiteHeader() {
           </Link>
 
           <div className="nav-panel-contact">
-            <a href="tel:+33636445593">06.36.44.55.93</a>
+            <a href="tel:+33636445593">06 36 44 55 93</a>
             <a href="mailto:contact@oxideve.com">contact@oxideve.com</a>
           </div>
         </div>

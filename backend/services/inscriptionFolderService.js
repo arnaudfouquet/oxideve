@@ -31,7 +31,7 @@ Tous ces documents sont réunis ici :
 Restant à votre disposition,
 
 L'équipe Oxideve
-contact@oxideve.com — 06.36.44.55.93`,
+contact@oxideve.com — 06 36 44 55 93`,
 };
 
 function normalizeDocument(document) {

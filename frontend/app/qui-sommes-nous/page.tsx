@@ -34,7 +34,7 @@ const categories = [
     image: "/assets/home/cat-photovoltaique.jpg",
   },
   {
-    label: "Pompe à chaleur",
+    label: "Pompes à chaleur",
     category: "Pompes à chaleur",
     description: "Apprenez à installer, mettre en service et entretenir les pompes à chaleur.",
     image: "/assets/home/cat-pompe-chaleur.jpg",
@@ -103,7 +103,7 @@ export default function QuiSommesNousPage() {
           </div>
 
           <p className="qsn-hero-caption">
-            <strong>Severine GERMANNEAU</strong>
+            <strong>Séverine GERMANNEAU</strong>
             <em>Responsable OXIDEVE</em>
           </p>
         </div>

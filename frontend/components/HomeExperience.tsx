@@ -61,7 +61,7 @@ function monthLabel(key: string) {
 }
 
 function formatDateRange(startDate: string, endDate: string) {
-  return `${new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "long", year: "numeric" }).format(new Date(`${startDate}T00:00:00`))} au ${new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "long", year: "numeric" }).format(new Date(`${endDate}T00:00:00`))}`;
+  return `${new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${startDate}T00:00:00`))} au ${new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${endDate}T00:00:00`))}`;
 }
 
 function buildCalendarCells(month: string, sessions: Array<Session & { category: string; formationTitle: string }>) {
@@ -266,7 +266,7 @@ export function HomeCalendarSection({ formations, sessions }: Props) {
               <div className="home-calendar-session-list-heading">
                 <h3>
                   {selectedDate
-                    ? `Sessions du ${new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "long" }).format(new Date(`${selectedDate}T00:00:00`))}`
+                    ? `Sessions du ${new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long" }).format(new Date(`${selectedDate}T00:00:00`))}`
                     : `Toutes les sessions de ${activeMonth ? monthLabel(activeMonth) : "ce mois"}`}
                 </h3>
                 {selectedDate ? (

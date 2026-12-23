@@ -26,7 +26,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 };
 
 function formatDateRange(startDate: string, endDate: string) {
-  const fmt = new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+  const fmt = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   const start = fmt.format(new Date(`${startDate}T00:00:00`));
   const end = fmt.format(new Date(`${endDate}T00:00:00`));
   return start === end ? start : `${start} au ${end}`;

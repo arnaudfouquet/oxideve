@@ -26,7 +26,7 @@ const homeCategories = [
   { label: "Bureautique", match: "Bureautique", image: "/assets/home/cat-bureautique.jpg" },
   { label: "Management", match: "Management", image: "/assets/home/cat-management.jpg" },
   { label: "Photovoltaïque", match: "Photovoltaïque", image: "/assets/home/cat-photovoltaique.jpg" },
-  { label: "Pompe à chaleur", match: "Pompes à chaleur", image: "/assets/home/cat-pompe-chaleur.jpg" },
+  { label: "Pompes à chaleur", match: "Pompes à chaleur", image: "/assets/home/cat-pompe-chaleur.jpg" },
 ];
 
 const advantages = [
@@ -42,12 +42,12 @@ const advantages = [
 ];
 
 const keyStats = [
-  { value: "270", label: "Personnes formées", detail: "1er semestre 2026", image: "/assets/home/stat-personnes.jpg" },
-  { value: "3 993", label: "Heures de formation", detail: "1er semestre 2026", image: "/assets/home/stat-journees.jpg" },
+  { value: "747", label: "Personnes formées", detail: "Année 2026", image: "/assets/home/stat-personnes.jpg" },
+  { value: "11 283", label: "Heures de formation", detail: "Année 2026", image: "/assets/home/stat-journees.jpg" },
   // Pas de visuel dédié aux sessions : on réutilise une photo de catégorie
   // plutôt que de répéter celle d'une autre statistique.
-  { value: "55", label: "Sessions de formation réalisées", detail: "1er semestre 2026", image: "/assets/home/cat-securite.jpg" },
-  { value: "96,5 %", label: "Taux de satisfaction client", detail: "1er semestre 2026", image: "/assets/home/stat-satisfaction.jpg" },
+  { value: "131", label: "Sessions de formation réalisées", detail: "Année 2026", image: "/assets/home/cat-securite.jpg" },
+  { value: "96 %", label: "Taux de satisfaction client", detail: "Année 2026", image: "/assets/home/stat-satisfaction.jpg" },
   { value: "8", label: "Années d'expérience", detail: "", image: "/assets/home/stat-experience.jpg" },
 ];
 

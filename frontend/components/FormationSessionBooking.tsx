@@ -9,10 +9,13 @@ import { formatDateRange } from "@/lib/dates";
 type Props = {
   formation: Formation;
   sessions: Session[];
+  initialSessionId?: string;
 };
 
-export function FormationSessionBooking({ formation, sessions }: Props) {
-  const [selectedSessionId, setSelectedSessionId] = useState(sessions[0]?.id || "");
+export function FormationSessionBooking({ formation, sessions, initialSessionId }: Props) {
+  const [selectedSessionId, setSelectedSessionId] = useState(
+    sessions.some((session) => session.id === initialSessionId) ? (initialSessionId as string) : sessions[0]?.id || "",
+  );
   const formRef = useRef<HTMLDivElement>(null);
   const selectedSession = sessions.find((session) => session.id === selectedSessionId);
 
